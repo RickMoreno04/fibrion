@@ -1,6 +1,6 @@
 import { landscape } from './landscape'
 import { pip } from './drawPip'
-import { drawOcean, cableArmor } from './oceanArt'
+import { drawOcean, cableArmor, type SeaArtMap } from './oceanArt'
 import type { FiberRoute, Point } from '@/lib/timeline/fiber'
 import { clamp } from '@/lib/timeline/fiber'
 import { tiers, type Outcome } from '@/lib/tiers'
@@ -164,7 +164,7 @@ function satellite(ctx: Context, x: number, y: number) {
 export function drawNetwork(
   ctx: Context,
   patterns: Record<LandBiomeId, CanvasPattern>,
-  reef: HTMLImageElement | null,
+  seaArt: SeaArtMap,
   route: FiberRoute,
   plan: BiomePlan,
   tier: Outcome,
@@ -290,7 +290,7 @@ export function drawNetwork(
   }
   ctx.restore()
 
-  drawOcean(ctx, reef, route, plan, cameraX, width, port, time)
+  drawOcean(ctx, seaArt, route, plan, cameraX, width, port, time)
 
   ctx.save()
   ctx.beginPath()

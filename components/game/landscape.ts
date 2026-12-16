@@ -232,7 +232,8 @@ export function landscape(
   if (route.ocean) {
     fromId = plan.land[0].id as LandBiomeId
     toId = plan.arrivalLand.id as LandBiomeId
-    mix = clamp((rawProgress - 0.36) / 0.28)
+    const t = clamp((rawProgress - 0.30) / 0.40)
+    mix = t * t * (3 - 2 * t)
   } else if (plan.land.length > 1) {
     const scaled = rawProgress * plan.land.length
     const idx = Math.min(plan.land.length - 1, Math.floor(scaled))
@@ -240,7 +241,8 @@ export function landscape(
     fromId = plan.land[idx].id as LandBiomeId
     toId = plan.land[nextIdx].id as LandBiomeId
     const frac = scaled - idx
-    mix = idx === nextIdx ? 0 : clamp((frac - 0.72) / 0.28)
+    const t = idx === nextIdx ? 0 : clamp((frac - 0.54) / 0.46)
+    mix = t * t * (3 - 2 * t)
   }
 
   const drawLayerSet = (biomeId: LandBiomeId, layerAlpha: number, endAnchor: boolean) => {

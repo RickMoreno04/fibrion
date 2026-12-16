@@ -5,8 +5,9 @@ import { fiberRoute } from '@/lib/timeline/fiber'
 import { boostCount } from '@/lib/timeline/run'
 import type { Stage } from '@/lib/timeline/stage'
 import { type Outcome } from '@/lib/tiers'
-import { BIOMES, planBiomes, type BiomeSpec, type LandBiomeId } from '@/lib/biomes'
+import { BIOMES, SEA_BIOMES, planBiomes, type BiomeSpec, type LandBiomeId, type SeaBiomeId } from '@/lib/biomes'
 import { bedrockPatterns, drawNetwork } from './fiberArt'
+import type { SeaArtMap } from './oceanArt'
 import { createHd2dCompositor, type Hd2dCompositor } from './Hd2dCompositor'
 
 type Props = {
@@ -89,8 +90,16 @@ export default function Network({
     const drawTarget = offscreenRef.current ?? layer
     const ctx = drawTarget.getContext('2d')
     if (!ctx) return
-    const reef = submarine && !reduced ? new Image() : null
-    if (reef) reef.src = '/art/reef.webp'
+    const seaArt: SeaArtMap = {}
+    if (submarine && !reduced) {
+      for (const id of SEA_BIOMES) {
+        const src = BIOMES[id].art
+        if (!src) continue
+        const img = new Image()
+        img.src = src
+        seaArt[id as SeaBiomeId] = img
+      }
+    }
     const patterns = bedrockPatterns(ctx)
     if (!moving && !dropped) lastLandRef.current = 'canopy'
     // When an answer is wrong (tier 0), keep the exact biome Pip was already in so the background never jumps.
@@ -133,7 +142,7 @@ export default function Network({
       const view = drawNetwork(
         ctx,
         patterns,
-        reef,
+        seaArt,
         route,
         plan,
         tier,

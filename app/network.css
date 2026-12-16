@@ -234,8 +234,19 @@
   background: #070707;
 }
 .finish-place {
-  opacity: 0.55;
+  opacity: 0.62;
   background-position: 80% center;
+}
+.finish-place.fade-in {
+  animation: hall-fade 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes hall-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 0.62;
+  }
 }
 .finish-mascot {
   position: absolute;
