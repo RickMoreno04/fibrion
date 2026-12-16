@@ -1,11 +1,9 @@
-'use client'
 import { hallStyle, type Place } from '@/lib/journey'
-import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
+import { useEffect, useRef, type CSSProperties } from 'react'
 import { fiberRoute } from '@/lib/timeline/fiber'
 import type { Stage } from '@/lib/timeline/stage'
 import { type Outcome } from '@/lib/tiers'
-import type { BiomeSpec } from '@/lib/biomes'
-import FiberCanvas from '@/components/fiber3d/FiberCanvas'
+import { bedrock, drawNetwork } from './fiberArt'
 
 type Props = {
   origin: Place
@@ -22,7 +20,6 @@ type Props = {
   reduced: boolean
   moving: boolean
   ready: () => void
-  onBiomeChange?: (biome: BiomeSpec) => void
 }
 
 export default function Network({
@@ -40,14 +37,10 @@ export default function Network({
   reduced,
   moving,
   ready,
-  onBiomeChange,
 }: Props) {
   const counter = useRef<HTMLDivElement>(null)
-  const container = useRef<HTMLDivElement>(null)
+  const canvas = useRef<HTMLCanvasElement>(null)
   const site = useRef<HTMLDivElement>(null)
-  const [logicalWidth, setLogicalWidth] = useState(640)
-
-  // Preload departure server hall WebP and signal ready
   useEffect(() => {
     const image = new Image()
     const portrait = window.matchMedia('(max-aspect-ratio: 4/5)')
@@ -57,27 +50,98 @@ export default function Network({
       image.onload = image.onerror = null
     }
   }, [ready, origin.hall])
-
-  // Track responsive logical width (relative to 400-unit vertical height)
   useEffect(() => {
-    const el = container.current
-    if (!el) return
-    const measure = () => {
-      const w = el.clientWidth,
-        h = el.clientHeight
-      if (!w || !h) return
-      const next = Math.max(180, Math.round((w / h) * 400))
-      setLogicalWidth((prev) => (Math.abs(prev - next) >= 4 ? next : prev))
+    const layer = canvas.current!,
+      surface = site.current!,
+      label = counter.current!
+    const ctx = layer.getContext('2d')
+    if (!ctx) return
+    const reef = submarine && !reduced ? new Image() : null
+    if (reef) reef.src = '/art/reef.webp'
+    const pattern = ctx.createPattern(bedrock(), 'repeat')!
+    let width = 0,
+      port = 0,
+      ground = 0,
+      scale = 0,
+      route: ReturnType<typeof fiberRoute>
+    let frame = 0,
+      last = -Infinity
+    const draw = (now: number) => {
+      if (!reduced || (moving && !waiting && stage.arrival < 0)) frame = requestAnimationFrame(draw)
+      if (!moving && now - last < 60) return
+      last = now
+      const p = waiting ? 1 : moving ? stage.progress : 0
+      ctx.clearRect(0, 0, width, 400)
+      const view = drawNetwork(
+        ctx,
+        pattern,
+        reef,
+        route,
+        tier,
+        p,
+        waiting ? 3.5 : stage.arrival,
+        reduced ? 0 : now / 1000,
+        width,
+        port,
+        ground,
+        moving,
+        reduced,
+      )
+      const offset = view.receiving ? route.length : 0
+      surface.style.transform =
+        'translate3d(' +
+        Math.round((offset - view.cameraX) * scale) +
+        'px,' +
+        Math.round(-view.cameraY * scale) +
+        'px,0)'
+      surface.classList.toggle('receiving', view.receiving)
+      const segment =
+        view.paused || waiting
+          ? 'paused'
+          : !moving
+            ? 'idle'
+            : stage.arrival >= 0
+              ? finish
+                ? 'delivered'
+                : tier
+                  ? 'paused'
+                  : 'dropped'
+              : view.crossing
+                ? 'crossing'
+                : view.receiving
+                  ? 'ascending'
+                  : 'descending'
+      const medium = view.atSea ? 'submarine' : 'land'
+      if (layer.dataset.medium !== medium) layer.dataset.medium = medium
+      if (layer.dataset.segment !== segment) layer.dataset.segment = segment
+      // The counter follows Pip, including across the underground pause.
+      const visible =
+        moving && (tier > 0 || meters > 0) && (view.crossing || (view.receiving && stage.arrival < 0))
+      label.hidden = !visible
+      if (visible) {
+        const text = view.meters + ' m'
+        if (label.textContent !== text) label.textContent = text
+        label.style.left = Math.round(view.packetX * scale) + 'px'
+        label.style.top = Math.round((view.packetY - 29) * scale) + 'px'
+      }
+      if (moving && stage.arrival >= 0) {
+        const anchor = document.querySelector<HTMLElement>('.ui .anchor:has(.stem)')
+        if (anchor)
+          anchor.style.transform =
+            'translate(' + view.packetX * scale + 'px,' + view.packetY * scale + 'px)'
+      }
     }
-    const observer = new ResizeObserver(measure)
-    observer.observe(el)
-    measure()
-    return () => observer.disconnect()
-  }, [])
-
-  const route = useMemo(
-    () =>
-      fiberRoute(logicalWidth, tier, submarine, {
+    function resize() {
+      cancelAnimationFrame(frame)
+      const w = layer.clientWidth,
+        h = layer.clientHeight
+      if (!w || !h) return
+      scale = h / 400
+      width = w / scale
+      // The projector is part of the rendered floor, 65% down both camera views.
+      ground = 400
+      port = 260
+      route = fiberRoute(width, tier, submarine, {
         first,
         last: finish,
         offset: distance,
@@ -85,10 +149,36 @@ export default function Network({
         origin: origin.code,
         destination: destination.code,
         area,
-      }),
-    [logicalWidth, tier, submarine, first, finish, distance, meters, origin.code, destination.code, area],
-  )
-
+      })
+      layer.width = Math.round(width * 2)
+      layer.height = 800
+      ctx!.setTransform(2, 0, 0, 2, 0, 0)
+      ctx!.imageSmoothingEnabled = false
+      last = -Infinity
+      draw(performance.now())
+    }
+    const observer = new ResizeObserver(resize)
+    observer.observe(layer)
+    resize()
+    return () => {
+      observer.disconnect()
+      cancelAnimationFrame(frame)
+    }
+  }, [
+    stage,
+    reduced,
+    tier,
+    moving,
+    submarine,
+    first,
+    finish,
+    distance,
+    meters,
+    origin.code,
+    destination.code,
+    area,
+    waiting,
+  ])
   return (
     <div className="network" aria-hidden style={hallStyle(origin, destination) as CSSProperties}>
       <div className="surface" ref={site}>
@@ -101,23 +191,7 @@ export default function Network({
           </div>
         )}
       </div>
-      <div ref={container} className="fiber" data-segment="idle" data-medium="land">
-        <FiberCanvas
-          route={route}
-          stage={stage}
-          tier={tier}
-          moving={moving}
-          waiting={waiting}
-          reduced={reduced}
-          finish={finish}
-          meters={meters}
-          logicalWidth={logicalWidth}
-          containerRef={container}
-          surfaceRef={site}
-          counterRef={counter}
-          onBiomeChange={onBiomeChange}
-        />
-      </div>
+      <canvas ref={canvas} className="fiber" />
       <div hidden ref={counter} className="run-meter" />
     </div>
   )

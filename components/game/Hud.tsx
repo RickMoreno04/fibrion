@@ -7,7 +7,6 @@ import type { Place } from '@/lib/journey'
 import { code } from '@/lib/destinations'
 import type { Flight } from '@/lib/timeline/stage'
 import { runMeters, type RunBeat } from '@/lib/timeline/run'
-import type { BiomeSpec } from '@/lib/biomes'
 
 export function DestChip({ flight, index, reduced }: { flight: Flight; index: number; reduced: boolean }) {
   const { tier, destination: to, ms } = flight.result
@@ -44,7 +43,6 @@ export default function Hud({
   meters,
   submarine,
   beat,
-  biome,
   delivered,
   reduced,
 }: {
@@ -54,7 +52,6 @@ export default function Hud({
   meters: number
   submarine: boolean
   beat: RunBeat
-  biome?: BiomeSpec | null
   delivered: boolean
   reduced: boolean
 }) {
@@ -83,31 +80,10 @@ export default function Hud({
         <div className="run-heading" aria-live="polite" aria-atomic="true">
           <span key={heading}>{heading}</span>
         </div>
-        {tier > 0 && (
-          <div className={'boost-bar' + (paused && !delivered ? ' charging' : '')} aria-hidden>
-            {[1, 2, 3, 4].map((level) => (
-              <i
-                key={level}
-                className={boost >= level ? 'lit' : ''}
-                style={boost >= level ? ({ '--seg': tiers[level + 2].color } as CSSProperties) : undefined}
-              />
-            ))}
-          </div>
-        )}
         <div className="route">
           <b>{origin.city}</b>
           {(boost > 0 || delivered) && destination.code !== origin.code && <> → {destination.city}</>}
         </div>
-        {biome && !delivered && (
-          <div
-            className="biome-pill"
-            data-biome={biome.id}
-            style={{ '--biome-accent': biome.accent } as CSSProperties}
-          >
-            <b>{biome.tag}</b>
-            <span>{biome.label}</span>
-          </div>
-        )}
         {submarine && !reduced && (
           <div className="sea-caption">
             <svg

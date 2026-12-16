@@ -15,7 +15,6 @@ import { tiers } from '@/lib/tiers'
 import { makeStage, type Flight, type Phase } from '@/lib/timeline/stage'
 import { bootIntro, startSequence } from '@/lib/timeline/bootIntro'
 import { boostCount, runMeters, type RunBeat } from '@/lib/timeline/run'
-import type { BiomeSpec } from '@/lib/biomes'
 import { pingSequence } from '@/lib/timeline/pingSequence'
 import Network from './Network'
 import TopBar from './TopBar'
@@ -56,7 +55,6 @@ export default function Game() {
   const [preview, setPreview] = useState<(typeof demoTrip)[number] | null>(null)
   const [delivered, setDelivered] = useState(false)
   const [beat, setBeat] = useState<RunBeat>({ boost: 0, paused: false, points: 0 })
-  const [biome, setBiome] = useState<BiomeSpec | null>(null)
   const [stage] = useState(makeStage)
   const [phase, setPhase] = useState<Phase>('boot')
   const [account, setAccount] = useState(false)
@@ -444,7 +442,6 @@ export default function Game() {
             reduced={reduced}
             moving={!!leg}
             ready={ready}
-            onBiomeChange={setBiome}
           />
         )}
         <div className="scrim" />
@@ -478,7 +475,6 @@ export default function Game() {
                 destination={destination}
                 submarine={submarine}
                 beat={beat}
-                biome={biome}
                 delivered={delivered}
                 reduced={reduced}
               />
@@ -558,7 +554,6 @@ export default function Game() {
                 meters={before.meters}
                 flight={current}
                 beat={beat}
-                biome={biome}
                 delivered={delivered}
                 reduced={reduced}
               />
