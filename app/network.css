@@ -55,8 +55,61 @@
 .game[data-preview='true'] .scrim {
   background: linear-gradient(#05050599, transparent 45%);
 }
-.network .fiber {
-  image-rendering: pixelated;
+.network .fiber canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.boost-bar {
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+  margin: 6px auto 2px;
+}
+.boost-bar i {
+  display: block;
+  width: 24px;
+  height: 4px;
+  background: #ffffff24;
+  border-radius: 2px;
+  transition:
+    background 0.2s,
+    box-shadow 0.2s,
+    transform 0.2s;
+}
+.boost-bar i.lit {
+  background: var(--seg, var(--ice));
+  box-shadow: 0 0 10px var(--seg, var(--ice));
+  transform: scaleY(1.25);
+}
+.boost-bar.charging i:not(.lit) {
+  background: #ffffff44;
+}
+.biome-pill {
+  margin: 7px auto 0;
+  width: max-content;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 11px;
+  background: #070b14dd;
+  border: 1px solid color-mix(in srgb, var(--biome-accent, #3ddcff) 55%, transparent);
+  clip-path: var(--cut);
+  font: 500 11px/1 var(--font-plex-mono), monospace;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #f3f7ff;
+}
+.biome-pill b {
+  color: var(--biome-accent, #3ddcff);
+  font-weight: 500;
+}
+@media (max-height: 640px) {
+  .biome-pill {
+    font-size: 10px;
+    padding: 4px 9px;
+    margin-top: 4px;
+  }
 }
 .game .hud-wrap {
   top: max(13dvh, 93px);
