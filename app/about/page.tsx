@@ -113,7 +113,7 @@ export default function About() {
           </a>
           . This independent game has no affiliation with AWS.
         </p>
-        <Link href="/">Back to the planet →</Link>
+        <Link href="/">Back to {TITLE} →</Link>
       </article>
     </main>
   )

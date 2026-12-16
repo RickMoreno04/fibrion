@@ -28,7 +28,8 @@ export default function Landing({
     <motion.section className="landing" exit={{ opacity: 0, transition: { duration: reduced ? 0 : 0.38 } }}>
       <div className="mast">
         <h1 aria-label={TITLE} data-title={TITLE}>
-          <span>Ping the</span> <em>planet</em>
+          <span>Fibr</span>
+          <em>ion</em>
         </h1>
         <div className="sub">
           <i />

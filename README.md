@@ -1,4 +1,4 @@
-# Ping the planet
+# Fibrion
 
 An AWS quiz with unlimited five-prompt runs and a daily leaderboard. Launch from Singapore and enter one service in 15 seconds per prompt. Rare answers go farther. Routes, latency and hop counts are simulated.
 

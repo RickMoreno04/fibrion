@@ -1,5 +1,5 @@
 {
-  "name":"ping-the-planet",
+  "name":"fibrion",
   "deploy":{
     "install":"corepack enable && pnpm install --frozen-lockfile",
     "build":"pnpm check:content && pnpm build:amplify",
@@ -7,7 +7,7 @@
   },
   "backend":{
     "auth":{
-      "appName":"Ping the planet",
+      "appName":"Fibrion",
       "emailAndPassword":{"enabled":true,"minPasswordLength":8,"requireEmailVerification":true}
     }
   }

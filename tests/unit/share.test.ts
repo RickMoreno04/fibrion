@@ -12,7 +12,7 @@ describe('buildShareText', () => {
   it('matches the section 15 format', () => {
     expect(buildShareText({ number: 14, homeCity: 'Manila', results })).toBe(
       [
-        'Ping the planet #014 from Manila',
+        'Fibrion #014 from Manila',
         '1 🟪 São Paulo 197ms',
         '2 🛰️ Orbit 540ms',
         '3 🔹 Edge cache 3ms',

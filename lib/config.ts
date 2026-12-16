@@ -1,4 +1,4 @@
-export const TITLE = 'Ping the planet'
+export const TITLE = 'Fibrion'
 export const LAUNCH_DAY = '2026-12-17'
 export const SECONDS = 15
 export const GRACE = 3

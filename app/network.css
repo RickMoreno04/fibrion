@@ -535,9 +535,6 @@
     font-size: min(14.4vw, 8dvh);
     line-height: 0.89;
   }
-  .game .landing h1 span {
-    display: block;
-  }
   .game .landing .lede {
     margin-top: 1.8dvh;
     line-height: 1.65;

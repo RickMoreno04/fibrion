@@ -19,7 +19,7 @@ try {
     if (!name)
       return route.fulfill({
         contentType: 'text/html',
-        body: '<!doctype html><title>Ping the planet</title><script type="importmap">{"imports":{"three":"./three.module.js"}}</script>',
+        body: '<!doctype html><title>Fibrion</title><script type="importmap">{"imports":{"three":"./three.module.js"}}</script>',
       })
     const path =
       name === 'hall.mjs'
