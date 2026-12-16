@@ -79,6 +79,7 @@ export default function VerdictCard({
         ) : (
           <p className="info">{reason(answer)}</p>
         )}
+        {!close && <p className="verdict-hint">Press Enter or tap anywhere to continue</p>}
         {close && (
           <button className="dismiss" onClick={close} aria-label="Close verdict">
             ×

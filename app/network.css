@@ -266,48 +266,41 @@
 }
 .bubble {
   font: 24px/1 var(--face);
-  background: #fff9df;
-  color: #262626;
-  margin-bottom: 30px;
-  padding: 12px 22px;
+  background: rgba(8, 12, 22, 0.88);
+  backdrop-filter: blur(16px);
+  color: #f7faff;
+  margin-bottom: 28px;
+  padding: 13px 22px;
   text-align: center;
   position: relative;
+  border: 1px solid rgba(255, 132, 45, 0.55);
+  border-top: 2px solid var(--ice);
+  clip-path: var(--cut);
   box-shadow:
-    0 5px #6b6b6b,
-    0 0 0 5px #0f0f0f;
+    0 14px 36px rgba(0, 0, 0, 0.6),
+    0 0 28px -10px rgba(255, 132, 45, 0.45);
 }
 .bubble:before {
   content: '';
-  width: 24px;
-  height: 15px;
+  width: 14px;
+  height: 8px;
   position: absolute;
   top: 100%;
-  left: calc(50% - 12px);
-  background: #fff9df;
-  clip-path: polygon(
-    0 0,
-    100% 0,
-    100% 40%,
-    75% 40%,
-    75% 70%,
-    62% 70%,
-    62% 100%,
-    35% 100%,
-    35% 70%,
-    20% 70%,
-    20% 40%,
-    0 40%
-  );
+  left: calc(50% - 7px);
+  background: var(--ice);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
 }
 .bubble span {
   display: block;
+  font: 500 11px/1 var(--font-plex-mono), monospace;
   text-transform: uppercase;
-  letter-spacing: 0.11em;
-  font-size: 0.8em;
-  color: #585858;
+  letter-spacing: 0.14em;
+  color: var(--ice);
+  margin-bottom: 4px;
 }
 .bubble b {
-  font: 1.4em/1 var(--face);
+  font: 1.45em/1 var(--face);
+  color: #ffffff;
 }
 .sparkles i {
   position: absolute;
@@ -665,15 +658,18 @@
   position: absolute;
   transform: translate(-50%, -100%);
   font:
-    500 clamp(13px, 2.1dvh, 22px)/1 var(--font-plex-mono),
+    500 clamp(12px, 1.9dvh, 19px)/1 var(--font-plex-mono),
     monospace;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
-  color: #fff0d8;
+  color: #f7faff;
   text-shadow: 0 1px 4px #000;
-  background: #0a0907ed;
+  background: rgba(8, 12, 22, 0.86);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
   border-bottom: 2px solid var(--ice);
-  padding: 0.45em 0.72em;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+  padding: 0.42em 0.72em;
 }
 .run-meter::after {
   content: '';

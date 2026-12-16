@@ -413,6 +413,8 @@ export default function Game() {
   const before = journey(previous)
   const origin = before.station
   const destination = journey(trip).station
+  const hasDescended = previous.some((f) => f.result.tier > 0)
+  const droppedOnPad = !!leg && leg.result.tier === 0 && !hasDescended && trip.length < SIZE
   const submarine = !!leg && usesSubmarineCable(origin, leg.result.destination, leg.result.tier)
   if (!reduced && submarine) preload('/art/reef.webp', { as: 'image' })
   const caption = current ? announcement(current, submarine) : ''
@@ -421,7 +423,7 @@ export default function Game() {
       <main
         data-phase={phase}
         data-preview={!!preview}
-        data-buried={riding && flights.length < SIZE}
+        data-buried={riding && flights.length < SIZE && !droppedOnPad}
         data-boost={preview || riding ? beat.boost : 0}
         className="game"
         style={{ '--tc': tiers[current?.result.tier ?? 2].color } as CSSProperties}
@@ -432,7 +434,7 @@ export default function Game() {
           <Network
             origin={origin}
             destination={destination}
-            first={trip.length <= 1}
+            first={!hasDescended}
             last={trip.length === SIZE}
             area={previous.filter((f) => f.result.points > 0).length}
             offset={before.offset}
@@ -442,7 +444,8 @@ export default function Game() {
             stage={stage}
             tier={leg?.result.tier ?? 0}
             reduced={reduced}
-            moving={!!leg}
+            moving={!!leg && !droppedOnPad}
+            dropped={!!leg && leg.result.tier === 0 && (riding || droppedOnPad)}
             ready={ready}
             onBiomeChange={setBiome}
           />

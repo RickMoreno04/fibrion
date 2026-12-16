@@ -176,6 +176,7 @@ export function drawNetwork(
   ground: number,
   moving: boolean,
   reduced: boolean,
+  dropped = false,
 ) {
   const { depth, length, points, distances, worldOffset, shaftX } = route
   const {
@@ -190,8 +191,8 @@ export function drawNetwork(
     atSea,
     crossing,
   } = route.frame(progress)
-  const tone = boost ? tiers[Math.min(6, boost + 2)].color : '#ff7a1c'
-  const tint = '#ff711c'
+  const tone = dropped || (moving && tier === 0) ? '#ff4a2e' : boost ? tiers[Math.min(6, boost + 2)].color : '#ff7a1c'
+  const tint = dropped ? '#ff4a2e' : '#ff711c'
   const seaProgress = route.ocean
     ? clamp((cameraX - route.ocean.start) / Math.max(1, route.ocean.end - route.ocean.start))
     : 0
@@ -328,7 +329,7 @@ export function drawNetwork(
     ctx.scale(1, 0.23)
     light(ctx, 0, 0, radius, tint)
     ctx.lineWidth = 1.4
-    ctx.strokeStyle = '#ffb35d'
+    ctx.strokeStyle = dropped ? '#ff694f' : '#ffb35d'
     for (let i = 0; i < 3; i++) {
       const start = (i * Math.PI * 2) / 3 + time * 0.65
       ctx.beginPath()
@@ -339,10 +340,10 @@ export function drawNetwork(
     for (let i = 0; i < 12; i++) {
       const age = (i * 0.42 + time * 0.36) % 1
       const x = Math.sin(i * 17.31) * radius * 0.86
-      ctx.fillStyle = 'rgba(255,158,58,' + Math.sin(age * Math.PI) + ')'
+      ctx.fillStyle = (dropped ? 'rgba(255,74,46,' : 'rgba(255,158,58,') + Math.sin(age * Math.PI) + ')'
       ctx.fillRect(x, 2 - age * 50, 0.9, i % 3 ? 1.8 : 4)
     }
-    pip(ctx, 0, -hover, idleSize, time, 'idle')
+    pip(ctx, 0, -hover, idleSize, time, dropped ? 'sad' : 'idle')
   } else {
     const reveal = clamp(cameraY / 70) * clamp(1 - cameraY / 260)
     ctx.save()
