@@ -1,0 +1,489 @@
+{
+  "date": "2026-12-31",
+  "prompts": [
+    {
+      "id": "2026-12-31-1",
+      "text": "Name an AWS service for a non-relational data store.",
+      "category": "databases",
+      "answers": [
+        {
+          "name": "Amazon DynamoDB",
+          "aliases": [
+            "dynamodb",
+            "dynamo",
+            "dynamo db",
+            "ddb"
+          ],
+          "seedTier": 1
+        },
+        {
+          "name": "Amazon ElastiCache",
+          "aliases": [
+            "elasticache",
+            "elastic cache",
+            "elasticcache"
+          ],
+          "seedTier": 2
+        },
+        {
+          "name": "Amazon DocumentDB",
+          "aliases": [
+            "documentdb",
+            "document db",
+            "docdb"
+          ],
+          "seedTier": 3
+        },
+        {
+          "name": "Amazon Neptune",
+          "aliases": [
+            "neptune"
+          ],
+          "seedTier": 3
+        },
+        {
+          "name": "Amazon MemoryDB",
+          "aliases": [
+            "memorydb",
+            "memory db",
+            "memorydb for redis",
+            "memorydbforredis"
+          ],
+          "seedTier": 4
+        },
+        {
+          "name": "Amazon Keyspaces (for Apache Cassandra)",
+          "aliases": [
+            "keyspaces (for apache cassandra)",
+            "keyspaces(forapachecassandra)",
+            "keyspaces",
+            "managed cassandra",
+            "managedcassandra"
+          ],
+          "seedTier": 5
+        },
+        {
+          "name": "Amazon Timestream",
+          "aliases": [
+            "timestream",
+            "timestream for influxdb",
+            "timestreamforinfluxdb",
+            "timestream for liveanalytics",
+            "timestreamforliveanalytics"
+          ],
+          "seedTier": 5
+        },
+        {
+          "name": "Amazon OpenSearch Service",
+          "aliases": [
+            "opensearch service",
+            "opensearchservice",
+            "opensearch",
+            "opensearch serverless",
+            "opensearchserverless",
+            "elasticsearch",
+            "elasticsearch service",
+            "elasticsearchservice"
+          ],
+          "seedTier": 6
+        },
+        {
+          "name": "Amazon SimpleDB",
+          "aliases": [
+            "simpledb",
+            "simple db"
+          ],
+          "seedTier": 6
+        }
+      ]
+    },
+    {
+      "id": "2026-12-31-2",
+      "text": "Name an AWS service for routing requests to backend services.",
+      "category": "networking",
+      "answers": [
+        {
+          "name": "Amazon CloudFront",
+          "aliases": [
+            "cloudfront",
+            "cloud front",
+            "cloudfront functions",
+            "cloudfrontfunctions",
+            "lambda@edge"
+          ],
+          "seedTier": 1
+        },
+        {
+          "name": "Amazon Route 53",
+          "aliases": [
+            "route 53",
+            "route53",
+            "r53"
+          ],
+          "seedTier": 1
+        },
+        {
+          "name": "Elastic Load Balancing (ELB)",
+          "aliases": [
+            "elastic load balancing (elb)",
+            "elasticloadbalancing(elb)",
+            "elastic load balancing",
+            "elasticloadbalancing",
+            "elb",
+            "alb",
+            "nlb",
+            "application load balancer",
+            "applicationloadbalancer",
+            "network load balancer",
+            "networkloadbalancer",
+            "gateway load balancer",
+            "gatewayloadbalancer",
+            "load balancer",
+            "loadbalancer",
+            "elastic load balancer",
+            "elasticloadbalancer"
+          ],
+          "seedTier": 2
+        },
+        {
+          "name": "Amazon API Gateway",
+          "aliases": [
+            "api gateway",
+            "apigateway",
+            "apigw"
+          ],
+          "seedTier": 3
+        },
+        {
+          "name": "AWS Global Accelerator",
+          "aliases": [
+            "global accelerator",
+            "globalaccelerator"
+          ],
+          "seedTier": 4
+        },
+        {
+          "name": "Amazon VPC",
+          "aliases": [
+            "vpc",
+            "virtual private cloud",
+            "virtualprivatecloud"
+          ],
+          "seedTier": 5
+        },
+        {
+          "name": "AWS Cloud Map",
+          "aliases": [
+            "cloud map",
+            "cloudmap"
+          ],
+          "seedTier": 5
+        },
+        {
+          "name": "Amazon VPC Lattice",
+          "aliases": [
+            "vpc lattice",
+            "vpclattice",
+            "lattice"
+          ],
+          "seedTier": 6
+        },
+        {
+          "name": "AWS AppSync",
+          "aliases": [
+            "appsync",
+            "app sync"
+          ],
+          "seedTier": 6
+        }
+      ]
+    },
+    {
+      "id": "2026-12-31-3",
+      "text": "Name an AWS service that can be part of an IoT solution.",
+      "category": "iot",
+      "answers": [
+        {
+          "name": "AWS IoT Core",
+          "aliases": [
+            "iot core",
+            "iotcore",
+            "iot"
+          ],
+          "seedTier": 1
+        },
+        {
+          "name": "AWS IoT Greengrass",
+          "aliases": [
+            "iot greengrass",
+            "iotgreengrass",
+            "greengrass"
+          ],
+          "seedTier": 2
+        },
+        {
+          "name": "AWS IoT Device Defender",
+          "aliases": [
+            "iot device defender",
+            "iotdevicedefender",
+            "device defender",
+            "devicedefender"
+          ],
+          "seedTier": 3
+        },
+        {
+          "name": "AWS IoT Device Management",
+          "aliases": [
+            "iot device management",
+            "iotdevicemanagement",
+            "device management",
+            "devicemanagement"
+          ],
+          "seedTier": 3
+        },
+        {
+          "name": "AWS IoT SiteWise",
+          "aliases": [
+            "iot sitewise",
+            "iotsitewise",
+            "sitewise",
+            "site wise"
+          ],
+          "seedTier": 4
+        },
+        {
+          "name": "AWS IoT ExpressLink",
+          "aliases": [
+            "iot expresslink",
+            "iotexpresslink",
+            "expresslink",
+            "express link"
+          ],
+          "seedTier": 5
+        },
+        {
+          "name": "AWS IoT TwinMaker",
+          "aliases": [
+            "iot twinmaker",
+            "iottwinmaker",
+            "twinmaker",
+            "twin maker"
+          ],
+          "seedTier": 5
+        },
+        {
+          "name": "Amazon Kinesis Video Streams",
+          "aliases": [
+            "kinesis video streams",
+            "kinesisvideostreams",
+            "kinesis video",
+            "kinesisvideo",
+            "kvs"
+          ],
+          "seedTier": 6
+        },
+        {
+          "name": "FreeRTOS",
+          "aliases": [
+            "freertos",
+            "free rtos"
+          ],
+          "seedTier": 6
+        }
+      ]
+    },
+    {
+      "id": "2026-12-31-4",
+      "text": "Name an AWS service that can manage or audit resources across accounts.",
+      "category": "management",
+      "answers": [
+        {
+          "name": "AWS Organizations",
+          "aliases": [
+            "organizations",
+            "organisations"
+          ],
+          "seedTier": 1
+        },
+        {
+          "name": "AWS Control Tower",
+          "aliases": [
+            "control tower",
+            "controltower"
+          ],
+          "seedTier": 2
+        },
+        {
+          "name": "AWS Identity and Access Management (IAM)",
+          "aliases": [
+            "identity and access management (iam)",
+            "identityandaccessmanagement(iam)",
+            "iam",
+            "identity and access management",
+            "identityandaccessmanagement",
+            "identity access management",
+            "identityaccessmanagement"
+          ],
+          "seedTier": 3
+        },
+        {
+          "name": "AWS CloudTrail",
+          "aliases": [
+            "cloudtrail",
+            "cloud trail"
+          ],
+          "seedTier": 4
+        },
+        {
+          "name": "AWS Config",
+          "aliases": [
+            "config"
+          ],
+          "seedTier": 4
+        },
+        {
+          "name": "AWS Resource Access Manager",
+          "aliases": [
+            "resource access manager",
+            "resourceaccessmanager",
+            "ram"
+          ],
+          "seedTier": 5
+        },
+        {
+          "name": "AWS Service Catalog",
+          "aliases": [
+            "service catalog",
+            "servicecatalog"
+          ],
+          "seedTier": 5
+        },
+        {
+          "name": "AWS License Manager",
+          "aliases": [
+            "license manager",
+            "licensemanager",
+            "licence manager",
+            "licencemanager"
+          ],
+          "seedTier": 6
+        },
+        {
+          "name": "AWS Systems Manager",
+          "aliases": [
+            "systems manager",
+            "systemsmanager",
+            "ssm",
+            "parameter store",
+            "parameterstore",
+            "session manager",
+            "sessionmanager"
+          ],
+          "seedTier": 6
+        }
+      ]
+    },
+    {
+      "id": "2026-12-31-5",
+      "text": "Name an AWS service for compute-intensive machine learning.",
+      "category": "compute",
+      "answers": [
+        {
+          "name": "Amazon EC2",
+          "aliases": [
+            "ec2",
+            "elastic compute cloud",
+            "elasticcomputecloud",
+            "ec2 instances",
+            "ec2instances"
+          ],
+          "seedTier": 1
+        },
+        {
+          "name": "Amazon Elastic Container Service (ECS)",
+          "aliases": [
+            "elastic container service (ecs)",
+            "elasticcontainerservice(ecs)",
+            "ecs",
+            "elastic container service",
+            "elasticcontainerservice"
+          ],
+          "seedTier": 2
+        },
+        {
+          "name": "Amazon Elastic Kubernetes Service (EKS)",
+          "aliases": [
+            "elastic kubernetes service (eks)",
+            "elastickubernetesservice(eks)",
+            "eks",
+            "elastic kubernetes service",
+            "elastickubernetesservice"
+          ],
+          "seedTier": 2
+        },
+        {
+          "name": "Amazon SageMaker",
+          "aliases": [
+            "sagemaker",
+            "sage maker",
+            "sagemaker ai",
+            "sagemakerai",
+            "sagemaker studio",
+            "sagemakerstudio"
+          ],
+          "seedTier": 3
+        },
+        {
+          "name": "Amazon EMR",
+          "aliases": [
+            "emr",
+            "elastic mapreduce",
+            "elasticmapreduce",
+            "emr serverless",
+            "emrserverless"
+          ],
+          "seedTier": 4
+        },
+        {
+          "name": "AWS Batch",
+          "aliases": [
+            "batch"
+          ],
+          "seedTier": 4
+        },
+        {
+          "name": "Amazon Bedrock",
+          "aliases": [
+            "bedrock",
+            "bedrock agents",
+            "bedrockagents",
+            "bedrock knowledge bases",
+            "bedrockknowledgebases",
+            "bedrock guardrails",
+            "bedrockguardrails"
+          ],
+          "seedTier": 5
+        },
+        {
+          "name": "Amazon SageMaker HyperPod",
+          "aliases": [
+            "sagemaker hyperpod",
+            "sagemakerhyperpod",
+            "hyperpod",
+            "hyper pod"
+          ],
+          "seedTier": 6
+        },
+        {
+          "name": "AWS Parallel Computing Service",
+          "aliases": [
+            "parallel computing service",
+            "parallelcomputingservice",
+            "pcs"
+          ],
+          "seedTier": 6
+        }
+      ]
+    }
+  ]
+}

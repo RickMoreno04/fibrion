@@ -1,0 +1,485 @@
+{
+  "date": "2027-01-01",
+  "prompts": [
+    {
+      "id": "2027-01-01-1",
+      "text": "Name an AWS service you could use during a security investigation.",
+      "category": "security",
+      "answers": [
+        {
+          "name": "Amazon GuardDuty",
+          "aliases": [
+            "guardduty",
+            "guard duty"
+          ],
+          "seedTier": 1
+        },
+        {
+          "name": "Amazon Inspector",
+          "aliases": [
+            "inspector"
+          ],
+          "seedTier": 2
+        },
+        {
+          "name": "AWS Security Hub",
+          "aliases": [
+            "security hub",
+            "securityhub"
+          ],
+          "seedTier": 2
+        },
+        {
+          "name": "Amazon Macie",
+          "aliases": [
+            "macie"
+          ],
+          "seedTier": 3
+        },
+        {
+          "name": "Amazon Detective",
+          "aliases": [
+            "detective"
+          ],
+          "seedTier": 4
+        },
+        {
+          "name": "AWS CloudTrail",
+          "aliases": [
+            "cloudtrail",
+            "cloud trail"
+          ],
+          "seedTier": 4
+        },
+        {
+          "name": "Amazon Security Lake",
+          "aliases": [
+            "security lake",
+            "securitylake"
+          ],
+          "seedTier": 5
+        },
+        {
+          "name": "AWS Config",
+          "aliases": [
+            "config"
+          ],
+          "seedTier": 5
+        },
+        {
+          "name": "AWS IAM Access Analyzer",
+          "aliases": [
+            "iam access analyzer",
+            "iamaccessanalyzer",
+            "access analyzer",
+            "accessanalyzer"
+          ],
+          "seedTier": 6
+        },
+        {
+          "name": "AWS Security Incident Response",
+          "aliases": [
+            "security incident response",
+            "securityincidentresponse"
+          ],
+          "seedTier": 6
+        }
+      ]
+    },
+    {
+      "id": "2027-01-01-2",
+      "text": "Name an AWS service used to process or deliver video.",
+      "category": "media",
+      "answers": [
+        {
+          "name": "AWS Elemental MediaConvert",
+          "aliases": [
+            "elemental mediaconvert",
+            "elementalmediaconvert",
+            "mediaconvert",
+            "media convert"
+          ],
+          "seedTier": 1
+        },
+        {
+          "name": "AWS Elemental MediaLive",
+          "aliases": [
+            "elemental medialive",
+            "elementalmedialive",
+            "medialive",
+            "media live"
+          ],
+          "seedTier": 2
+        },
+        {
+          "name": "AWS Elemental MediaConnect",
+          "aliases": [
+            "elemental mediaconnect",
+            "elementalmediaconnect",
+            "mediaconnect",
+            "media connect"
+          ],
+          "seedTier": 3
+        },
+        {
+          "name": "AWS Elemental MediaPackage",
+          "aliases": [
+            "elemental mediapackage",
+            "elementalmediapackage",
+            "mediapackage",
+            "media package"
+          ],
+          "seedTier": 3
+        },
+        {
+          "name": "Amazon Interactive Video Service (IVS)",
+          "aliases": [
+            "interactive video service (ivs)",
+            "interactivevideoservice(ivs)",
+            "ivs",
+            "interactive video service",
+            "interactivevideoservice"
+          ],
+          "seedTier": 4
+        },
+        {
+          "name": "AWS Elemental MediaTailor",
+          "aliases": [
+            "elemental mediatailor",
+            "elementalmediatailor",
+            "mediatailor",
+            "media tailor"
+          ],
+          "seedTier": 4
+        },
+        {
+          "name": "Amazon CloudFront",
+          "aliases": [
+            "cloudfront",
+            "cloud front",
+            "cloudfront functions",
+            "cloudfrontfunctions",
+            "lambda@edge"
+          ],
+          "seedTier": 5
+        },
+        {
+          "name": "Amazon Kinesis Video Streams",
+          "aliases": [
+            "kinesis video streams",
+            "kinesisvideostreams",
+            "kinesis video",
+            "kinesisvideo",
+            "kvs"
+          ],
+          "seedTier": 5
+        },
+        {
+          "name": "Amazon Chime SDK",
+          "aliases": [
+            "chime sdk",
+            "chimesdk",
+            "chime"
+          ],
+          "seedTier": 6
+        },
+        {
+          "name": "Amazon Rekognition",
+          "aliases": [
+            "rekognition",
+            "recognition"
+          ],
+          "seedTier": 6
+        }
+      ]
+    },
+    {
+      "id": "2027-01-01-3",
+      "text": "Name an AWS service that helps a team release software.",
+      "category": "devtools",
+      "answers": [
+        {
+          "name": "AWS CodePipeline",
+          "aliases": [
+            "codepipeline",
+            "code pipeline"
+          ],
+          "seedTier": 1
+        },
+        {
+          "name": "AWS CodeBuild",
+          "aliases": [
+            "codebuild",
+            "code build"
+          ],
+          "seedTier": 2
+        },
+        {
+          "name": "AWS CodeDeploy",
+          "aliases": [
+            "codedeploy",
+            "code deploy"
+          ],
+          "seedTier": 2
+        },
+        {
+          "name": "AWS CodeCommit",
+          "aliases": [
+            "codecommit",
+            "code commit"
+          ],
+          "seedTier": 3
+        },
+        {
+          "name": "AWS CloudFormation",
+          "aliases": [
+            "cloudformation",
+            "cloud formation",
+            "cfn"
+          ],
+          "seedTier": 4
+        },
+        {
+          "name": "AWS CodeArtifact",
+          "aliases": [
+            "codeartifact",
+            "code artifact"
+          ],
+          "seedTier": 4
+        },
+        {
+          "name": "AWS Amplify",
+          "aliases": [
+            "amplify",
+            "amplify hosting",
+            "amplifyhosting"
+          ],
+          "seedTier": 5
+        },
+        {
+          "name": "AWS Cloud Development Kit (CDK)",
+          "aliases": [
+            "cloud development kit (cdk)",
+            "clouddevelopmentkit(cdk)",
+            "cdk",
+            "cloud development kit",
+            "clouddevelopmentkit"
+          ],
+          "seedTier": 5
+        },
+        {
+          "name": "AWS Device Farm",
+          "aliases": [
+            "device farm",
+            "devicefarm"
+          ],
+          "seedTier": 6
+        },
+        {
+          "name": "AWS Signer",
+          "aliases": [
+            "signer"
+          ],
+          "seedTier": 6
+        }
+      ]
+    },
+    {
+      "id": "2027-01-01-4",
+      "text": "Name an AWS service that can run your code or queries on demand.",
+      "category": "compute",
+      "answers": [
+        {
+          "name": "AWS Lambda",
+          "aliases": [
+            "lambda",
+            "lambda functions",
+            "lambdafunctions"
+          ],
+          "seedTier": 1
+        },
+        {
+          "name": "AWS Fargate",
+          "aliases": [
+            "fargate"
+          ],
+          "seedTier": 2
+        },
+        {
+          "name": "Amazon Athena",
+          "aliases": [
+            "athena"
+          ],
+          "seedTier": 3
+        },
+        {
+          "name": "AWS Glue",
+          "aliases": [
+            "glue",
+            "glue data catalog",
+            "gluedatacatalog",
+            "glue etl",
+            "glueetl"
+          ],
+          "seedTier": 3
+        },
+        {
+          "name": "AWS Step Functions",
+          "aliases": [
+            "step functions",
+            "stepfunctions",
+            "step function",
+            "stepfunction",
+            "sfn"
+          ],
+          "seedTier": 4
+        },
+        {
+          "name": "Amazon EMR",
+          "aliases": [
+            "emr",
+            "elastic mapreduce",
+            "elasticmapreduce",
+            "emr serverless",
+            "emrserverless"
+          ],
+          "seedTier": 5
+        },
+        {
+          "name": "AWS CodeBuild",
+          "aliases": [
+            "codebuild",
+            "code build"
+          ],
+          "seedTier": 5
+        },
+        {
+          "name": "Amazon CloudFront",
+          "aliases": [
+            "cloudfront",
+            "cloud front",
+            "cloudfront functions",
+            "cloudfrontfunctions",
+            "lambda@edge"
+          ],
+          "seedTier": 6
+        },
+        {
+          "name": "AWS AppSync",
+          "aliases": [
+            "appsync",
+            "app sync"
+          ],
+          "seedTier": 6
+        }
+      ]
+    },
+    {
+      "id": "2027-01-01-5",
+      "text": "Name an AWS service you could use as a backup destination.",
+      "category": "storage",
+      "answers": [
+        {
+          "name": "Amazon Simple Storage Service (S3)",
+          "aliases": [
+            "simple storage service (s3)",
+            "simplestorageservice(s3)",
+            "s3",
+            "simple storage service",
+            "simplestorageservice",
+            "s3 standard",
+            "s3standard",
+            "s3 bucket",
+            "s3bucket",
+            "s3 buckets",
+            "s3buckets"
+          ],
+          "seedTier": 1
+        },
+        {
+          "name": "Amazon S3 Glacier",
+          "aliases": [
+            "s3 glacier",
+            "s3glacier",
+            "glacier",
+            "glacier deep archive",
+            "glacierdeeparchive",
+            "s3 glacier deep archive",
+            "s3glacierdeeparchive",
+            "deep archive",
+            "deeparchive"
+          ],
+          "seedTier": 2
+        },
+        {
+          "name": "AWS Backup",
+          "aliases": [
+            "backup"
+          ],
+          "seedTier": 3
+        },
+        {
+          "name": "Amazon Elastic Block Store (EBS)",
+          "aliases": [
+            "elastic block store (ebs)",
+            "elasticblockstore(ebs)",
+            "ebs",
+            "elastic block store",
+            "elasticblockstore"
+          ],
+          "seedTier": 4
+        },
+        {
+          "name": "AWS Storage Gateway",
+          "aliases": [
+            "storage gateway",
+            "storagegateway"
+          ],
+          "seedTier": 4
+        },
+        {
+          "name": "Amazon Elastic File System (EFS)",
+          "aliases": [
+            "elastic file system (efs)",
+            "elasticfilesystem(efs)",
+            "efs",
+            "elastic file system",
+            "elasticfilesystem"
+          ],
+          "seedTier": 5
+        },
+        {
+          "name": "Amazon FSx",
+          "aliases": [
+            "fsx"
+          ],
+          "seedTier": 5
+        },
+        {
+          "name": "Amazon FSx for NetApp ONTAP",
+          "aliases": [
+            "fsx for netapp ontap",
+            "fsxfornetappontap",
+            "fsx for ontap",
+            "fsxforontap",
+            "fsx ontap",
+            "fsxontap",
+            "ontap"
+          ],
+          "seedTier": 6
+        },
+        {
+          "name": "Amazon FSx for OpenZFS",
+          "aliases": [
+            "fsx for openzfs",
+            "fsxforopenzfs",
+            "fsx openzfs",
+            "fsxopenzfs",
+            "openzfs"
+          ],
+          "seedTier": 6
+        }
+      ]
+    }
+  ]
+}

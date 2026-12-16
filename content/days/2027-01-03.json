@@ -1,0 +1,502 @@
+{
+  "date": "2027-01-03",
+  "prompts": [
+    {
+      "id": "2027-01-03-1",
+      "text": "Name an AWS service that collects or displays operational data.",
+      "category": "management",
+      "answers": [
+        {
+          "name": "Amazon CloudWatch",
+          "aliases": [
+            "cloudwatch",
+            "cloud watch",
+            "cloudwatch logs",
+            "cloudwatchlogs",
+            "cloudwatch alarms",
+            "cloudwatchalarms",
+            "cloudwatch metrics",
+            "cloudwatchmetrics"
+          ],
+          "seedTier": 1
+        },
+        {
+          "name": "AWS CloudTrail",
+          "aliases": [
+            "cloudtrail",
+            "cloud trail"
+          ],
+          "seedTier": 2
+        },
+        {
+          "name": "AWS X-Ray",
+          "aliases": [
+            "x-ray",
+            "xray",
+            "x ray"
+          ],
+          "seedTier": 2
+        },
+        {
+          "name": "AWS Config",
+          "aliases": [
+            "config"
+          ],
+          "seedTier": 3
+        },
+        {
+          "name": "Amazon Managed Grafana",
+          "aliases": [
+            "managed grafana",
+            "managedgrafana",
+            "grafana"
+          ],
+          "seedTier": 4
+        },
+        {
+          "name": "Amazon Managed Service for Prometheus",
+          "aliases": [
+            "managed service for prometheus",
+            "managedserviceforprometheus",
+            "managed prometheus",
+            "managedprometheus",
+            "prometheus",
+            "amp"
+          ],
+          "seedTier": 4
+        },
+        {
+          "name": "Amazon OpenSearch Service",
+          "aliases": [
+            "opensearch service",
+            "opensearchservice",
+            "opensearch",
+            "opensearch serverless",
+            "opensearchserverless",
+            "elasticsearch",
+            "elasticsearch service",
+            "elasticsearchservice"
+          ],
+          "seedTier": 5
+        },
+        {
+          "name": "AWS Health",
+          "aliases": [
+            "health",
+            "health dashboard",
+            "healthdashboard",
+            "personal health dashboard",
+            "personalhealthdashboard"
+          ],
+          "seedTier": 5
+        },
+        {
+          "name": "AWS Distro for OpenTelemetry",
+          "aliases": [
+            "distro for opentelemetry",
+            "distroforopentelemetry",
+            "adot",
+            "opentelemetry"
+          ],
+          "seedTier": 6
+        }
+      ]
+    },
+    {
+      "id": "2027-01-03-2",
+      "text": "Name an AWS service for compute jobs on a cluster.",
+      "category": "compute",
+      "answers": [
+        {
+          "name": "Amazon EC2",
+          "aliases": [
+            "ec2",
+            "elastic compute cloud",
+            "elasticcomputecloud",
+            "ec2 instances",
+            "ec2instances"
+          ],
+          "seedTier": 1
+        },
+        {
+          "name": "AWS Batch",
+          "aliases": [
+            "batch"
+          ],
+          "seedTier": 2
+        },
+        {
+          "name": "Amazon Elastic Kubernetes Service (EKS)",
+          "aliases": [
+            "elastic kubernetes service (eks)",
+            "elastickubernetesservice(eks)",
+            "eks",
+            "elastic kubernetes service",
+            "elastickubernetesservice"
+          ],
+          "seedTier": 3
+        },
+        {
+          "name": "Amazon EMR",
+          "aliases": [
+            "emr",
+            "elastic mapreduce",
+            "elasticmapreduce",
+            "emr serverless",
+            "emrserverless"
+          ],
+          "seedTier": 3
+        },
+        {
+          "name": "Amazon Elastic Container Service (ECS)",
+          "aliases": [
+            "elastic container service (ecs)",
+            "elasticcontainerservice(ecs)",
+            "ecs",
+            "elastic container service",
+            "elasticcontainerservice"
+          ],
+          "seedTier": 4
+        },
+        {
+          "name": "Amazon SageMaker",
+          "aliases": [
+            "sagemaker",
+            "sage maker",
+            "sagemaker ai",
+            "sagemakerai",
+            "sagemaker studio",
+            "sagemakerstudio"
+          ],
+          "seedTier": 4
+        },
+        {
+          "name": "AWS Parallel Computing Service",
+          "aliases": [
+            "parallel computing service",
+            "parallelcomputingservice",
+            "pcs"
+          ],
+          "seedTier": 5
+        },
+        {
+          "name": "Amazon SageMaker HyperPod",
+          "aliases": [
+            "sagemaker hyperpod",
+            "sagemakerhyperpod",
+            "hyperpod",
+            "hyper pod"
+          ],
+          "seedTier": 6
+        },
+        {
+          "name": "AWS ParallelCluster",
+          "aliases": [
+            "parallelcluster",
+            "parallel cluster"
+          ],
+          "seedTier": 6
+        }
+      ]
+    },
+    {
+      "id": "2027-01-03-3",
+      "text": "Name an AWS service where you can query tables with SQL.",
+      "category": "databases",
+      "answers": [
+        {
+          "name": "Amazon Aurora",
+          "aliases": [
+            "aurora",
+            "aurora mysql",
+            "auroramysql",
+            "aurora postgresql",
+            "aurorapostgresql",
+            "aurora serverless",
+            "auroraserverless"
+          ],
+          "seedTier": 1
+        },
+        {
+          "name": "Amazon RDS",
+          "aliases": [
+            "rds",
+            "relational database service",
+            "relationaldatabaseservice"
+          ],
+          "seedTier": 1
+        },
+        {
+          "name": "Amazon Athena",
+          "aliases": [
+            "athena"
+          ],
+          "seedTier": 2
+        },
+        {
+          "name": "Amazon Redshift",
+          "aliases": [
+            "redshift",
+            "redshift serverless",
+            "redshiftserverless",
+            "red shift"
+          ],
+          "seedTier": 2
+        },
+        {
+          "name": "Amazon EMR",
+          "aliases": [
+            "emr",
+            "elastic mapreduce",
+            "elasticmapreduce",
+            "emr serverless",
+            "emrserverless"
+          ],
+          "seedTier": 3
+        },
+        {
+          "name": "AWS Glue",
+          "aliases": [
+            "glue",
+            "glue data catalog",
+            "gluedatacatalog",
+            "glue etl",
+            "glueetl"
+          ],
+          "seedTier": 4
+        },
+        {
+          "name": "Amazon Aurora DSQL",
+          "aliases": [
+            "aurora dsql",
+            "auroradsql",
+            "dsql"
+          ],
+          "seedTier": 5
+        },
+        {
+          "name": "Amazon Timestream",
+          "aliases": [
+            "timestream",
+            "timestream for influxdb",
+            "timestreamforinfluxdb",
+            "timestream for liveanalytics",
+            "timestreamforliveanalytics"
+          ],
+          "seedTier": 5
+        },
+        {
+          "name": "Amazon Managed Service for Apache Flink",
+          "aliases": [
+            "managed service for apache flink",
+            "managedserviceforapacheflink",
+            "managed flink",
+            "managedflink",
+            "flink",
+            "kinesis data analytics",
+            "kinesisdataanalytics"
+          ],
+          "seedTier": 6
+        },
+        {
+          "name": "Amazon OpenSearch Service",
+          "aliases": [
+            "opensearch service",
+            "opensearchservice",
+            "opensearch",
+            "opensearch serverless",
+            "opensearchserverless",
+            "elasticsearch",
+            "elasticsearch service",
+            "elasticsearchservice"
+          ],
+          "seedTier": 6
+        }
+      ]
+    },
+    {
+      "id": "2027-01-03-4",
+      "text": "Name an AWS service for managing private network traffic.",
+      "category": "networking",
+      "answers": [
+        {
+          "name": "Amazon VPC",
+          "aliases": [
+            "vpc",
+            "virtual private cloud",
+            "virtualprivatecloud"
+          ],
+          "seedTier": 1
+        },
+        {
+          "name": "AWS Direct Connect",
+          "aliases": [
+            "direct connect",
+            "directconnect",
+            "dx"
+          ],
+          "seedTier": 2
+        },
+        {
+          "name": "AWS VPN",
+          "aliases": [
+            "vpn",
+            "site-to-site vpn",
+            "sitetositevpn",
+            "client vpn",
+            "clientvpn"
+          ],
+          "seedTier": 2
+        },
+        {
+          "name": "AWS Transit Gateway",
+          "aliases": [
+            "transit gateway",
+            "transitgateway",
+            "tgw"
+          ],
+          "seedTier": 3
+        },
+        {
+          "name": "AWS PrivateLink",
+          "aliases": [
+            "privatelink",
+            "private link",
+            "vpc endpoints",
+            "vpcendpoints"
+          ],
+          "seedTier": 4
+        },
+        {
+          "name": "Amazon VPC Lattice",
+          "aliases": [
+            "vpc lattice",
+            "vpclattice",
+            "lattice"
+          ],
+          "seedTier": 5
+        },
+        {
+          "name": "AWS Cloud WAN",
+          "aliases": [
+            "cloud wan",
+            "cloudwan"
+          ],
+          "seedTier": 5
+        },
+        {
+          "name": "AWS Network Firewall",
+          "aliases": [
+            "network firewall",
+            "networkfirewall"
+          ],
+          "seedTier": 6
+        },
+        {
+          "name": "AWS Verified Access",
+          "aliases": [
+            "verified access",
+            "verifiedaccess"
+          ],
+          "seedTier": 6
+        }
+      ]
+    },
+    {
+      "id": "2027-01-03-5",
+      "text": "Name an AWS service that can make a prediction or generate content.",
+      "category": "ml",
+      "answers": [
+        {
+          "name": "Amazon SageMaker",
+          "aliases": [
+            "sagemaker",
+            "sage maker",
+            "sagemaker ai",
+            "sagemakerai",
+            "sagemaker studio",
+            "sagemakerstudio"
+          ],
+          "seedTier": 1
+        },
+        {
+          "name": "Amazon Bedrock",
+          "aliases": [
+            "bedrock",
+            "bedrock agents",
+            "bedrockagents",
+            "bedrock knowledge bases",
+            "bedrockknowledgebases",
+            "bedrock guardrails",
+            "bedrockguardrails"
+          ],
+          "seedTier": 2
+        },
+        {
+          "name": "Amazon Rekognition",
+          "aliases": [
+            "rekognition",
+            "recognition"
+          ],
+          "seedTier": 3
+        },
+        {
+          "name": "Amazon Textract",
+          "aliases": [
+            "textract",
+            "text extract",
+            "textextract"
+          ],
+          "seedTier": 3
+        },
+        {
+          "name": "Amazon Comprehend",
+          "aliases": [
+            "comprehend"
+          ],
+          "seedTier": 4
+        },
+        {
+          "name": "Amazon Transcribe",
+          "aliases": [
+            "transcribe",
+            "transcribe medical",
+            "transcribemedical",
+            "transcribe call analytics",
+            "transcribecallanalytics"
+          ],
+          "seedTier": 5
+        },
+        {
+          "name": "Amazon Translate",
+          "aliases": [
+            "translate"
+          ],
+          "seedTier": 5
+        },
+        {
+          "name": "Amazon Lex",
+          "aliases": [
+            "lex"
+          ],
+          "seedTier": 6
+        },
+        {
+          "name": "Amazon Personalize",
+          "aliases": [
+            "personalize",
+            "personalise"
+          ],
+          "seedTier": 6
+        },
+        {
+          "name": "Amazon Polly",
+          "aliases": [
+            "polly"
+          ],
+          "seedTier": 6
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name":"ping-the-planet",
+  "deploy":{
+    "install":"corepack enable && pnpm install --frozen-lockfile",
+    "build":"pnpm check:content && pnpm build:amplify",
+    "output_directory":".amplify"
+  },
+  "backend":{
+    "auth":{
+      "appName":"Ping the planet",
+      "emailAndPassword":{"enabled":true,"minPasswordLength":8,"requireEmailVerification":true}
+    }
+  }
+}

@@ -1,0 +1,522 @@
+{
+  "date": "2026-12-19",
+  "prompts": [
+    {
+      "id": "2026-12-19-1",
+      "text": "Name an AWS service that gets traffic to your app faster or more reliably.",
+      "category": "networking",
+      "answers": [
+        {
+          "name": "Amazon CloudFront",
+          "aliases": [
+            "cloudfront",
+            "cloud front",
+            "cloudfront functions",
+            "cloudfrontfunctions",
+            "lambda@edge"
+          ],
+          "seedTier": 1
+        },
+        {
+          "name": "Amazon Route 53",
+          "aliases": [
+            "route 53",
+            "route53",
+            "r53"
+          ],
+          "seedTier": 1
+        },
+        {
+          "name": "Elastic Load Balancing (ELB)",
+          "aliases": [
+            "elastic load balancing (elb)",
+            "elasticloadbalancing(elb)",
+            "elastic load balancing",
+            "elasticloadbalancing",
+            "elb",
+            "alb",
+            "nlb",
+            "application load balancer",
+            "applicationloadbalancer",
+            "network load balancer",
+            "networkloadbalancer",
+            "gateway load balancer",
+            "gatewayloadbalancer",
+            "load balancer",
+            "loadbalancer",
+            "elastic load balancer",
+            "elasticloadbalancer"
+          ],
+          "seedTier": 2
+        },
+        {
+          "name": "Amazon API Gateway",
+          "aliases": [
+            "api gateway",
+            "apigateway",
+            "apigw"
+          ],
+          "seedTier": 3
+        },
+        {
+          "name": "AWS Global Accelerator",
+          "aliases": [
+            "global accelerator",
+            "globalaccelerator"
+          ],
+          "seedTier": 3
+        },
+        {
+          "name": "AWS Direct Connect",
+          "aliases": [
+            "direct connect",
+            "directconnect",
+            "dx"
+          ],
+          "seedTier": 4
+        },
+        {
+          "name": "AWS PrivateLink",
+          "aliases": [
+            "privatelink",
+            "private link",
+            "vpc endpoints",
+            "vpcendpoints"
+          ],
+          "seedTier": 5
+        },
+        {
+          "name": "AWS Transit Gateway",
+          "aliases": [
+            "transit gateway",
+            "transitgateway",
+            "tgw"
+          ],
+          "seedTier": 5
+        },
+        {
+          "name": "Amazon VPC Lattice",
+          "aliases": [
+            "vpc lattice",
+            "vpclattice",
+            "lattice"
+          ],
+          "seedTier": 6
+        },
+        {
+          "name": "AWS Cloud WAN",
+          "aliases": [
+            "cloud wan",
+            "cloudwan"
+          ],
+          "seedTier": 6
+        }
+      ]
+    },
+    {
+      "id": "2026-12-19-2",
+      "text": "Name an AWS service for building, storing or running containers.",
+      "category": "compute",
+      "answers": [
+        {
+          "name": "Amazon Elastic Container Service (ECS)",
+          "aliases": [
+            "elastic container service (ecs)",
+            "elasticcontainerservice(ecs)",
+            "ecs",
+            "elastic container service",
+            "elasticcontainerservice"
+          ],
+          "seedTier": 1
+        },
+        {
+          "name": "Amazon Elastic Kubernetes Service (EKS)",
+          "aliases": [
+            "elastic kubernetes service (eks)",
+            "elastickubernetesservice(eks)",
+            "eks",
+            "elastic kubernetes service",
+            "elastickubernetesservice"
+          ],
+          "seedTier": 1
+        },
+        {
+          "name": "AWS Fargate",
+          "aliases": [
+            "fargate"
+          ],
+          "seedTier": 2
+        },
+        {
+          "name": "Amazon Elastic Container Registry (ECR)",
+          "aliases": [
+            "elastic container registry (ecr)",
+            "elasticcontainerregistry(ecr)",
+            "ecr",
+            "elastic container registry",
+            "elasticcontainerregistry"
+          ],
+          "seedTier": 3
+        },
+        {
+          "name": "AWS App Runner",
+          "aliases": [
+            "app runner",
+            "apprunner"
+          ],
+          "seedTier": 3
+        },
+        {
+          "name": "Amazon Lightsail",
+          "aliases": [
+            "lightsail",
+            "light sail"
+          ],
+          "seedTier": 4
+        },
+        {
+          "name": "AWS Batch",
+          "aliases": [
+            "batch"
+          ],
+          "seedTier": 4
+        },
+        {
+          "name": "AWS Elastic Beanstalk",
+          "aliases": [
+            "elastic beanstalk",
+            "elasticbeanstalk",
+            "beanstalk"
+          ],
+          "seedTier": 5
+        },
+        {
+          "name": "Red Hat OpenShift Service on AWS",
+          "aliases": [
+            "red hat openshift service on aws",
+            "redhatopenshiftserviceonaws",
+            "rosa",
+            "openshift"
+          ],
+          "seedTier": 5
+        },
+        {
+          "name": "AWS CodeBuild",
+          "aliases": [
+            "codebuild",
+            "code build"
+          ],
+          "seedTier": 6
+        },
+        {
+          "name": "AWS Outposts",
+          "aliases": [
+            "outposts",
+            "outpost"
+          ],
+          "seedTier": 6
+        }
+      ]
+    },
+    {
+      "id": "2026-12-19-3",
+      "text": "Name an AWS service that understands text or speech.",
+      "category": "ml",
+      "answers": [
+        {
+          "name": "Amazon Comprehend",
+          "aliases": [
+            "comprehend"
+          ],
+          "seedTier": 1
+        },
+        {
+          "name": "Amazon Transcribe",
+          "aliases": [
+            "transcribe",
+            "transcribe medical",
+            "transcribemedical",
+            "transcribe call analytics",
+            "transcribecallanalytics"
+          ],
+          "seedTier": 1
+        },
+        {
+          "name": "Amazon Lex",
+          "aliases": [
+            "lex"
+          ],
+          "seedTier": 2
+        },
+        {
+          "name": "Amazon Polly",
+          "aliases": [
+            "polly"
+          ],
+          "seedTier": 2
+        },
+        {
+          "name": "Amazon Translate",
+          "aliases": [
+            "translate"
+          ],
+          "seedTier": 2
+        },
+        {
+          "name": "Amazon Bedrock",
+          "aliases": [
+            "bedrock",
+            "bedrock agents",
+            "bedrockagents",
+            "bedrock knowledge bases",
+            "bedrockknowledgebases",
+            "bedrock guardrails",
+            "bedrockguardrails"
+          ],
+          "seedTier": 3
+        },
+        {
+          "name": "Amazon Textract",
+          "aliases": [
+            "textract",
+            "text extract",
+            "textextract"
+          ],
+          "seedTier": 3
+        },
+        {
+          "name": "Amazon Kendra",
+          "aliases": [
+            "kendra"
+          ],
+          "seedTier": 4
+        },
+        {
+          "name": "Amazon Comprehend Medical",
+          "aliases": [
+            "comprehend medical",
+            "comprehendmedical"
+          ],
+          "seedTier": 5
+        },
+        {
+          "name": "Amazon Connect",
+          "aliases": [
+            "connect",
+            "connect contact center",
+            "connectcontactcenter"
+          ],
+          "seedTier": 6
+        },
+        {
+          "name": "AWS HealthScribe",
+          "aliases": [
+            "healthscribe",
+            "health scribe"
+          ],
+          "seedTier": 6
+        }
+      ]
+    },
+    {
+      "id": "2026-12-19-4",
+      "text": "Name an AWS service that protects your app from attacks.",
+      "category": "security",
+      "answers": [
+        {
+          "name": "AWS Shield",
+          "aliases": [
+            "shield",
+            "shield advanced",
+            "shieldadvanced"
+          ],
+          "seedTier": 1
+        },
+        {
+          "name": "AWS WAF",
+          "aliases": [
+            "waf",
+            "web application firewall",
+            "webapplicationfirewall"
+          ],
+          "seedTier": 1
+        },
+        {
+          "name": "Amazon GuardDuty",
+          "aliases": [
+            "guardduty",
+            "guard duty"
+          ],
+          "seedTier": 2
+        },
+        {
+          "name": "Amazon Inspector",
+          "aliases": [
+            "inspector"
+          ],
+          "seedTier": 3
+        },
+        {
+          "name": "AWS Firewall Manager",
+          "aliases": [
+            "firewall manager",
+            "firewallmanager"
+          ],
+          "seedTier": 3
+        },
+        {
+          "name": "AWS Network Firewall",
+          "aliases": [
+            "network firewall",
+            "networkfirewall"
+          ],
+          "seedTier": 3
+        },
+        {
+          "name": "AWS Security Hub",
+          "aliases": [
+            "security hub",
+            "securityhub"
+          ],
+          "seedTier": 4
+        },
+        {
+          "name": "Amazon Detective",
+          "aliases": [
+            "detective"
+          ],
+          "seedTier": 5
+        },
+        {
+          "name": "Amazon Macie",
+          "aliases": [
+            "macie"
+          ],
+          "seedTier": 5
+        },
+        {
+          "name": "AWS Verified Access",
+          "aliases": [
+            "verified access",
+            "verifiedaccess"
+          ],
+          "seedTier": 6
+        }
+      ]
+    },
+    {
+      "id": "2026-12-19-5",
+      "text": "Name an AWS service that keeps a copy of your data safe from disaster.",
+      "category": "storage",
+      "answers": [
+        {
+          "name": "AWS Backup",
+          "aliases": [
+            "backup"
+          ],
+          "seedTier": 1
+        },
+        {
+          "name": "Amazon Simple Storage Service (S3)",
+          "aliases": [
+            "simple storage service (s3)",
+            "simplestorageservice(s3)",
+            "s3",
+            "simple storage service",
+            "simplestorageservice",
+            "s3 standard",
+            "s3standard",
+            "s3 bucket",
+            "s3bucket",
+            "s3 buckets",
+            "s3buckets"
+          ],
+          "seedTier": 2
+        },
+        {
+          "name": "Amazon S3 Glacier",
+          "aliases": [
+            "s3 glacier",
+            "s3glacier",
+            "glacier",
+            "glacier deep archive",
+            "glacierdeeparchive",
+            "s3 glacier deep archive",
+            "s3glacierdeeparchive",
+            "deep archive",
+            "deeparchive"
+          ],
+          "seedTier": 3
+        },
+        {
+          "name": "AWS Elastic Disaster Recovery (DRS)",
+          "aliases": [
+            "elastic disaster recovery (drs)",
+            "elasticdisasterrecovery(drs)",
+            "elastic disaster recovery",
+            "elasticdisasterrecovery",
+            "drs"
+          ],
+          "seedTier": 3
+        },
+        {
+          "name": "Amazon Elastic Block Store (EBS)",
+          "aliases": [
+            "elastic block store (ebs)",
+            "elasticblockstore(ebs)",
+            "ebs",
+            "elastic block store",
+            "elasticblockstore"
+          ],
+          "seedTier": 4
+        },
+        {
+          "name": "AWS Storage Gateway",
+          "aliases": [
+            "storage gateway",
+            "storagegateway"
+          ],
+          "seedTier": 4
+        },
+        {
+          "name": "Amazon Aurora",
+          "aliases": [
+            "aurora",
+            "aurora mysql",
+            "auroramysql",
+            "aurora postgresql",
+            "aurorapostgresql",
+            "aurora serverless",
+            "auroraserverless"
+          ],
+          "seedTier": 5
+        },
+        {
+          "name": "Amazon DynamoDB",
+          "aliases": [
+            "dynamodb",
+            "dynamo",
+            "dynamo db",
+            "ddb"
+          ],
+          "seedTier": 5
+        },
+        {
+          "name": "Amazon FSx",
+          "aliases": [
+            "fsx"
+          ],
+          "seedTier": 6
+        },
+        {
+          "name": "AWS Resilience Hub",
+          "aliases": [
+            "resilience hub",
+            "resiliencehub"
+          ],
+          "seedTier": 6
+        }
+      ]
+    }
+  ]
+}

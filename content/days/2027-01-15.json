@@ -1,0 +1,519 @@
+{
+  "date": "2027-01-15",
+  "prompts": [
+    {
+      "id": "2027-01-15-1",
+      "text": "Name an AWS service that handles files for multiple servers.",
+      "category": "storage",
+      "answers": [
+        {
+          "name": "Amazon Simple Storage Service (S3)",
+          "aliases": [
+            "simple storage service (s3)",
+            "simplestorageservice(s3)",
+            "s3",
+            "simple storage service",
+            "simplestorageservice",
+            "s3 standard",
+            "s3standard",
+            "s3 bucket",
+            "s3bucket",
+            "s3 buckets",
+            "s3buckets"
+          ],
+          "seedTier": 1
+        },
+        {
+          "name": "Amazon Elastic File System (EFS)",
+          "aliases": [
+            "elastic file system (efs)",
+            "elasticfilesystem(efs)",
+            "efs",
+            "elastic file system",
+            "elasticfilesystem"
+          ],
+          "seedTier": 2
+        },
+        {
+          "name": "Amazon FSx",
+          "aliases": [
+            "fsx"
+          ],
+          "seedTier": 3
+        },
+        {
+          "name": "Amazon FSx for Windows File Server",
+          "aliases": [
+            "fsx for windows file server",
+            "fsxforwindowsfileserver",
+            "fsx for windows",
+            "fsxforwindows",
+            "fsx windows",
+            "fsxwindows"
+          ],
+          "seedTier": 4
+        },
+        {
+          "name": "AWS Storage Gateway",
+          "aliases": [
+            "storage gateway",
+            "storagegateway"
+          ],
+          "seedTier": 4
+        },
+        {
+          "name": "Amazon FSx for Lustre",
+          "aliases": [
+            "fsx for lustre",
+            "fsxforlustre",
+            "lustre",
+            "fsx lustre",
+            "fsxlustre"
+          ],
+          "seedTier": 5
+        },
+        {
+          "name": "Amazon FSx for NetApp ONTAP",
+          "aliases": [
+            "fsx for netapp ontap",
+            "fsxfornetappontap",
+            "fsx for ontap",
+            "fsxforontap",
+            "fsx ontap",
+            "fsxontap",
+            "ontap"
+          ],
+          "seedTier": 5
+        },
+        {
+          "name": "Amazon FSx for OpenZFS",
+          "aliases": [
+            "fsx for openzfs",
+            "fsxforopenzfs",
+            "fsx openzfs",
+            "fsxopenzfs",
+            "openzfs"
+          ],
+          "seedTier": 6
+        },
+        {
+          "name": "AWS DataSync",
+          "aliases": [
+            "datasync",
+            "data sync"
+          ],
+          "seedTier": 6
+        }
+      ]
+    },
+    {
+      "id": "2027-01-15-2",
+      "text": "Name an AWS service that enforces identity-based permissions or access policies.",
+      "category": "security",
+      "answers": [
+        {
+          "name": "AWS Identity and Access Management (IAM)",
+          "aliases": [
+            "identity and access management (iam)",
+            "identityandaccessmanagement(iam)",
+            "iam",
+            "identity and access management",
+            "identityandaccessmanagement",
+            "identity access management",
+            "identityaccessmanagement"
+          ],
+          "seedTier": 1
+        },
+        {
+          "name": "Amazon Cognito",
+          "aliases": [
+            "cognito"
+          ],
+          "seedTier": 2
+        },
+        {
+          "name": "AWS IAM Identity Center",
+          "aliases": [
+            "iam identity center",
+            "iamidentitycenter",
+            "identity center",
+            "identitycenter",
+            "sso",
+            "single sign-on",
+            "singlesignon",
+            "single sign on"
+          ],
+          "seedTier": 3
+        },
+        {
+          "name": "AWS Organizations",
+          "aliases": [
+            "organizations",
+            "organisations"
+          ],
+          "seedTier": 3
+        },
+        {
+          "name": "AWS Key Management Service (KMS)",
+          "aliases": [
+            "key management service (kms)",
+            "keymanagementservice(kms)",
+            "kms",
+            "key management service",
+            "keymanagementservice"
+          ],
+          "seedTier": 4
+        },
+        {
+          "name": "Amazon Verified Permissions",
+          "aliases": [
+            "verified permissions",
+            "verifiedpermissions"
+          ],
+          "seedTier": 5
+        },
+        {
+          "name": "AWS Resource Access Manager",
+          "aliases": [
+            "resource access manager",
+            "resourceaccessmanager",
+            "ram"
+          ],
+          "seedTier": 5
+        },
+        {
+          "name": "AWS Directory Service",
+          "aliases": [
+            "directory service",
+            "directoryservice",
+            "managed microsoft ad",
+            "managedmicrosoftad",
+            "simple ad",
+            "simplead",
+            "ad connector",
+            "adconnector"
+          ],
+          "seedTier": 6
+        },
+        {
+          "name": "AWS Verified Access",
+          "aliases": [
+            "verified access",
+            "verifiedaccess"
+          ],
+          "seedTier": 6
+        }
+      ]
+    },
+    {
+      "id": "2027-01-15-3",
+      "text": "Name an AWS service you might use to prepare data for reporting.",
+      "category": "analytics",
+      "answers": [
+        {
+          "name": "AWS Glue",
+          "aliases": [
+            "glue",
+            "glue data catalog",
+            "gluedatacatalog",
+            "glue etl",
+            "glueetl"
+          ],
+          "seedTier": 1
+        },
+        {
+          "name": "Amazon EMR",
+          "aliases": [
+            "emr",
+            "elastic mapreduce",
+            "elasticmapreduce",
+            "emr serverless",
+            "emrserverless"
+          ],
+          "seedTier": 2
+        },
+        {
+          "name": "Amazon Athena",
+          "aliases": [
+            "athena"
+          ],
+          "seedTier": 3
+        },
+        {
+          "name": "Amazon Redshift",
+          "aliases": [
+            "redshift",
+            "redshift serverless",
+            "redshiftserverless",
+            "red shift"
+          ],
+          "seedTier": 3
+        },
+        {
+          "name": "AWS Lambda",
+          "aliases": [
+            "lambda",
+            "lambda functions",
+            "lambdafunctions"
+          ],
+          "seedTier": 4
+        },
+        {
+          "name": "Amazon Managed Service for Apache Flink",
+          "aliases": [
+            "managed service for apache flink",
+            "managedserviceforapacheflink",
+            "managed flink",
+            "managedflink",
+            "flink",
+            "kinesis data analytics",
+            "kinesisdataanalytics"
+          ],
+          "seedTier": 5
+        },
+        {
+          "name": "AWS DataSync",
+          "aliases": [
+            "datasync",
+            "data sync"
+          ],
+          "seedTier": 5
+        },
+        {
+          "name": "Amazon AppFlow",
+          "aliases": [
+            "appflow",
+            "app flow"
+          ],
+          "seedTier": 6
+        },
+        {
+          "name": "AWS Database Migration Service (DMS)",
+          "aliases": [
+            "database migration service (dms)",
+            "databasemigrationservice(dms)",
+            "database migration service",
+            "databasemigrationservice",
+            "dms"
+          ],
+          "seedTier": 6
+        }
+      ]
+    },
+    {
+      "id": "2027-01-15-4",
+      "text": "Name an AWS service to help staff reach workplace apps or files.",
+      "category": "euc",
+      "answers": [
+        {
+          "name": "Amazon WorkSpaces",
+          "aliases": [
+            "workspaces",
+            "work spaces",
+            "workspaces personal",
+            "workspacespersonal",
+            "workspaces pools",
+            "workspacespools"
+          ],
+          "seedTier": 1
+        },
+        {
+          "name": "Amazon WorkSpaces Applications",
+          "aliases": [
+            "workspaces applications",
+            "workspacesapplications",
+            "appstream 2.0",
+            "appstream2.0",
+            "appstream",
+            "app stream"
+          ],
+          "seedTier": 2
+        },
+        {
+          "name": "Amazon WorkSpaces Secure Browser",
+          "aliases": [
+            "workspaces secure browser",
+            "workspacessecurebrowser",
+            "secure browser",
+            "securebrowser",
+            "workspaces web",
+            "workspacesweb"
+          ],
+          "seedTier": 3
+        },
+        {
+          "name": "Amazon WorkSpaces Thin Client",
+          "aliases": [
+            "workspaces thin client",
+            "workspacesthinclient",
+            "thin client",
+            "thinclient"
+          ],
+          "seedTier": 3
+        },
+        {
+          "name": "AWS Directory Service",
+          "aliases": [
+            "directory service",
+            "directoryservice",
+            "managed microsoft ad",
+            "managedmicrosoftad",
+            "simple ad",
+            "simplead",
+            "ad connector",
+            "adconnector"
+          ],
+          "seedTier": 4
+        },
+        {
+          "name": "AWS IAM Identity Center",
+          "aliases": [
+            "iam identity center",
+            "iamidentitycenter",
+            "identity center",
+            "identitycenter",
+            "sso",
+            "single sign-on",
+            "singlesignon",
+            "single sign on"
+          ],
+          "seedTier": 5
+        },
+        {
+          "name": "AWS Verified Access",
+          "aliases": [
+            "verified access",
+            "verifiedaccess"
+          ],
+          "seedTier": 5
+        },
+        {
+          "name": "Amazon FSx for Windows File Server",
+          "aliases": [
+            "fsx for windows file server",
+            "fsxforwindowsfileserver",
+            "fsx for windows",
+            "fsxforwindows",
+            "fsx windows",
+            "fsxwindows"
+          ],
+          "seedTier": 6
+        },
+        {
+          "name": "AWS VPN",
+          "aliases": [
+            "vpn",
+            "site-to-site vpn",
+            "sitetositevpn",
+            "client vpn",
+            "clientvpn"
+          ],
+          "seedTier": 6
+        }
+      ]
+    },
+    {
+      "id": "2027-01-15-5",
+      "text": "Name an AWS service that could run a CPU-intensive Python job.",
+      "category": "compute",
+      "answers": [
+        {
+          "name": "Amazon EC2",
+          "aliases": [
+            "ec2",
+            "elastic compute cloud",
+            "elasticcomputecloud",
+            "ec2 instances",
+            "ec2instances"
+          ],
+          "seedTier": 1
+        },
+        {
+          "name": "AWS Lambda",
+          "aliases": [
+            "lambda",
+            "lambda functions",
+            "lambdafunctions"
+          ],
+          "seedTier": 2
+        },
+        {
+          "name": "Amazon Elastic Container Service (ECS)",
+          "aliases": [
+            "elastic container service (ecs)",
+            "elasticcontainerservice(ecs)",
+            "ecs",
+            "elastic container service",
+            "elasticcontainerservice"
+          ],
+          "seedTier": 3
+        },
+        {
+          "name": "Amazon Elastic Kubernetes Service (EKS)",
+          "aliases": [
+            "elastic kubernetes service (eks)",
+            "elastickubernetesservice(eks)",
+            "eks",
+            "elastic kubernetes service",
+            "elastickubernetesservice"
+          ],
+          "seedTier": 3
+        },
+        {
+          "name": "AWS Batch",
+          "aliases": [
+            "batch"
+          ],
+          "seedTier": 4
+        },
+        {
+          "name": "AWS Fargate",
+          "aliases": [
+            "fargate"
+          ],
+          "seedTier": 4
+        },
+        {
+          "name": "Amazon EMR",
+          "aliases": [
+            "emr",
+            "elastic mapreduce",
+            "elasticmapreduce",
+            "emr serverless",
+            "emrserverless"
+          ],
+          "seedTier": 5
+        },
+        {
+          "name": "Amazon SageMaker",
+          "aliases": [
+            "sagemaker",
+            "sage maker",
+            "sagemaker ai",
+            "sagemakerai",
+            "sagemaker studio",
+            "sagemakerstudio"
+          ],
+          "seedTier": 5
+        },
+        {
+          "name": "AWS Parallel Computing Service",
+          "aliases": [
+            "parallel computing service",
+            "parallelcomputingservice",
+            "pcs"
+          ],
+          "seedTier": 6
+        },
+        {
+          "name": "AWS ParallelCluster",
+          "aliases": [
+            "parallelcluster",
+            "parallel cluster"
+          ],
+          "seedTier": 6
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,481 @@
+{
+  "date": "2027-01-18",
+  "prompts": [
+    {
+      "id": "2027-01-18-1",
+      "text": "Name an AWS service to automate the creation of cloud resources.",
+      "category": "devtools",
+      "answers": [
+        {
+          "name": "AWS CloudFormation",
+          "aliases": [
+            "cloudformation",
+            "cloud formation",
+            "cfn"
+          ],
+          "seedTier": 1
+        },
+        {
+          "name": "AWS Cloud Development Kit (CDK)",
+          "aliases": [
+            "cloud development kit (cdk)",
+            "clouddevelopmentkit(cdk)",
+            "cdk",
+            "cloud development kit",
+            "clouddevelopmentkit"
+          ],
+          "seedTier": 2
+        },
+        {
+          "name": "AWS Command Line Interface (CLI)",
+          "aliases": [
+            "command line interface (cli)",
+            "commandlineinterface(cli)",
+            "cli",
+            "command line interface",
+            "commandlineinterface"
+          ],
+          "seedTier": 3
+        },
+        {
+          "name": "AWS Serverless Application Model (SAM)",
+          "aliases": [
+            "serverless application model (sam)",
+            "serverlessapplicationmodel(sam)",
+            "sam",
+            "serverless application model",
+            "serverlessapplicationmodel"
+          ],
+          "seedTier": 3
+        },
+        {
+          "name": "AWS Systems Manager",
+          "aliases": [
+            "systems manager",
+            "systemsmanager",
+            "ssm",
+            "parameter store",
+            "parameterstore",
+            "session manager",
+            "sessionmanager"
+          ],
+          "seedTier": 4
+        },
+        {
+          "name": "AWS CodePipeline",
+          "aliases": [
+            "codepipeline",
+            "code pipeline"
+          ],
+          "seedTier": 5
+        },
+        {
+          "name": "AWS Service Catalog",
+          "aliases": [
+            "service catalog",
+            "servicecatalog"
+          ],
+          "seedTier": 5
+        },
+        {
+          "name": "AWS Cloud Control API",
+          "aliases": [
+            "cloud control api",
+            "cloudcontrolapi",
+            "cloud control",
+            "cloudcontrol"
+          ],
+          "seedTier": 6
+        },
+        {
+          "name": "AWS Launch Wizard",
+          "aliases": [
+            "launch wizard",
+            "launchwizard"
+          ],
+          "seedTier": 6
+        }
+      ]
+    },
+    {
+      "id": "2027-01-18-2",
+      "text": "Name an AWS service that could power a dynamic website.",
+      "category": "compute",
+      "answers": [
+        {
+          "name": "Amazon EC2",
+          "aliases": [
+            "ec2",
+            "elastic compute cloud",
+            "elasticcomputecloud",
+            "ec2 instances",
+            "ec2instances"
+          ],
+          "seedTier": 1
+        },
+        {
+          "name": "AWS Lambda",
+          "aliases": [
+            "lambda",
+            "lambda functions",
+            "lambdafunctions"
+          ],
+          "seedTier": 2
+        },
+        {
+          "name": "Amazon Lightsail",
+          "aliases": [
+            "lightsail",
+            "light sail"
+          ],
+          "seedTier": 3
+        },
+        {
+          "name": "AWS Fargate",
+          "aliases": [
+            "fargate"
+          ],
+          "seedTier": 3
+        },
+        {
+          "name": "AWS App Runner",
+          "aliases": [
+            "app runner",
+            "apprunner"
+          ],
+          "seedTier": 4
+        },
+        {
+          "name": "AWS Elastic Beanstalk",
+          "aliases": [
+            "elastic beanstalk",
+            "elasticbeanstalk",
+            "beanstalk"
+          ],
+          "seedTier": 4
+        },
+        {
+          "name": "Amazon Elastic Container Service (ECS)",
+          "aliases": [
+            "elastic container service (ecs)",
+            "elasticcontainerservice(ecs)",
+            "ecs",
+            "elastic container service",
+            "elasticcontainerservice"
+          ],
+          "seedTier": 5
+        },
+        {
+          "name": "Amazon Elastic Kubernetes Service (EKS)",
+          "aliases": [
+            "elastic kubernetes service (eks)",
+            "elastickubernetesservice(eks)",
+            "eks",
+            "elastic kubernetes service",
+            "elastickubernetesservice"
+          ],
+          "seedTier": 5
+        },
+        {
+          "name": "AWS Amplify",
+          "aliases": [
+            "amplify",
+            "amplify hosting",
+            "amplifyhosting"
+          ],
+          "seedTier": 6
+        },
+        {
+          "name": "Red Hat OpenShift Service on AWS",
+          "aliases": [
+            "red hat openshift service on aws",
+            "redhatopenshiftserviceonaws",
+            "rosa",
+            "openshift"
+          ],
+          "seedTier": 6
+        }
+      ]
+    },
+    {
+      "id": "2027-01-18-3",
+      "text": "Name an AWS service that supports data recovery after accidental deletion.",
+      "category": "storage",
+      "answers": [
+        {
+          "name": "AWS Backup",
+          "aliases": [
+            "backup"
+          ],
+          "seedTier": 1
+        },
+        {
+          "name": "Amazon Simple Storage Service (S3)",
+          "aliases": [
+            "simple storage service (s3)",
+            "simplestorageservice(s3)",
+            "s3",
+            "simple storage service",
+            "simplestorageservice",
+            "s3 standard",
+            "s3standard",
+            "s3 bucket",
+            "s3bucket",
+            "s3 buckets",
+            "s3buckets"
+          ],
+          "seedTier": 2
+        },
+        {
+          "name": "Amazon Elastic Block Store (EBS)",
+          "aliases": [
+            "elastic block store (ebs)",
+            "elasticblockstore(ebs)",
+            "ebs",
+            "elastic block store",
+            "elasticblockstore"
+          ],
+          "seedTier": 3
+        },
+        {
+          "name": "Amazon Elastic File System (EFS)",
+          "aliases": [
+            "elastic file system (efs)",
+            "elasticfilesystem(efs)",
+            "efs",
+            "elastic file system",
+            "elasticfilesystem"
+          ],
+          "seedTier": 3
+        },
+        {
+          "name": "Amazon FSx",
+          "aliases": [
+            "fsx"
+          ],
+          "seedTier": 4
+        },
+        {
+          "name": "AWS Storage Gateway",
+          "aliases": [
+            "storage gateway",
+            "storagegateway"
+          ],
+          "seedTier": 4
+        },
+        {
+          "name": "Amazon RDS",
+          "aliases": [
+            "rds",
+            "relational database service",
+            "relationaldatabaseservice"
+          ],
+          "seedTier": 5
+        },
+        {
+          "name": "AWS Elastic Disaster Recovery (DRS)",
+          "aliases": [
+            "elastic disaster recovery (drs)",
+            "elasticdisasterrecovery(drs)",
+            "elastic disaster recovery",
+            "elasticdisasterrecovery",
+            "drs"
+          ],
+          "seedTier": 5
+        },
+        {
+          "name": "Amazon FSx for NetApp ONTAP",
+          "aliases": [
+            "fsx for netapp ontap",
+            "fsxfornetappontap",
+            "fsx for ontap",
+            "fsxforontap",
+            "fsx ontap",
+            "fsxontap",
+            "ontap"
+          ],
+          "seedTier": 6
+        },
+        {
+          "name": "Amazon FSx for OpenZFS",
+          "aliases": [
+            "fsx for openzfs",
+            "fsxforopenzfs",
+            "fsx openzfs",
+            "fsxopenzfs",
+            "openzfs"
+          ],
+          "seedTier": 6
+        }
+      ]
+    },
+    {
+      "id": "2027-01-18-4",
+      "text": "Name an AWS service that helps assess policies or produce audit evidence.",
+      "category": "security",
+      "answers": [
+        {
+          "name": "AWS CloudTrail",
+          "aliases": [
+            "cloudtrail",
+            "cloud trail"
+          ],
+          "seedTier": 1
+        },
+        {
+          "name": "AWS Config",
+          "aliases": [
+            "config"
+          ],
+          "seedTier": 2
+        },
+        {
+          "name": "AWS Artifact",
+          "aliases": [
+            "artifact"
+          ],
+          "seedTier": 3
+        },
+        {
+          "name": "AWS Security Hub",
+          "aliases": [
+            "security hub",
+            "securityhub"
+          ],
+          "seedTier": 3
+        },
+        {
+          "name": "AWS Audit Manager",
+          "aliases": [
+            "audit manager",
+            "auditmanager"
+          ],
+          "seedTier": 4
+        },
+        {
+          "name": "AWS Control Tower",
+          "aliases": [
+            "control tower",
+            "controltower"
+          ],
+          "seedTier": 5
+        },
+        {
+          "name": "AWS Organizations",
+          "aliases": [
+            "organizations",
+            "organisations"
+          ],
+          "seedTier": 5
+        },
+        {
+          "name": "Amazon Macie",
+          "aliases": [
+            "macie"
+          ],
+          "seedTier": 6
+        },
+        {
+          "name": "AWS IAM Access Analyzer",
+          "aliases": [
+            "iam access analyzer",
+            "iamaccessanalyzer",
+            "access analyzer",
+            "accessanalyzer"
+          ],
+          "seedTier": 6
+        }
+      ]
+    },
+    {
+      "id": "2027-01-18-5",
+      "text": "Name an AWS service for training, evaluating or deploying machine learning.",
+      "category": "ml",
+      "answers": [
+        {
+          "name": "Amazon SageMaker",
+          "aliases": [
+            "sagemaker",
+            "sage maker",
+            "sagemaker ai",
+            "sagemakerai",
+            "sagemaker studio",
+            "sagemakerstudio"
+          ],
+          "seedTier": 1
+        },
+        {
+          "name": "Amazon Bedrock",
+          "aliases": [
+            "bedrock",
+            "bedrock agents",
+            "bedrockagents",
+            "bedrock knowledge bases",
+            "bedrockknowledgebases",
+            "bedrock guardrails",
+            "bedrockguardrails"
+          ],
+          "seedTier": 2
+        },
+        {
+          "name": "Amazon SageMaker Ground Truth",
+          "aliases": [
+            "sagemaker ground truth",
+            "sagemakergroundtruth",
+            "ground truth",
+            "groundtruth"
+          ],
+          "seedTier": 3
+        },
+        {
+          "name": "Amazon Augmented AI",
+          "aliases": [
+            "augmented ai",
+            "augmentedai",
+            "a2i"
+          ],
+          "seedTier": 4
+        },
+        {
+          "name": "Amazon SageMaker Canvas",
+          "aliases": [
+            "sagemaker canvas",
+            "sagemakercanvas",
+            "canvas"
+          ],
+          "seedTier": 5
+        },
+        {
+          "name": "Amazon SageMaker HyperPod",
+          "aliases": [
+            "sagemaker hyperpod",
+            "sagemakerhyperpod",
+            "hyperpod",
+            "hyper pod"
+          ],
+          "seedTier": 5
+        },
+        {
+          "name": "Amazon Bedrock AgentCore",
+          "aliases": [
+            "bedrock agentcore",
+            "bedrockagentcore",
+            "agentcore",
+            "agent core"
+          ],
+          "seedTier": 6
+        },
+        {
+          "name": "Amazon SageMaker Unified Studio",
+          "aliases": [
+            "sagemaker unified studio",
+            "sagemakerunifiedstudio",
+            "unified studio",
+            "unifiedstudio"
+          ],
+          "seedTier": 6
+        }
+      ]
+    }
+  ]
+}

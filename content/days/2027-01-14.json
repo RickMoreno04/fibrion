@@ -1,0 +1,512 @@
+{
+  "date": "2027-01-14",
+  "prompts": [
+    {
+      "id": "2027-01-14-1",
+      "text": "Name an AWS service that could run a Docker workload.",
+      "category": "compute",
+      "answers": [
+        {
+          "name": "Amazon EC2",
+          "aliases": [
+            "ec2",
+            "elastic compute cloud",
+            "elasticcomputecloud",
+            "ec2 instances",
+            "ec2instances"
+          ],
+          "seedTier": 1
+        },
+        {
+          "name": "Amazon Elastic Container Service (ECS)",
+          "aliases": [
+            "elastic container service (ecs)",
+            "elasticcontainerservice(ecs)",
+            "ecs",
+            "elastic container service",
+            "elasticcontainerservice"
+          ],
+          "seedTier": 2
+        },
+        {
+          "name": "Amazon Elastic Kubernetes Service (EKS)",
+          "aliases": [
+            "elastic kubernetes service (eks)",
+            "elastickubernetesservice(eks)",
+            "eks",
+            "elastic kubernetes service",
+            "elastickubernetesservice"
+          ],
+          "seedTier": 2
+        },
+        {
+          "name": "AWS Batch",
+          "aliases": [
+            "batch"
+          ],
+          "seedTier": 3
+        },
+        {
+          "name": "AWS Fargate",
+          "aliases": [
+            "fargate"
+          ],
+          "seedTier": 3
+        },
+        {
+          "name": "Amazon Lightsail",
+          "aliases": [
+            "lightsail",
+            "light sail"
+          ],
+          "seedTier": 4
+        },
+        {
+          "name": "AWS App Runner",
+          "aliases": [
+            "app runner",
+            "apprunner"
+          ],
+          "seedTier": 5
+        },
+        {
+          "name": "AWS Elastic Beanstalk",
+          "aliases": [
+            "elastic beanstalk",
+            "elasticbeanstalk",
+            "beanstalk"
+          ],
+          "seedTier": 5
+        },
+        {
+          "name": "AWS Lambda",
+          "aliases": [
+            "lambda",
+            "lambda functions",
+            "lambdafunctions"
+          ],
+          "seedTier": 6
+        },
+        {
+          "name": "AWS Outposts",
+          "aliases": [
+            "outposts",
+            "outpost"
+          ],
+          "seedTier": 6
+        },
+        {
+          "name": "Red Hat OpenShift Service on AWS",
+          "aliases": [
+            "red hat openshift service on aws",
+            "redhatopenshiftserviceonaws",
+            "rosa",
+            "openshift"
+          ],
+          "seedTier": 6
+        }
+      ]
+    },
+    {
+      "id": "2027-01-14-2",
+      "text": "Name an AWS service with a multi-zone data store.",
+      "category": "databases",
+      "answers": [
+        {
+          "name": "Amazon DynamoDB",
+          "aliases": [
+            "dynamodb",
+            "dynamo",
+            "dynamo db",
+            "ddb"
+          ],
+          "seedTier": 1
+        },
+        {
+          "name": "Amazon Aurora",
+          "aliases": [
+            "aurora",
+            "aurora mysql",
+            "auroramysql",
+            "aurora postgresql",
+            "aurorapostgresql",
+            "aurora serverless",
+            "auroraserverless"
+          ],
+          "seedTier": 2
+        },
+        {
+          "name": "Amazon ElastiCache",
+          "aliases": [
+            "elasticache",
+            "elastic cache",
+            "elasticcache"
+          ],
+          "seedTier": 3
+        },
+        {
+          "name": "Amazon RDS",
+          "aliases": [
+            "rds",
+            "relational database service",
+            "relationaldatabaseservice"
+          ],
+          "seedTier": 3
+        },
+        {
+          "name": "Amazon DocumentDB",
+          "aliases": [
+            "documentdb",
+            "document db",
+            "docdb"
+          ],
+          "seedTier": 4
+        },
+        {
+          "name": "Amazon Neptune",
+          "aliases": [
+            "neptune"
+          ],
+          "seedTier": 4
+        },
+        {
+          "name": "Amazon Keyspaces (for Apache Cassandra)",
+          "aliases": [
+            "keyspaces (for apache cassandra)",
+            "keyspaces(forapachecassandra)",
+            "keyspaces",
+            "managed cassandra",
+            "managedcassandra"
+          ],
+          "seedTier": 5
+        },
+        {
+          "name": "Amazon MemoryDB",
+          "aliases": [
+            "memorydb",
+            "memory db",
+            "memorydb for redis",
+            "memorydbforredis"
+          ],
+          "seedTier": 5
+        },
+        {
+          "name": "Amazon Aurora DSQL",
+          "aliases": [
+            "aurora dsql",
+            "auroradsql",
+            "dsql"
+          ],
+          "seedTier": 6
+        },
+        {
+          "name": "Amazon Redshift",
+          "aliases": [
+            "redshift",
+            "redshift serverless",
+            "redshiftserverless",
+            "red shift"
+          ],
+          "seedTier": 6
+        }
+      ]
+    },
+    {
+      "id": "2027-01-14-3",
+      "text": "Name an AWS service that helps secure a public endpoint or network.",
+      "category": "security",
+      "answers": [
+        {
+          "name": "AWS WAF",
+          "aliases": [
+            "waf",
+            "web application firewall",
+            "webapplicationfirewall"
+          ],
+          "seedTier": 1
+        },
+        {
+          "name": "AWS Shield",
+          "aliases": [
+            "shield",
+            "shield advanced",
+            "shieldadvanced"
+          ],
+          "seedTier": 2
+        },
+        {
+          "name": "Amazon VPC",
+          "aliases": [
+            "vpc",
+            "virtual private cloud",
+            "virtualprivatecloud"
+          ],
+          "seedTier": 3
+        },
+        {
+          "name": "AWS Network Firewall",
+          "aliases": [
+            "network firewall",
+            "networkfirewall"
+          ],
+          "seedTier": 3
+        },
+        {
+          "name": "AWS Firewall Manager",
+          "aliases": [
+            "firewall manager",
+            "firewallmanager"
+          ],
+          "seedTier": 4
+        },
+        {
+          "name": "Amazon CloudFront",
+          "aliases": [
+            "cloudfront",
+            "cloud front",
+            "cloudfront functions",
+            "cloudfrontfunctions",
+            "lambda@edge"
+          ],
+          "seedTier": 5
+        },
+        {
+          "name": "AWS Verified Access",
+          "aliases": [
+            "verified access",
+            "verifiedaccess"
+          ],
+          "seedTier": 5
+        },
+        {
+          "name": "Amazon Route 53",
+          "aliases": [
+            "route 53",
+            "route53",
+            "r53"
+          ],
+          "seedTier": 6
+        },
+        {
+          "name": "Elastic Load Balancing (ELB)",
+          "aliases": [
+            "elastic load balancing (elb)",
+            "elasticloadbalancing(elb)",
+            "elastic load balancing",
+            "elasticloadbalancing",
+            "elb",
+            "alb",
+            "nlb",
+            "application load balancer",
+            "applicationloadbalancer",
+            "network load balancer",
+            "networkloadbalancer",
+            "gateway load balancer",
+            "gatewayloadbalancer",
+            "load balancer",
+            "loadbalancer",
+            "elastic load balancer",
+            "elasticloadbalancer"
+          ],
+          "seedTier": 6
+        }
+      ]
+    },
+    {
+      "id": "2027-01-14-4",
+      "text": "Name an AWS service that helps teams make sense of stored datasets.",
+      "category": "analytics",
+      "answers": [
+        {
+          "name": "Amazon Athena",
+          "aliases": [
+            "athena"
+          ],
+          "seedTier": 1
+        },
+        {
+          "name": "Amazon Redshift",
+          "aliases": [
+            "redshift",
+            "redshift serverless",
+            "redshiftserverless",
+            "red shift"
+          ],
+          "seedTier": 2
+        },
+        {
+          "name": "AWS Glue",
+          "aliases": [
+            "glue",
+            "glue data catalog",
+            "gluedatacatalog",
+            "glue etl",
+            "glueetl"
+          ],
+          "seedTier": 2
+        },
+        {
+          "name": "Amazon EMR",
+          "aliases": [
+            "emr",
+            "elastic mapreduce",
+            "elasticmapreduce",
+            "emr serverless",
+            "emrserverless"
+          ],
+          "seedTier": 3
+        },
+        {
+          "name": "AWS Lake Formation",
+          "aliases": [
+            "lake formation",
+            "lakeformation"
+          ],
+          "seedTier": 4
+        },
+        {
+          "name": "Amazon DataZone",
+          "aliases": [
+            "datazone",
+            "data zone"
+          ],
+          "seedTier": 5
+        },
+        {
+          "name": "AWS Quick Sight",
+          "aliases": [
+            "quick sight",
+            "quicksight",
+            "quick suite",
+            "quicksuite",
+            "quick"
+          ],
+          "seedTier": 5
+        },
+        {
+          "name": "Amazon OpenSearch Service",
+          "aliases": [
+            "opensearch service",
+            "opensearchservice",
+            "opensearch",
+            "opensearch serverless",
+            "opensearchserverless",
+            "elasticsearch",
+            "elasticsearch service",
+            "elasticsearchservice"
+          ],
+          "seedTier": 6
+        },
+        {
+          "name": "AWS Clean Rooms",
+          "aliases": [
+            "clean rooms",
+            "cleanrooms",
+            "clean room",
+            "cleanroom"
+          ],
+          "seedTier": 6
+        }
+      ]
+    },
+    {
+      "id": "2027-01-14-5",
+      "text": "Name an AWS service that can help migrate data off local hardware.",
+      "category": "migration",
+      "answers": [
+        {
+          "name": "AWS DataSync",
+          "aliases": [
+            "datasync",
+            "data sync"
+          ],
+          "seedTier": 1
+        },
+        {
+          "name": "AWS Database Migration Service (DMS)",
+          "aliases": [
+            "database migration service (dms)",
+            "databasemigrationservice(dms)",
+            "database migration service",
+            "databasemigrationservice",
+            "dms"
+          ],
+          "seedTier": 2
+        },
+        {
+          "name": "AWS Transfer Family",
+          "aliases": [
+            "transfer family",
+            "transferfamily",
+            "transfer for sftp",
+            "transferforsftp",
+            "sftp"
+          ],
+          "seedTier": 2
+        },
+        {
+          "name": "AWS Transform MGN",
+          "aliases": [
+            "transform mgn",
+            "transformmgn",
+            "application migration service",
+            "applicationmigrationservice",
+            "mgn"
+          ],
+          "seedTier": 3
+        },
+        {
+          "name": "AWS Direct Connect",
+          "aliases": [
+            "direct connect",
+            "directconnect",
+            "dx"
+          ],
+          "seedTier": 4
+        },
+        {
+          "name": "AWS Storage Gateway",
+          "aliases": [
+            "storage gateway",
+            "storagegateway"
+          ],
+          "seedTier": 4
+        },
+        {
+          "name": "AWS Snowball",
+          "aliases": [
+            "snowball"
+          ],
+          "seedTier": 5
+        },
+        {
+          "name": "AWS Snowball Edge",
+          "aliases": [
+            "snowball edge",
+            "snowballedge"
+          ],
+          "seedTier": 5
+        },
+        {
+          "name": "AWS Data Transfer Terminal",
+          "aliases": [
+            "data transfer terminal",
+            "datatransferterminal"
+          ],
+          "seedTier": 6
+        },
+        {
+          "name": "AWS Elastic Disaster Recovery (DRS)",
+          "aliases": [
+            "elastic disaster recovery (drs)",
+            "elasticdisasterrecovery(drs)",
+            "elastic disaster recovery",
+            "elasticdisasterrecovery",
+            "drs"
+          ],
+          "seedTier": 6
+        }
+      ]
+    }
+  ]
+}

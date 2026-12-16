@@ -1,0 +1,637 @@
+{
+  "date": "2026-12-16",
+  "prompts": [
+    {
+      "id": "2026-12-16-1",
+      "text": "Name an AWS service that helps transfer data from local hardware into AWS.",
+      "category": "migration",
+      "answers": [
+        {
+          "name": "AWS DataSync",
+          "aliases": [
+            "datasync",
+            "data sync"
+          ],
+          "seedTier": 1
+        },
+        {
+          "name": "AWS Snowball",
+          "aliases": [
+            "snowball"
+          ],
+          "seedTier": 1
+        },
+        {
+          "name": "AWS Transfer Family",
+          "aliases": [
+            "transfer family",
+            "transferfamily",
+            "transfer for sftp",
+            "transferforsftp",
+            "sftp"
+          ],
+          "seedTier": 2
+        },
+        {
+          "name": "AWS Database Migration Service (DMS)",
+          "aliases": [
+            "database migration service (dms)",
+            "databasemigrationservice(dms)",
+            "database migration service",
+            "databasemigrationservice",
+            "dms"
+          ],
+          "seedTier": 3
+        },
+        {
+          "name": "AWS Snow Family",
+          "aliases": [
+            "snow family",
+            "snowfamily",
+            "snow"
+          ],
+          "seedTier": 3
+        },
+        {
+          "name": "AWS Snowball Edge",
+          "aliases": [
+            "snowball edge",
+            "snowballedge"
+          ],
+          "seedTier": 3
+        },
+        {
+          "name": "AWS Direct Connect",
+          "aliases": [
+            "direct connect",
+            "directconnect",
+            "dx"
+          ],
+          "seedTier": 4
+        },
+        {
+          "name": "AWS Storage Gateway",
+          "aliases": [
+            "storage gateway",
+            "storagegateway"
+          ],
+          "seedTier": 4
+        },
+        {
+          "name": "AWS Transform MGN",
+          "aliases": [
+            "transform mgn",
+            "transformmgn",
+            "application migration service",
+            "applicationmigrationservice",
+            "mgn"
+          ],
+          "seedTier": 5
+        },
+        {
+          "name": "AWS Data Transfer Terminal",
+          "aliases": [
+            "data transfer terminal",
+            "datatransferterminal"
+          ],
+          "seedTier": 6
+        }
+      ]
+    },
+    {
+      "id": "2026-12-16-2",
+      "text": "Name a managed database on AWS.",
+      "category": "databases",
+      "answers": [
+        {
+          "name": "Amazon DynamoDB",
+          "aliases": [
+            "dynamodb",
+            "dynamo",
+            "dynamo db",
+            "ddb"
+          ],
+          "seedTier": 1
+        },
+        {
+          "name": "Amazon RDS",
+          "aliases": [
+            "rds",
+            "relational database service",
+            "relationaldatabaseservice"
+          ],
+          "seedTier": 1
+        },
+        {
+          "name": "Amazon Aurora",
+          "aliases": [
+            "aurora",
+            "aurora mysql",
+            "auroramysql",
+            "aurora postgresql",
+            "aurorapostgresql",
+            "aurora serverless",
+            "auroraserverless"
+          ],
+          "seedTier": 2
+        },
+        {
+          "name": "Amazon Redshift",
+          "aliases": [
+            "redshift",
+            "redshift serverless",
+            "redshiftserverless",
+            "red shift"
+          ],
+          "seedTier": 2
+        },
+        {
+          "name": "Amazon DocumentDB",
+          "aliases": [
+            "documentdb",
+            "document db",
+            "docdb"
+          ],
+          "seedTier": 3
+        },
+        {
+          "name": "Amazon ElastiCache",
+          "aliases": [
+            "elasticache",
+            "elastic cache",
+            "elasticcache"
+          ],
+          "seedTier": 3
+        },
+        {
+          "name": "Amazon Keyspaces (for Apache Cassandra)",
+          "aliases": [
+            "keyspaces (for apache cassandra)",
+            "keyspaces(forapachecassandra)",
+            "keyspaces",
+            "managed cassandra",
+            "managedcassandra"
+          ],
+          "seedTier": 4
+        },
+        {
+          "name": "Amazon Neptune",
+          "aliases": [
+            "neptune"
+          ],
+          "seedTier": 4
+        },
+        {
+          "name": "Amazon Timestream",
+          "aliases": [
+            "timestream",
+            "timestream for influxdb",
+            "timestreamforinfluxdb",
+            "timestream for liveanalytics",
+            "timestreamforliveanalytics"
+          ],
+          "seedTier": 4
+        },
+        {
+          "name": "Amazon Aurora DSQL",
+          "aliases": [
+            "aurora dsql",
+            "auroradsql",
+            "dsql"
+          ],
+          "seedTier": 5
+        },
+        {
+          "name": "Amazon MemoryDB",
+          "aliases": [
+            "memorydb",
+            "memory db",
+            "memorydb for redis",
+            "memorydbforredis"
+          ],
+          "seedTier": 5
+        },
+        {
+          "name": "Amazon SimpleDB",
+          "aliases": [
+            "simpledb",
+            "simple db"
+          ],
+          "seedTier": 6
+        }
+      ]
+    },
+    {
+      "id": "2026-12-16-3",
+      "text": "Name an AWS service that uses machine learning.",
+      "category": "ml",
+      "answers": [
+        {
+          "name": "Amazon Bedrock",
+          "aliases": [
+            "bedrock",
+            "bedrock agents",
+            "bedrockagents",
+            "bedrock knowledge bases",
+            "bedrockknowledgebases",
+            "bedrock guardrails",
+            "bedrockguardrails"
+          ],
+          "seedTier": 1
+        },
+        {
+          "name": "Amazon SageMaker",
+          "aliases": [
+            "sagemaker",
+            "sage maker",
+            "sagemaker ai",
+            "sagemakerai",
+            "sagemaker studio",
+            "sagemakerstudio"
+          ],
+          "seedTier": 1
+        },
+        {
+          "name": "Amazon Q",
+          "aliases": [
+            "q"
+          ],
+          "seedTier": 2
+        },
+        {
+          "name": "Amazon Rekognition",
+          "aliases": [
+            "rekognition",
+            "recognition"
+          ],
+          "seedTier": 2
+        },
+        {
+          "name": "Amazon Comprehend",
+          "aliases": [
+            "comprehend"
+          ],
+          "seedTier": 3
+        },
+        {
+          "name": "Amazon Polly",
+          "aliases": [
+            "polly"
+          ],
+          "seedTier": 3
+        },
+        {
+          "name": "Amazon Textract",
+          "aliases": [
+            "textract",
+            "text extract",
+            "textextract"
+          ],
+          "seedTier": 3
+        },
+        {
+          "name": "Amazon Transcribe",
+          "aliases": [
+            "transcribe",
+            "transcribe medical",
+            "transcribemedical",
+            "transcribe call analytics",
+            "transcribecallanalytics"
+          ],
+          "seedTier": 3
+        },
+        {
+          "name": "Amazon Translate",
+          "aliases": [
+            "translate"
+          ],
+          "seedTier": 3
+        },
+        {
+          "name": "Amazon Kendra",
+          "aliases": [
+            "kendra"
+          ],
+          "seedTier": 4
+        },
+        {
+          "name": "Amazon Lex",
+          "aliases": [
+            "lex"
+          ],
+          "seedTier": 4
+        },
+        {
+          "name": "Amazon Augmented AI",
+          "aliases": [
+            "augmented ai",
+            "augmentedai",
+            "a2i"
+          ],
+          "seedTier": 5
+        },
+        {
+          "name": "Amazon Personalize",
+          "aliases": [
+            "personalize",
+            "personalise"
+          ],
+          "seedTier": 5
+        },
+        {
+          "name": "Amazon Comprehend Medical",
+          "aliases": [
+            "comprehend medical",
+            "comprehendmedical"
+          ],
+          "seedTier": 6
+        },
+        {
+          "name": "AWS HealthScribe",
+          "aliases": [
+            "healthscribe",
+            "health scribe"
+          ],
+          "seedTier": 6
+        }
+      ]
+    },
+    {
+      "id": "2026-12-16-4",
+      "text": "Name an AWS service that runs code or containers without managing servers.",
+      "category": "compute",
+      "answers": [
+        {
+          "name": "AWS Lambda",
+          "aliases": [
+            "lambda",
+            "lambda functions",
+            "lambdafunctions"
+          ],
+          "seedTier": 1
+        },
+        {
+          "name": "AWS Fargate",
+          "aliases": [
+            "fargate"
+          ],
+          "seedTier": 2
+        },
+        {
+          "name": "Amazon Elastic Container Service (ECS)",
+          "aliases": [
+            "elastic container service (ecs)",
+            "elasticcontainerservice(ecs)",
+            "ecs",
+            "elastic container service",
+            "elasticcontainerservice"
+          ],
+          "seedTier": 3
+        },
+        {
+          "name": "Amazon Elastic Kubernetes Service (EKS)",
+          "aliases": [
+            "elastic kubernetes service (eks)",
+            "elastickubernetesservice(eks)",
+            "eks",
+            "elastic kubernetes service",
+            "elastickubernetesservice"
+          ],
+          "seedTier": 3
+        },
+        {
+          "name": "AWS App Runner",
+          "aliases": [
+            "app runner",
+            "apprunner"
+          ],
+          "seedTier": 3
+        },
+        {
+          "name": "AWS Batch",
+          "aliases": [
+            "batch"
+          ],
+          "seedTier": 4
+        },
+        {
+          "name": "AWS CodeBuild",
+          "aliases": [
+            "codebuild",
+            "code build"
+          ],
+          "seedTier": 4
+        },
+        {
+          "name": "AWS Glue",
+          "aliases": [
+            "glue",
+            "glue data catalog",
+            "gluedatacatalog",
+            "glue etl",
+            "glueetl"
+          ],
+          "seedTier": 4
+        },
+        {
+          "name": "Amazon EMR",
+          "aliases": [
+            "emr",
+            "elastic mapreduce",
+            "elasticmapreduce",
+            "emr serverless",
+            "emrserverless"
+          ],
+          "seedTier": 5
+        },
+        {
+          "name": "AWS Amplify",
+          "aliases": [
+            "amplify",
+            "amplify hosting",
+            "amplifyhosting"
+          ],
+          "seedTier": 5
+        },
+        {
+          "name": "Amazon CloudFront",
+          "aliases": [
+            "cloudfront",
+            "cloud front",
+            "cloudfront functions",
+            "cloudfrontfunctions",
+            "lambda@edge"
+          ],
+          "seedTier": 6
+        }
+      ]
+    },
+    {
+      "id": "2026-12-16-5",
+      "text": "Name an AWS service you can use for data analytics.",
+      "category": "analytics",
+      "answers": [
+        {
+          "name": "Amazon Athena",
+          "aliases": [
+            "athena"
+          ],
+          "seedTier": 1
+        },
+        {
+          "name": "Amazon Redshift",
+          "aliases": [
+            "redshift",
+            "redshift serverless",
+            "redshiftserverless",
+            "red shift"
+          ],
+          "seedTier": 1
+        },
+        {
+          "name": "Amazon Kinesis Data Streams",
+          "aliases": [
+            "kinesis data streams",
+            "kinesisdatastreams",
+            "kinesis",
+            "kinesis streams",
+            "kinesisstreams",
+            "kds"
+          ],
+          "seedTier": 2
+        },
+        {
+          "name": "AWS Glue",
+          "aliases": [
+            "glue",
+            "glue data catalog",
+            "gluedatacatalog",
+            "glue etl",
+            "glueetl"
+          ],
+          "seedTier": 2
+        },
+        {
+          "name": "AWS Quick Sight",
+          "aliases": [
+            "quick sight",
+            "quicksight",
+            "quick suite",
+            "quicksuite",
+            "quick"
+          ],
+          "seedTier": 2
+        },
+        {
+          "name": "Amazon EMR",
+          "aliases": [
+            "emr",
+            "elastic mapreduce",
+            "elasticmapreduce",
+            "emr serverless",
+            "emrserverless"
+          ],
+          "seedTier": 3
+        },
+        {
+          "name": "Amazon OpenSearch Service",
+          "aliases": [
+            "opensearch service",
+            "opensearchservice",
+            "opensearch",
+            "opensearch serverless",
+            "opensearchserverless",
+            "elasticsearch",
+            "elasticsearch service",
+            "elasticsearchservice"
+          ],
+          "seedTier": 3
+        },
+        {
+          "name": "Amazon Data Firehose",
+          "aliases": [
+            "data firehose",
+            "datafirehose",
+            "firehose",
+            "kinesis data firehose",
+            "kinesisdatafirehose",
+            "kinesis firehose",
+            "kinesisfirehose"
+          ],
+          "seedTier": 4
+        },
+        {
+          "name": "Amazon Managed Streaming for Apache Kafka (MSK)",
+          "aliases": [
+            "managed streaming for apache kafka (msk)",
+            "managedstreamingforapachekafka(msk)",
+            "msk",
+            "managed streaming for apache kafka",
+            "managedstreamingforapachekafka",
+            "managed kafka",
+            "managedkafka",
+            "msk serverless",
+            "mskserverless",
+            "kafka"
+          ],
+          "seedTier": 4
+        },
+        {
+          "name": "AWS Lake Formation",
+          "aliases": [
+            "lake formation",
+            "lakeformation"
+          ],
+          "seedTier": 4
+        },
+        {
+          "name": "Amazon DataZone",
+          "aliases": [
+            "datazone",
+            "data zone"
+          ],
+          "seedTier": 5
+        },
+        {
+          "name": "Amazon Managed Service for Apache Flink",
+          "aliases": [
+            "managed service for apache flink",
+            "managedserviceforapacheflink",
+            "managed flink",
+            "managedflink",
+            "flink",
+            "kinesis data analytics",
+            "kinesisdataanalytics"
+          ],
+          "seedTier": 5
+        },
+        {
+          "name": "AWS Clean Rooms",
+          "aliases": [
+            "clean rooms",
+            "cleanrooms",
+            "clean room",
+            "cleanroom"
+          ],
+          "seedTier": 5
+        },
+        {
+          "name": "Amazon Neptune Analytics",
+          "aliases": [
+            "neptune analytics",
+            "neptuneanalytics"
+          ],
+          "seedTier": 6
+        },
+        {
+          "name": "AWS Entity Resolution",
+          "aliases": [
+            "entity resolution",
+            "entityresolution"
+          ],
+          "seedTier": 6
+        }
+      ]
+    }
+  ]
+}

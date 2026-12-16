@@ -1,0 +1,481 @@
+{
+  "date": "2027-01-12",
+  "prompts": [
+    {
+      "id": "2027-01-12-1",
+      "text": "Name an AWS service that can make sense of human language.",
+      "category": "ml",
+      "answers": [
+        {
+          "name": "Amazon Bedrock",
+          "aliases": [
+            "bedrock",
+            "bedrock agents",
+            "bedrockagents",
+            "bedrock knowledge bases",
+            "bedrockknowledgebases",
+            "bedrock guardrails",
+            "bedrockguardrails"
+          ],
+          "seedTier": 1
+        },
+        {
+          "name": "Amazon SageMaker",
+          "aliases": [
+            "sagemaker",
+            "sage maker",
+            "sagemaker ai",
+            "sagemakerai",
+            "sagemaker studio",
+            "sagemakerstudio"
+          ],
+          "seedTier": 2
+        },
+        {
+          "name": "Amazon Comprehend",
+          "aliases": [
+            "comprehend"
+          ],
+          "seedTier": 3
+        },
+        {
+          "name": "Amazon Translate",
+          "aliases": [
+            "translate"
+          ],
+          "seedTier": 3
+        },
+        {
+          "name": "Amazon Lex",
+          "aliases": [
+            "lex"
+          ],
+          "seedTier": 4
+        },
+        {
+          "name": "Amazon Kendra",
+          "aliases": [
+            "kendra"
+          ],
+          "seedTier": 5
+        },
+        {
+          "name": "Amazon Textract",
+          "aliases": [
+            "textract",
+            "text extract",
+            "textextract"
+          ],
+          "seedTier": 5
+        },
+        {
+          "name": "Amazon Comprehend Medical",
+          "aliases": [
+            "comprehend medical",
+            "comprehendmedical"
+          ],
+          "seedTier": 6
+        },
+        {
+          "name": "Amazon Q Business",
+          "aliases": [
+            "q business",
+            "qbusiness"
+          ],
+          "seedTier": 6
+        }
+      ]
+    },
+    {
+      "id": "2027-01-12-2",
+      "text": "Name an AWS service that helps a team manage cloud spending.",
+      "category": "cost",
+      "answers": [
+        {
+          "name": "AWS Cost Explorer",
+          "aliases": [
+            "cost explorer",
+            "costexplorer"
+          ],
+          "seedTier": 1
+        },
+        {
+          "name": "AWS Budgets",
+          "aliases": [
+            "budgets",
+            "budget"
+          ],
+          "seedTier": 2
+        },
+        {
+          "name": "AWS Billing and Cost Management",
+          "aliases": [
+            "billing and cost management",
+            "billingandcostmanagement",
+            "billing"
+          ],
+          "seedTier": 3
+        },
+        {
+          "name": "AWS Compute Optimizer",
+          "aliases": [
+            "compute optimizer",
+            "computeoptimizer"
+          ],
+          "seedTier": 4
+        },
+        {
+          "name": "AWS Cost and Usage Report",
+          "aliases": [
+            "cost and usage report",
+            "costandusagereport",
+            "cost and usage reports",
+            "costandusagereports",
+            "cur"
+          ],
+          "seedTier": 4
+        },
+        {
+          "name": "AWS Cost Anomaly Detection",
+          "aliases": [
+            "cost anomaly detection",
+            "costanomalydetection"
+          ],
+          "seedTier": 5
+        },
+        {
+          "name": "AWS Trusted Advisor",
+          "aliases": [
+            "trusted advisor",
+            "trustedadvisor"
+          ],
+          "seedTier": 5
+        },
+        {
+          "name": "AWS Billing Conductor",
+          "aliases": [
+            "billing conductor",
+            "billingconductor"
+          ],
+          "seedTier": 6
+        },
+        {
+          "name": "AWS Data Exports",
+          "aliases": [
+            "data exports",
+            "dataexports"
+          ],
+          "seedTier": 6
+        }
+      ]
+    },
+    {
+      "id": "2027-01-12-3",
+      "text": "Name an AWS service for running compute jobs on either Arm or x86.",
+      "category": "compute",
+      "answers": [
+        {
+          "name": "Amazon EC2",
+          "aliases": [
+            "ec2",
+            "elastic compute cloud",
+            "elasticcomputecloud",
+            "ec2 instances",
+            "ec2instances"
+          ],
+          "seedTier": 1
+        },
+        {
+          "name": "AWS Lambda",
+          "aliases": [
+            "lambda",
+            "lambda functions",
+            "lambdafunctions"
+          ],
+          "seedTier": 2
+        },
+        {
+          "name": "Amazon Elastic Container Service (ECS)",
+          "aliases": [
+            "elastic container service (ecs)",
+            "elasticcontainerservice(ecs)",
+            "ecs",
+            "elastic container service",
+            "elasticcontainerservice"
+          ],
+          "seedTier": 3
+        },
+        {
+          "name": "AWS Fargate",
+          "aliases": [
+            "fargate"
+          ],
+          "seedTier": 3
+        },
+        {
+          "name": "Amazon Elastic Kubernetes Service (EKS)",
+          "aliases": [
+            "elastic kubernetes service (eks)",
+            "elastickubernetesservice(eks)",
+            "eks",
+            "elastic kubernetes service",
+            "elastickubernetesservice"
+          ],
+          "seedTier": 4
+        },
+        {
+          "name": "AWS Batch",
+          "aliases": [
+            "batch"
+          ],
+          "seedTier": 5
+        },
+        {
+          "name": "AWS CodeBuild",
+          "aliases": [
+            "codebuild",
+            "code build"
+          ],
+          "seedTier": 5
+        },
+        {
+          "name": "Amazon EMR",
+          "aliases": [
+            "emr",
+            "elastic mapreduce",
+            "elasticmapreduce",
+            "emr serverless",
+            "emrserverless"
+          ],
+          "seedTier": 6
+        },
+        {
+          "name": "AWS Outposts",
+          "aliases": [
+            "outposts",
+            "outpost"
+          ],
+          "seedTier": 6
+        }
+      ]
+    },
+    {
+      "id": "2027-01-12-4",
+      "text": "Name an AWS service you could use to keep a collection of photos.",
+      "category": "storage",
+      "answers": [
+        {
+          "name": "Amazon Simple Storage Service (S3)",
+          "aliases": [
+            "simple storage service (s3)",
+            "simplestorageservice(s3)",
+            "s3",
+            "simple storage service",
+            "simplestorageservice",
+            "s3 standard",
+            "s3standard",
+            "s3 bucket",
+            "s3bucket",
+            "s3 buckets",
+            "s3buckets"
+          ],
+          "seedTier": 1
+        },
+        {
+          "name": "Amazon Elastic Block Store (EBS)",
+          "aliases": [
+            "elastic block store (ebs)",
+            "elasticblockstore(ebs)",
+            "ebs",
+            "elastic block store",
+            "elasticblockstore"
+          ],
+          "seedTier": 2
+        },
+        {
+          "name": "Amazon Elastic File System (EFS)",
+          "aliases": [
+            "elastic file system (efs)",
+            "elasticfilesystem(efs)",
+            "efs",
+            "elastic file system",
+            "elasticfilesystem"
+          ],
+          "seedTier": 2
+        },
+        {
+          "name": "Amazon FSx",
+          "aliases": [
+            "fsx"
+          ],
+          "seedTier": 3
+        },
+        {
+          "name": "Amazon S3 Glacier",
+          "aliases": [
+            "s3 glacier",
+            "s3glacier",
+            "glacier",
+            "glacier deep archive",
+            "glacierdeeparchive",
+            "s3 glacier deep archive",
+            "s3glacierdeeparchive",
+            "deep archive",
+            "deeparchive"
+          ],
+          "seedTier": 4
+        },
+        {
+          "name": "AWS Storage Gateway",
+          "aliases": [
+            "storage gateway",
+            "storagegateway"
+          ],
+          "seedTier": 4
+        },
+        {
+          "name": "Amazon FSx for Lustre",
+          "aliases": [
+            "fsx for lustre",
+            "fsxforlustre",
+            "lustre",
+            "fsx lustre",
+            "fsxlustre"
+          ],
+          "seedTier": 5
+        },
+        {
+          "name": "Amazon FSx for Windows File Server",
+          "aliases": [
+            "fsx for windows file server",
+            "fsxforwindowsfileserver",
+            "fsx for windows",
+            "fsxforwindows",
+            "fsx windows",
+            "fsxwindows"
+          ],
+          "seedTier": 5
+        },
+        {
+          "name": "Amazon FSx for NetApp ONTAP",
+          "aliases": [
+            "fsx for netapp ontap",
+            "fsxfornetappontap",
+            "fsx for ontap",
+            "fsxforontap",
+            "fsx ontap",
+            "fsxontap",
+            "ontap"
+          ],
+          "seedTier": 6
+        },
+        {
+          "name": "Amazon FSx for OpenZFS",
+          "aliases": [
+            "fsx for openzfs",
+            "fsxforopenzfs",
+            "fsx openzfs",
+            "fsxopenzfs",
+            "openzfs"
+          ],
+          "seedTier": 6
+        }
+      ]
+    },
+    {
+      "id": "2027-01-12-5",
+      "text": "Name an AWS service that can manage digital credentials or encryption keys.",
+      "category": "security",
+      "answers": [
+        {
+          "name": "AWS Key Management Service (KMS)",
+          "aliases": [
+            "key management service (kms)",
+            "keymanagementservice(kms)",
+            "kms",
+            "key management service",
+            "keymanagementservice"
+          ],
+          "seedTier": 1
+        },
+        {
+          "name": "AWS Secrets Manager",
+          "aliases": [
+            "secrets manager",
+            "secretsmanager",
+            "secret manager",
+            "secretmanager"
+          ],
+          "seedTier": 2
+        },
+        {
+          "name": "AWS Certificate Manager",
+          "aliases": [
+            "certificate manager",
+            "certificatemanager",
+            "acm"
+          ],
+          "seedTier": 3
+        },
+        {
+          "name": "AWS CloudHSM",
+          "aliases": [
+            "cloudhsm",
+            "cloud hsm"
+          ],
+          "seedTier": 4
+        },
+        {
+          "name": "AWS Identity and Access Management (IAM)",
+          "aliases": [
+            "identity and access management (iam)",
+            "identityandaccessmanagement(iam)",
+            "iam",
+            "identity and access management",
+            "identityandaccessmanagement",
+            "identity access management",
+            "identityaccessmanagement"
+          ],
+          "seedTier": 4
+        },
+        {
+          "name": "AWS Private Certificate Authority",
+          "aliases": [
+            "private certificate authority",
+            "privatecertificateauthority",
+            "private ca",
+            "privateca",
+            "acm pca",
+            "acmpca",
+            "pca"
+          ],
+          "seedTier": 5
+        },
+        {
+          "name": "AWS Signer",
+          "aliases": [
+            "signer"
+          ],
+          "seedTier": 5
+        },
+        {
+          "name": "AWS IoT Core",
+          "aliases": [
+            "iot core",
+            "iotcore",
+            "iot"
+          ],
+          "seedTier": 6
+        },
+        {
+          "name": "AWS Payment Cryptography",
+          "aliases": [
+            "payment cryptography",
+            "paymentcryptography"
+          ],
+          "seedTier": 6
+        }
+      ]
+    }
+  ]
+}

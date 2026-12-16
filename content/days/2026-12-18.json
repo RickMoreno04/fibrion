@@ -1,0 +1,566 @@
+{
+  "date": "2026-12-18",
+  "prompts": [
+    {
+      "id": "2026-12-18-1",
+      "text": "Name an AWS service that stores files or objects.",
+      "category": "storage",
+      "answers": [
+        {
+          "name": "Amazon Simple Storage Service (S3)",
+          "aliases": [
+            "simple storage service (s3)",
+            "simplestorageservice(s3)",
+            "s3",
+            "simple storage service",
+            "simplestorageservice",
+            "s3 standard",
+            "s3standard",
+            "s3 bucket",
+            "s3bucket",
+            "s3 buckets",
+            "s3buckets"
+          ],
+          "seedTier": 1
+        },
+        {
+          "name": "Amazon Elastic Block Store (EBS)",
+          "aliases": [
+            "elastic block store (ebs)",
+            "elasticblockstore(ebs)",
+            "ebs",
+            "elastic block store",
+            "elasticblockstore"
+          ],
+          "seedTier": 2
+        },
+        {
+          "name": "Amazon Elastic File System (EFS)",
+          "aliases": [
+            "elastic file system (efs)",
+            "elasticfilesystem(efs)",
+            "efs",
+            "elastic file system",
+            "elasticfilesystem"
+          ],
+          "seedTier": 2
+        },
+        {
+          "name": "Amazon FSx",
+          "aliases": [
+            "fsx"
+          ],
+          "seedTier": 3
+        },
+        {
+          "name": "Amazon S3 Glacier",
+          "aliases": [
+            "s3 glacier",
+            "s3glacier",
+            "glacier",
+            "glacier deep archive",
+            "glacierdeeparchive",
+            "s3 glacier deep archive",
+            "s3glacierdeeparchive",
+            "deep archive",
+            "deeparchive"
+          ],
+          "seedTier": 3
+        },
+        {
+          "name": "Amazon FSx for Lustre",
+          "aliases": [
+            "fsx for lustre",
+            "fsxforlustre",
+            "lustre",
+            "fsx lustre",
+            "fsxlustre"
+          ],
+          "seedTier": 4
+        },
+        {
+          "name": "AWS Storage Gateway",
+          "aliases": [
+            "storage gateway",
+            "storagegateway"
+          ],
+          "seedTier": 4
+        },
+        {
+          "name": "Amazon FSx for NetApp ONTAP",
+          "aliases": [
+            "fsx for netapp ontap",
+            "fsxfornetappontap",
+            "fsx for ontap",
+            "fsxforontap",
+            "fsx ontap",
+            "fsxontap",
+            "ontap"
+          ],
+          "seedTier": 5
+        },
+        {
+          "name": "Amazon FSx for Windows File Server",
+          "aliases": [
+            "fsx for windows file server",
+            "fsxforwindowsfileserver",
+            "fsx for windows",
+            "fsxforwindows",
+            "fsx windows",
+            "fsxwindows"
+          ],
+          "seedTier": 5
+        },
+        {
+          "name": "Amazon S3 Express One Zone",
+          "aliases": [
+            "s3 express one zone",
+            "s3expressonezone",
+            "s3 express",
+            "s3express",
+            "express one zone",
+            "expressonezone"
+          ],
+          "seedTier": 5
+        },
+        {
+          "name": "Amazon FSx for OpenZFS",
+          "aliases": [
+            "fsx for openzfs",
+            "fsxforopenzfs",
+            "fsx openzfs",
+            "fsxopenzfs",
+            "openzfs"
+          ],
+          "seedTier": 6
+        },
+        {
+          "name": "Amazon S3 Tables",
+          "aliases": [
+            "s3 tables",
+            "s3tables"
+          ],
+          "seedTier": 6
+        }
+      ]
+    },
+    {
+      "id": "2026-12-18-2",
+      "text": "Name an AWS service that controls who can do what in your account.",
+      "category": "security",
+      "answers": [
+        {
+          "name": "AWS Identity and Access Management (IAM)",
+          "aliases": [
+            "identity and access management (iam)",
+            "identityandaccessmanagement(iam)",
+            "iam",
+            "identity and access management",
+            "identityandaccessmanagement",
+            "identity access management",
+            "identityaccessmanagement"
+          ],
+          "seedTier": 1
+        },
+        {
+          "name": "AWS IAM Identity Center",
+          "aliases": [
+            "iam identity center",
+            "iamidentitycenter",
+            "identity center",
+            "identitycenter",
+            "sso",
+            "single sign-on",
+            "singlesignon",
+            "single sign on"
+          ],
+          "seedTier": 2
+        },
+        {
+          "name": "AWS Organizations",
+          "aliases": [
+            "organizations",
+            "organisations"
+          ],
+          "seedTier": 2
+        },
+        {
+          "name": "Amazon Cognito",
+          "aliases": [
+            "cognito"
+          ],
+          "seedTier": 3
+        },
+        {
+          "name": "AWS Control Tower",
+          "aliases": [
+            "control tower",
+            "controltower"
+          ],
+          "seedTier": 4
+        },
+        {
+          "name": "Amazon Verified Permissions",
+          "aliases": [
+            "verified permissions",
+            "verifiedpermissions"
+          ],
+          "seedTier": 5
+        },
+        {
+          "name": "AWS IAM Access Analyzer",
+          "aliases": [
+            "iam access analyzer",
+            "iamaccessanalyzer",
+            "access analyzer",
+            "accessanalyzer"
+          ],
+          "seedTier": 5
+        },
+        {
+          "name": "AWS Resource Access Manager",
+          "aliases": [
+            "resource access manager",
+            "resourceaccessmanager",
+            "ram"
+          ],
+          "seedTier": 5
+        },
+        {
+          "name": "AWS Directory Service",
+          "aliases": [
+            "directory service",
+            "directoryservice",
+            "managed microsoft ad",
+            "managedmicrosoftad",
+            "simple ad",
+            "simplead",
+            "ad connector",
+            "adconnector"
+          ],
+          "seedTier": 6
+        }
+      ]
+    },
+    {
+      "id": "2026-12-18-3",
+      "text": "Name an AWS service that helps you see what's happening in your app.",
+      "category": "management",
+      "answers": [
+        {
+          "name": "Amazon CloudWatch",
+          "aliases": [
+            "cloudwatch",
+            "cloud watch",
+            "cloudwatch logs",
+            "cloudwatchlogs",
+            "cloudwatch alarms",
+            "cloudwatchalarms",
+            "cloudwatch metrics",
+            "cloudwatchmetrics"
+          ],
+          "seedTier": 1
+        },
+        {
+          "name": "AWS CloudTrail",
+          "aliases": [
+            "cloudtrail",
+            "cloud trail"
+          ],
+          "seedTier": 2
+        },
+        {
+          "name": "AWS X-Ray",
+          "aliases": [
+            "x-ray",
+            "xray",
+            "x ray"
+          ],
+          "seedTier": 2
+        },
+        {
+          "name": "Amazon Managed Grafana",
+          "aliases": [
+            "managed grafana",
+            "managedgrafana",
+            "grafana"
+          ],
+          "seedTier": 3
+        },
+        {
+          "name": "Amazon Inspector",
+          "aliases": [
+            "inspector"
+          ],
+          "seedTier": 4
+        },
+        {
+          "name": "Amazon Managed Service for Prometheus",
+          "aliases": [
+            "managed service for prometheus",
+            "managedserviceforprometheus",
+            "managed prometheus",
+            "managedprometheus",
+            "prometheus",
+            "amp"
+          ],
+          "seedTier": 4
+        },
+        {
+          "name": "Amazon OpenSearch Service",
+          "aliases": [
+            "opensearch service",
+            "opensearchservice",
+            "opensearch",
+            "opensearch serverless",
+            "opensearchserverless",
+            "elasticsearch",
+            "elasticsearch service",
+            "elasticsearchservice"
+          ],
+          "seedTier": 4
+        },
+        {
+          "name": "AWS Config",
+          "aliases": [
+            "config"
+          ],
+          "seedTier": 5
+        },
+        {
+          "name": "AWS Distro for OpenTelemetry",
+          "aliases": [
+            "distro for opentelemetry",
+            "distroforopentelemetry",
+            "adot",
+            "opentelemetry"
+          ],
+          "seedTier": 5
+        },
+        {
+          "name": "AWS Health",
+          "aliases": [
+            "health",
+            "health dashboard",
+            "healthdashboard",
+            "personal health dashboard",
+            "personalhealthdashboard"
+          ],
+          "seedTier": 5
+        },
+        {
+          "name": "AWS Resource Explorer",
+          "aliases": [
+            "resource explorer",
+            "resourceexplorer"
+          ],
+          "seedTier": 6
+        }
+      ]
+    },
+    {
+      "id": "2026-12-18-4",
+      "text": "Name an AWS service that sends messages between parts of an app.",
+      "category": "integration",
+      "answers": [
+        {
+          "name": "Amazon Simple Notification Service (SNS)",
+          "aliases": [
+            "simple notification service (sns)",
+            "simplenotificationservice(sns)",
+            "sns",
+            "simple notification service",
+            "simplenotificationservice"
+          ],
+          "seedTier": 1
+        },
+        {
+          "name": "Amazon Simple Queue Service (SQS)",
+          "aliases": [
+            "simple queue service (sqs)",
+            "simplequeueservice(sqs)",
+            "sqs",
+            "simple queue service",
+            "simplequeueservice"
+          ],
+          "seedTier": 1
+        },
+        {
+          "name": "Amazon EventBridge",
+          "aliases": [
+            "eventbridge",
+            "event bridge",
+            "cloudwatch events",
+            "cloudwatchevents",
+            "eventbridge pipes",
+            "eventbridgepipes",
+            "eventbridge scheduler",
+            "eventbridgescheduler"
+          ],
+          "seedTier": 2
+        },
+        {
+          "name": "Amazon Kinesis Data Streams",
+          "aliases": [
+            "kinesis data streams",
+            "kinesisdatastreams",
+            "kinesis",
+            "kinesis streams",
+            "kinesisstreams",
+            "kds"
+          ],
+          "seedTier": 3
+        },
+        {
+          "name": "Amazon MQ",
+          "aliases": [
+            "mq",
+            "activemq",
+            "rabbitmq"
+          ],
+          "seedTier": 3
+        },
+        {
+          "name": "Amazon Managed Streaming for Apache Kafka (MSK)",
+          "aliases": [
+            "managed streaming for apache kafka (msk)",
+            "managedstreamingforapachekafka(msk)",
+            "msk",
+            "managed streaming for apache kafka",
+            "managedstreamingforapachekafka",
+            "managed kafka",
+            "managedkafka",
+            "msk serverless",
+            "mskserverless",
+            "kafka"
+          ],
+          "seedTier": 4
+        },
+        {
+          "name": "AWS Step Functions",
+          "aliases": [
+            "step functions",
+            "stepfunctions",
+            "step function",
+            "stepfunction",
+            "sfn"
+          ],
+          "seedTier": 4
+        },
+        {
+          "name": "AWS AppSync",
+          "aliases": [
+            "appsync",
+            "app sync"
+          ],
+          "seedTier": 5
+        },
+        {
+          "name": "AWS IoT Core",
+          "aliases": [
+            "iot core",
+            "iotcore",
+            "iot"
+          ],
+          "seedTier": 5
+        },
+        {
+          "name": "Amazon Simple Workflow Service (SWF)",
+          "aliases": [
+            "simple workflow service (swf)",
+            "simpleworkflowservice(swf)",
+            "simple workflow service",
+            "simpleworkflowservice",
+            "simple workflow",
+            "simpleworkflow",
+            "swf"
+          ],
+          "seedTier": 6
+        },
+        {
+          "name": "AWS B2B Data Interchange",
+          "aliases": [
+            "b2b data interchange",
+            "b2bdatainterchange",
+            "b2bi"
+          ],
+          "seedTier": 6
+        }
+      ]
+    },
+    {
+      "id": "2026-12-18-5",
+      "text": "Name an AWS service for working with source code or build artifacts.",
+      "category": "devtools",
+      "answers": [
+        {
+          "name": "AWS CodeCommit",
+          "aliases": [
+            "codecommit",
+            "code commit"
+          ],
+          "seedTier": 1
+        },
+        {
+          "name": "AWS CodePipeline",
+          "aliases": [
+            "codepipeline",
+            "code pipeline"
+          ],
+          "seedTier": 1
+        },
+        {
+          "name": "AWS CodeBuild",
+          "aliases": [
+            "codebuild",
+            "code build"
+          ],
+          "seedTier": 2
+        },
+        {
+          "name": "AWS CodeDeploy",
+          "aliases": [
+            "codedeploy",
+            "code deploy"
+          ],
+          "seedTier": 2
+        },
+        {
+          "name": "AWS CodeArtifact",
+          "aliases": [
+            "codeartifact",
+            "code artifact"
+          ],
+          "seedTier": 3
+        },
+        {
+          "name": "AWS Amplify",
+          "aliases": [
+            "amplify",
+            "amplify hosting",
+            "amplifyhosting"
+          ],
+          "seedTier": 4
+        },
+        {
+          "name": "AWS CloudShell",
+          "aliases": [
+            "cloudshell",
+            "cloud shell"
+          ],
+          "seedTier": 5
+        },
+        {
+          "name": "Amazon Q Developer",
+          "aliases": [
+            "q developer",
+            "qdeveloper",
+            "codewhisperer",
+            "code whisperer"
+          ],
+          "seedTier": 6
+        }
+      ]
+    }
+  ]
+}
