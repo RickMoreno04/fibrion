@@ -1,9 +1,13 @@
+'use client'
 import { hallStyle, type Place } from '@/lib/journey'
 import { useEffect, useRef, type CSSProperties } from 'react'
 import { fiberRoute } from '@/lib/timeline/fiber'
+import { boostCount } from '@/lib/timeline/run'
 import type { Stage } from '@/lib/timeline/stage'
 import { type Outcome } from '@/lib/tiers'
-import { bedrock, drawNetwork } from './fiberArt'
+import { planBiomes, type BiomeSpec } from '@/lib/biomes'
+import { bedrockPatterns, drawNetwork } from './fiberArt'
+import { createHd2dCompositor, type Hd2dCompositor } from './Hd2dCompositor'
 
 type Props = {
   origin: Place
@@ -20,6 +24,7 @@ type Props = {
   reduced: boolean
   moving: boolean
   ready: () => void
+  onBiomeChange?: (biome: BiomeSpec) => void
 }
 
 export default function Network({
@@ -37,10 +42,33 @@ export default function Network({
   reduced,
   moving,
   ready,
+  onBiomeChange,
 }: Props) {
   const counter = useRef<HTMLDivElement>(null)
   const canvas = useRef<HTMLCanvasElement>(null)
   const site = useRef<HTMLDivElement>(null)
+  const offscreenRef = useRef<HTMLCanvasElement | null>(null)
+  const compositorRef = useRef<Hd2dCompositor | null>(null)
+  const biomeCallbackRef = useRef(onBiomeChange)
+  useEffect(() => {
+    biomeCallbackRef.current = onBiomeChange
+  }, [onBiomeChange])
+
+  // Initialize one persistent Three.js HD-2D WebGL compositor per Network mount
+  useEffect(() => {
+    const display = canvas.current
+    if (!display) return
+    const offscreen = document.createElement('canvas')
+    const comp = createHd2dCompositor(display, offscreen)
+    offscreenRef.current = comp ? offscreen : null
+    compositorRef.current = comp
+    return () => {
+      comp?.dispose()
+      compositorRef.current = null
+      offscreenRef.current = null
+    }
+  }, [])
+
   useEffect(() => {
     const image = new Image()
     const portrait = window.matchMedia('(max-aspect-ratio: 4/5)')
@@ -50,33 +78,52 @@ export default function Network({
       image.onload = image.onerror = null
     }
   }, [ready, origin.hall])
+
   useEffect(() => {
     const layer = canvas.current!,
       surface = site.current!,
       label = counter.current!
-    const ctx = layer.getContext('2d')
+    const drawTarget = offscreenRef.current ?? layer
+    const ctx = drawTarget.getContext('2d')
     if (!ctx) return
     const reef = submarine && !reduced ? new Image() : null
     if (reef) reef.src = '/art/reef.webp'
-    const pattern = ctx.createPattern(bedrock(), 'repeat')!
+    const patterns = bedrockPatterns(ctx)
+    const plan = planBiomes({
+      origin: origin.code,
+      destination: destination.code,
+      submarine,
+      area,
+      boosts: boostCount(tier),
+    })
+
     let width = 0,
       port = 0,
       ground = 0,
       scale = 0,
       route: ReturnType<typeof fiberRoute>
     let frame = 0,
-      last = -Infinity
+      last = -Infinity,
+      prevTime = performance.now(),
+      lastBoost = 0,
+      impulse = 0,
+      lastBiomeId = ''
+
     const draw = (now: number) => {
       if (!reduced || (moving && !waiting && stage.arrival < 0)) frame = requestAnimationFrame(draw)
       if (!moving && now - last < 60) return
+      const dt = Math.min(0.1, Math.max(0.001, (now - prevTime) / 1000))
+      prevTime = now
       last = now
+
       const p = waiting ? 1 : moving ? stage.progress : 0
       ctx.clearRect(0, 0, width, 400)
       const view = drawNetwork(
         ctx,
-        pattern,
+        patterns,
         reef,
         route,
+        plan,
         tier,
         p,
         waiting ? 3.5 : stage.arrival,
@@ -87,6 +134,27 @@ export default function Network({
         moving,
         reduced,
       )
+
+      // Kinetic boost impulse for Three.js HD-2D camera zoom & light flare
+      if (moving && view.boost > lastBoost && !reduced) impulse = 1
+      lastBoost = moving ? view.boost : 0
+      impulse *= Math.exp(-dt * 4.2)
+
+      // Composite through Three.js HD-2D WebGL shader (dynamic Pip light + selective neon bloom + caustics)
+      const comp = compositorRef.current
+      if (comp && width > 0) {
+        comp.render({
+          pipU: Math.max(0, Math.min(1, view.packetX / width)),
+          pipV: Math.max(0, Math.min(1, 1 - view.packetY / 400)),
+          tone: view.tone,
+          time: reduced ? 0 : now / 1000,
+          atSea: view.atSea,
+          moving,
+          boost: view.boost,
+          impulse: reduced ? 0 : impulse,
+        })
+      }
+
       const offset = view.receiving ? route.length : 0
       surface.style.transform =
         'translate3d(' +
@@ -114,6 +182,12 @@ export default function Network({
       const medium = view.atSea ? 'submarine' : 'land'
       if (layer.dataset.medium !== medium) layer.dataset.medium = medium
       if (layer.dataset.segment !== segment) layer.dataset.segment = segment
+      if (layer.dataset.biome !== view.biome.id) layer.dataset.biome = view.biome.id
+      if (view.biome.id !== lastBiomeId) {
+        lastBiomeId = view.biome.id
+        biomeCallbackRef.current?.(view.biome)
+      }
+
       // The counter follows Pip, including across the underground pause.
       const visible =
         moving && (tier > 0 || meters > 0) && (view.crossing || (view.receiving && stage.arrival < 0))
@@ -131,6 +205,7 @@ export default function Network({
             'translate(' + view.packetX * scale + 'px,' + view.packetY * scale + 'px)'
       }
     }
+
     function resize() {
       cancelAnimationFrame(frame)
       const w = layer.clientWidth,
@@ -138,7 +213,6 @@ export default function Network({
       if (!w || !h) return
       scale = h / 400
       width = w / scale
-      // The projector is part of the rendered floor, 65% down both camera views.
       ground = 400
       port = 260
       route = fiberRoute(width, tier, submarine, {
@@ -150,8 +224,11 @@ export default function Network({
         destination: destination.code,
         area,
       })
-      layer.width = Math.round(width * 2)
-      layer.height = 800
+      const pxW = Math.round(width * 2)
+      const pxH = 800
+      drawTarget.width = pxW
+      drawTarget.height = pxH
+      compositorRef.current?.resize(pxW, pxH)
       ctx!.setTransform(2, 0, 0, 2, 0, 0)
       ctx!.imageSmoothingEnabled = false
       last = -Infinity
@@ -179,6 +256,7 @@ export default function Network({
     area,
     waiting,
   ])
+
   return (
     <div className="network" aria-hidden style={hallStyle(origin, destination) as CSSProperties}>
       <div className="surface" ref={site}>

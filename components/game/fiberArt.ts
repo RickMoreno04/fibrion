@@ -4,30 +4,55 @@ import { drawOcean, cableArmor } from './oceanArt'
 import type { FiberRoute, Point } from '@/lib/timeline/fiber'
 import { clamp } from '@/lib/timeline/fiber'
 import { tiers, type Outcome } from '@/lib/tiers'
+import { BIOMES, LAND_BIOMES, activeBiome, type BiomePlan, type LandBiomeId } from '@/lib/biomes'
 
 type Context = CanvasRenderingContext2D
 
-// Draw a small tile once, then repeat it in world coordinates while the camera travels.
-export function bedrock() {
+// Build one richly textured pixel-art bedrock tile per Land Biome.
+export function bedrockTile(id: LandBiomeId) {
+  const b = BIOMES[id]
   const tile = document.createElement('canvas')
   tile.width = 384
   tile.height = 256
   const ctx = tile.getContext('2d')!
-  let seed = 71
+  let seed = 71 + id.charCodeAt(0) * 19
   function random(n: number) {
     seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0
     return Math.floor((seed * n) / 4294967296)
   }
-  ctx.fillStyle = '#0e0e10'
+  ctx.fillStyle = b.rockBase
   ctx.fillRect(0, 0, 384, 256)
+
+  // Biome-specific architectural masonry / strata accents
+  if (id === 'neon') {
+    // Subtle dark subway utility tiles
+    ctx.fillStyle = '#1b1833'
+    for (let y = 0; y < 256; y += 16) ctx.fillRect(0, y, 384, 1)
+    for (let x = 0; x < 384; x += 24) ctx.fillRect(x, 0, 1, 256)
+  } else if (id === 'bridge') {
+    // Heritage red-brick staggered mortar lines
+    ctx.fillStyle = '#2d1e24'
+    for (let y = 0; y < 256; y += 12) {
+      ctx.fillRect(0, y, 384, 1)
+      const off = (y / 12) % 2 ? 12 : 0
+      for (let x = off; x < 384; x += 24) ctx.fillRect(x, y, 1, 12)
+    }
+  } else if (id === 'canyon') {
+    // Warm horizontal sedimentary canyon bands
+    for (let y = 0; y < 256; y += 18) {
+      ctx.fillStyle = y % 36 === 0 ? '#361c15' : '#24120e'
+      ctx.fillRect(0, y, 384, 7)
+    }
+  }
+
   for (let i = 0; i < 510; i++) {
     const x = random(384),
       y = random(256),
       w = 3 + random(15),
       h = 1 + random(5)
-    const color = ['#19191b', '#141415', '#1d1d1e', '#171718', '#232324'][random(5)]
+    const color = b.rockShades[random(5)]
     for (let row = 0; row < h; row++) {
-      ctx.fillStyle = row === 0 && i % 5 === 0 ? '#353536' : color
+      ctx.fillStyle = row === 0 && i % 5 === 0 ? b.rockHighlight : color
       const dx = x - row * 2,
         dy = y + row * 2
       ctx.fillRect(dx, dy, w, 2)
@@ -36,8 +61,23 @@ export function bedrock() {
       if (dy >= 256) ctx.fillRect(dx, dy - 256, w, 2)
     }
   }
+
+  // Subtle glowing glacier mineral flecks in Alpine Bore granite
+  if (id === 'alpine') {
+    for (let i = 0; i < 24; i++) {
+      ctx.fillStyle = i % 3 === 0 ? '#78f5d6' : '#3a8c8f'
+      ctx.fillRect(random(380), random(252), 3, 2)
+    }
+  }
   return tile
 }
+
+export function bedrockPatterns(ctx: Context): Record<LandBiomeId, CanvasPattern> {
+  const map = {} as Record<LandBiomeId, CanvasPattern>
+  for (const id of LAND_BIOMES) map[id] = ctx.createPattern(bedrockTile(id), 'repeat')!
+  return map
+}
+
 function line(ctx: Context, pts: Point[], width: number, color: string) {
   ctx.beginPath()
   ctx.moveTo(pts[0].x, pts[0].y)
@@ -75,7 +115,7 @@ function clampRing(ctx: Context, x: number, y: number, vertical: boolean) {
   ctx.fillRect(-4, 4, 8, 5)
   ctx.restore()
 }
-function repeater(ctx: Context, x: number, y: number, active: boolean, tint: string) {
+function repeater(ctx: Context, x: number, y: number, active: boolean, tint: string, pulse = 0) {
   const led = active ? tint : '#ffb355'
   ctx.save()
   ctx.translate(x, y)
@@ -95,7 +135,7 @@ function repeater(ctx: Context, x: number, y: number, active: boolean, tint: str
   }
   ctx.fillStyle = led
   for (let i = -2; i <= 2; i++) ctx.fillRect(1 - Math.abs(i) * 3, i * 3 - 1, 5, 3)
-  light(ctx, 0, 0, 23, led)
+  light(ctx, 0, 0, 25 + pulse * 14, led)
   ctx.restore()
 }
 
@@ -120,11 +160,13 @@ function satellite(ctx: Context, x: number, y: number) {
   ctx.fillRect(-5, 11, 10, 3)
   ctx.restore()
 }
+
 export function drawNetwork(
   ctx: Context,
-  pattern: CanvasPattern,
+  patterns: Record<LandBiomeId, CanvasPattern>,
   reef: HTMLImageElement | null,
   route: FiberRoute,
+  plan: BiomePlan,
   tier: Outcome,
   progress: number,
   arrival: number,
@@ -148,8 +190,21 @@ export function drawNetwork(
     atSea,
     crossing,
   } = route.frame(progress)
-  const tone = boost ? tiers[boost + 2].color : '#ff7a1c'
+  const tone = boost ? tiers[Math.min(6, boost + 2)].color : '#ff7a1c'
   const tint = '#ff711c'
+  const seaProgress = route.ocean
+    ? clamp((cameraX - route.ocean.start) / Math.max(1, route.ocean.end - route.ocean.start))
+    : 0
+  const nearEnd = Boolean(route.ocean && cameraX > route.ocean.end) || receiving
+  const biome = activeBiome(plan, atSea, boost, seaProgress, nearEnd)
+  const landBiome: LandBiomeId =
+    biome.medium === 'land'
+      ? (biome.id as LandBiomeId)
+      : nearEnd
+        ? (plan.arrivalLand.id as LandBiomeId)
+        : (plan.land[0].id as LandBiomeId)
+  const landSpec = BIOMES[landBiome]
+
   const x0 = width / 2 - cameraX,
     y0 = port - cameraY
   const left = -x0,
@@ -158,20 +213,24 @@ export function drawNetwork(
   ctx.translate(x0, y0)
   const base = Math.max(ground - port, 200 - y0)
   if (moving) {
-    landscape(ctx, route, width, cameraX, base - 200, time, clamp((cameraY - 26) / 160))
+    landscape(ctx, route, plan, width, cameraX, base - 200, time, clamp((cameraY - 26) / 160), landBiome)
   }
+
   // Only expose the buried route when the camera passes through the floor.
   ctx.save()
   ctx.beginPath()
   ctx.rect(left, base, width + 1, 960)
   ctx.clip()
+  const pattern = patterns[landBiome]
   pattern.setTransform(new DOMMatrix().translate(-worldOffset, 0))
   ctx.fillStyle = pattern
   ctx.fillRect(left, base, width + 1, 960)
-  // Matching cutaway layers, loose conduit and couplers above and below the trunk.
+
+  // Matching biome-tinted cutaway ducts & industrial tunnel pillars
+  const ductColor = landSpec.ductAccent
   for (const [y, color] of [
-    [base + 26, '#7b421e'],
-    [depth - 83, '#793714'],
+    [base + 26, ductColor],
+    [depth - 83, landBiome === 'neon' ? '#9e38c7' : landBiome === 'alpine' ? '#26787a' : '#793714'],
     [depth + 91, '#494644'],
   ] as const) {
     const a = Math.floor((left + worldOffset) / 84) * 84 - worldOffset
@@ -200,10 +259,11 @@ export function drawNetwork(
       ctx.fillStyle = '#4b4a48'
       ctx.fillRect(x - 7, y, 14, 4)
     }
-    light(ctx, x, depth - 56, 38, '#984420')
-    ctx.fillStyle = '#ffb684'
+    light(ctx, x, depth - 56, 38, ductColor)
+    ctx.fillStyle = ductColor
     ctx.fillRect(x - 4, depth - 57, 8, 2)
   }
+
   // Utility ducts split around the vertical risers on both sides of the route.
   for (const riser of route.staysBelow ? [shaftX] : [shaftX, length]) {
     if (riser < left - 160 || riser > right + 160) continue
@@ -228,7 +288,9 @@ export function drawNetwork(
     }
   }
   ctx.restore()
-  drawOcean(ctx, reef, route, cameraX, width, port, time)
+
+  drawOcean(ctx, reef, route, plan, cameraX, width, port, time)
+
   ctx.save()
   ctx.beginPath()
   ctx.rect(left, base, width + 1, 960)
@@ -250,13 +312,17 @@ export function drawNetwork(
     if (a.y !== b.y) continue
     for (let x = Math.ceil((a.x + worldOffset - 22) / 54) * 54 + 22 - worldOffset; x < b.x - 10; x += 54)
       clampRing(ctx, x, a.y, false)
-    if (b.x - a.x === 84) repeater(ctx, a.x + 42, a.y, d >= distances[i - 1] + 42, tone)
+    if (b.x - a.x === 84) {
+      const active = d >= distances[i - 1] + 42
+      const charging = holding && Math.abs(d - (distances[i - 1] + 42)) < 48 ? 0.5 + 0.5 * Math.sin(time * 16) : 0
+      repeater(ctx, a.x + 42, a.y, active, tone, charging)
+    }
   }
   ctx.restore()
+
   const idleSize = width < 275 ? 1.6 : 2
   const hover = 15 * idleSize + 6 + Math.round(Math.sin(time * 3) * 1.5)
   if (!moving) {
-    // Keep the light contained by the projected ellipse of the physical launch pad.
     const radius = width <= 320 ? 46 : 56
     ctx.save()
     ctx.scale(1, 0.23)
@@ -278,7 +344,6 @@ export function drawNetwork(
     }
     pip(ctx, 0, -hover, idleSize, time, 'idle')
   } else {
-    // Light the riser only while Pip travels between the pad and the cutaway.
     const reveal = clamp(cameraY / 70) * clamp(1 - cameraY / 260)
     ctx.save()
     ctx.globalAlpha = reveal
@@ -352,6 +417,8 @@ export function drawNetwork(
     receiving,
     atSea,
     crossing,
+    biome,
+    tone,
     packetX: x0 + packet.x,
     packetY: y0 + packet.y,
   }
