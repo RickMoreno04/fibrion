@@ -31,14 +31,7 @@ export default function Landing({
           <span>Fibr</span>
           <em>ion</em>
         </h1>
-        <div className="sub">
-          <i />
-          AWS Challenge · Singapore
-          <i />
-        </div>
-        <p className="lede">
-          5 prompts <b>·</b> 15 seconds each <b>·</b> More meters, farther regions
-        </p>
+        <p className="lede">Rare AWS answers go farther.</p>
       </div>
       <div className="launch">
         <div className="actions">
@@ -53,12 +46,12 @@ export default function Landing({
             {complete ? 'Play again' : resume ? 'Resume run' : 'Start run'}
             <svg
               viewBox="0 0 20 20"
-              width="19"
-              height="19"
+              width="18"
+              height="18"
               aria-hidden
               fill="none"
               stroke="currentColor"
-              strokeWidth="2"
+              strokeWidth="2.2"
             >
               <path d="M2 10h15m-7-7 7 7-7 7" />
             </svg>
@@ -68,9 +61,15 @@ export default function Landing({
           <button className="guide-link" onClick={help}>
             How to play
           </button>
+          <span className="dot" aria-hidden>
+            ·
+          </span>
           <span>Game {dayTag(number)}</span>
+          <span className="dot" aria-hidden>
+            ·
+          </span>
           <span className="streak">
-            <svg aria-hidden width="15" height="18" viewBox="0 0 10 12" fill="#ff8068">
+            <svg aria-hidden width="13" height="15" viewBox="0 0 10 12" fill="#ff8068">
               <path d="M4 0h2v2h2v3h1V4h1v6H8v2H2v-2H0V5h1V3h1v3h1V4h1Z" />
               <path fill="#ffe496" d="M4 6h2v2h1v3H3V9h1Z" />
             </svg>

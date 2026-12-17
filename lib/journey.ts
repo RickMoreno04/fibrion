@@ -27,10 +27,10 @@ export function regionHall(cc: string, code = '') {
       return 'bridge'
   }
   if (['SG', 'MY', 'TH', 'ID', 'BR', 'VN', 'NZ', 'CO'].includes(cc)) return 'canopy'
-  if (['US', 'AU', 'PT', 'NL', 'TW', 'CL', 'ZA'].includes(cc)) return 'bridge'
+  if (['US', 'AU', 'PT', 'NL', 'CL', 'ZA'].includes(cc)) return 'bridge'
   if (['CA', 'NO', 'SE', 'FI', 'CH', 'IE', 'AT'].includes(cc)) return 'polar'
-  if (['JP', 'HK', 'KR', 'CN', 'MX', 'ES', 'IT'].includes(cc)) return 'grid'
-  if (['IN', 'EG', 'IL', 'SA', 'AE', 'BH', 'KE', 'MA'].includes(cc)) return 'dunes'
+  if (['JP', 'HK', 'KR', 'CN', 'TW'].includes(cc)) return 'grid'
+  if (['IN', 'EG', 'IL', 'SA', 'AE', 'BH', 'KE', 'MA', 'ES', 'IT', 'MX'].includes(cc)) return 'dunes'
   if (['GB', 'DE', 'BE', 'FR', 'CZ', 'DK', 'PL', 'GR'].includes(cc)) return 'vault'
   return 'hall'
 }
