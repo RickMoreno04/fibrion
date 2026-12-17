@@ -216,7 +216,7 @@ export function drawNetwork(
   ctx.save()
   ctx.translate(x0, y0)
   const base = Math.max(ground - port, 200 - y0)
-  if (moving) {
+  if (moving || cameraY > 26) {
     landscape(ctx, route, plan, width, cameraX, base - 200, time, clamp((cameraY - 26) / 160))
   }
 

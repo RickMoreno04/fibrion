@@ -439,7 +439,7 @@ export default function Game() {
             area={previous.filter((f) => f.result.points > 0).length}
             offset={before.offset}
             meters={before.meters}
-            waiting={!!leg && !preview && !riding}
+            waiting={!!leg && !preview && !riding && !droppedOnPad}
             submarine={submarine}
             stage={stage}
             tier={leg?.result.tier ?? 0}
