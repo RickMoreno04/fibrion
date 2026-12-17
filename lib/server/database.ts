@@ -2,11 +2,12 @@ import 'server-only'
 import { readFile, mkdir, readdir } from 'node:fs/promises'
 import type { PGlite } from '@electric-sql/pglite'
 import type { Pool } from 'pg'
+import { createMemoryQuery } from './memoryDb'
 export type Query = <T extends object = Record<string, unknown>>(
   sql: string,
   args?: unknown[],
 ) => Promise<T[]>
-type Db = { local: PGlite } | { pool: Pool }
+type Db = { local: PGlite } | { pool: Pool } | { memory: Query }
 const shared = globalThis as typeof globalThis & { planetDb?: Promise<Db> }
 export const managed = Boolean(process.env.AMPLIFY_BACKEND_URL)
 async function init(): Promise<Db> {
@@ -17,10 +18,15 @@ async function init(): Promise<Db> {
   }
   if (process.env.PTP_REQUIRE_AMPLIFY === '1')
     throw Error('Missing Amplify backend configuration')
-  if (process.env.AWS_EXECUTION_ENV && !process.env.PTP_DATA_DIR)
-    throw Error('Missing Amplify backend configuration')
-  const { PGlite } = await import('@electric-sql/pglite')
   const dir = process.env.PTP_DATA_DIR || '.local/game'
+  // On AWS Amplify Hosting Free Tier (no external Postgres), use the instant
+  // sub-millisecond pure-JS memory store instead of booting 16 MB PGlite WASM!
+  if (process.env.AWS_EXECUTION_ENV || dir === 'memory-fast://') {
+    if (process.env.AWS_EXECUTION_ENV && !process.env.PTP_DATA_DIR)
+      throw Error('Missing Amplify backend configuration')
+    return { memory: createMemoryQuery() }
+  }
+  const { PGlite } = await import('@electric-sql/pglite')
   if (dir !== 'memory://') await mkdir(dir, { recursive: true })
   return { local: new PGlite(dir) }
 }
@@ -36,6 +42,7 @@ async function migrate(local: PGlite) {
 }
 export async function transaction<T>(fn: (q: Query) => Promise<T>): Promise<T> {
   const db = await (shared.planetDb ??= init())
+  if ('memory' in db) return fn(db.memory)
   if ('local' in db) {
     await (ready ??= migrate(db.local))
     return db.local.transaction(async (tx) =>

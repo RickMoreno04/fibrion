@@ -72,8 +72,17 @@ const cookie = 'ptp_session'
 export async function POST(request: NextRequest) {
   try {
     const origin = request.headers.get('origin')
-    if (origin && new URL(origin).host !== request.headers.get('host'))
-      throw new Problem('Invalid origin.', 403)
+    if (origin) {
+      const originHost = new URL(origin).host
+      const allowedHosts = new Set(
+        [
+          request.headers.get('host'),
+          request.headers.get('x-forwarded-host')?.split(',')[0]?.trim(),
+          process.env.PTP_ORIGIN ? new URL(process.env.PTP_ORIGIN).host : null,
+        ].filter(Boolean),
+      )
+      if (!allowedHosts.has(originHost)) throw new Problem('Invalid origin.', 403)
+    }
     if (
       !request.headers.get('content-type')?.startsWith('application/json') ||
       Number(request.headers.get('content-length')) > 32000

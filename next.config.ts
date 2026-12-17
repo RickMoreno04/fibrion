@@ -10,15 +10,10 @@ const config: NextConfig = {
     '@aws-amplifygen3/backend-client-js',
   ],
   outputFileTracingIncludes: {
-    '/api/game': [
-      './content/days/*.json',
-      './migrations/*.sql',
-      './node_modules/@electric-sql/pglite/dist/pglite.wasm',
-      './node_modules/@electric-sql/pglite/dist/pglite.data',
-    ],
+    '/api/game': ['./content/days/*.json', './migrations/*.sql'],
   },
   async headers() {
-    return ['/textures/:path*', '/basis/:path*'].map((source) => ({
+    return ['/textures/:path*', '/basis/:path*', '/art/:path*'].map((source) => ({
       source,
       headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
     }))
