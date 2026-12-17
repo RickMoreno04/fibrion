@@ -218,6 +218,14 @@ function drawSeaBiomeLayer(
   ctx.restore()
 }
 
+/** Pre-build the seabed strata offscreen canvas BEFORE animation runs so entering the ocean never stalls! */
+export function warmOcean(route: FiberRoute, plan: BiomePlan, width: number) {
+  if (!route.ocean || width <= 0 || beds.has(route)) return
+  const margin = width * 0.6
+  const span = route.ocean.end + margin - (route.ocean.start - margin)
+  beds.set(route, sediment(span, plan.sea))
+}
+
 export function drawOcean(
   ctx: Context,
   art: SeaArtMap,
@@ -291,14 +299,23 @@ export function drawOcean(
   ctx.restore()
 }
 
-export function cableArmor(ctx: Context, route: FiberRoute, d: number, color: string) {
+export function cableArmor(
+  ctx: Context,
+  route: FiberRoute,
+  d: number,
+  color: string,
+  left = -Infinity,
+  right = Infinity,
+) {
   if (!route.ocean) return
   const a = route.distances[3],
     b = route.distances[route.points.length - (route.staysBelow ? 2 : 4)]
   for (let i = 0; i <= b - a; i += 24) {
     const at = a + i,
-      p = route.sample(at),
-      ahead = route.sample(at + 2)
+      p = route.sample(at)
+    // Frustum-cull off-screen submarine armor segments for buttery 60fps during boosts!
+    if (p.x < left - 36 || p.x > right + 36) continue
+    const ahead = route.sample(at + 2)
     ctx.save()
     ctx.translate(p.x, p.y)
     ctx.rotate(Math.atan2(ahead.y - p.y, ahead.x - p.x))

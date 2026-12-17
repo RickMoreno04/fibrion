@@ -32,9 +32,9 @@ float luma(vec3 c) {
 }
 
 void main() {
-  // Subtle kinetic camera zoom + damped shake on boost breakthroughs
-  float zoom = 1.0 + uImpulse * 0.036 + uBoost * 0.005 * uMoving;
-  vec2 shake = vec2(sin(uTime * 58.0), cos(uTime * 49.0)) * 0.0032 * uImpulse;
+  // Subtle kinetic camera zoom + ultra-smooth damped micro-shake on boost breakthroughs
+  float zoom = 1.0 + uImpulse * 0.028 + uBoost * 0.004 * uMoving;
+  vec2 shake = vec2(sin(uTime * 42.0), cos(uTime * 35.0)) * 0.0012 * uImpulse;
   vec2 uv = (vUv - uPipUv) / zoom + uPipUv + shake;
   if (uv.x < 0.0 || uv.x > 1.0 || uv.y < 0.0 || uv.y > 1.0) {
     gl_FragColor = vec4(0.0);
@@ -47,26 +47,20 @@ void main() {
     return;
   }
 
-  // Selective 8-tap radial bloom around ONLY bright emissive pixels
-  vec2 px = vec2(2.4) / max(uResolution, vec2(1.0));
+  // Fast 4-tap diagonal selective bloom around bright emissive pixels (2x faster than 8-tap!)
+  vec2 px = vec2(2.6) / max(uResolution, vec2(1.0));
   vec3 glow = vec3(0.0);
-  vec2 dirs[8];
-  dirs[0] = vec2( 1.0,  0.0);
-  dirs[1] = vec2(-1.0,  0.0);
-  dirs[2] = vec2( 0.0,  1.0);
-  dirs[3] = vec2( 0.0, -1.0);
-  dirs[4] = vec2( 0.707,  0.707);
-  dirs[5] = vec2(-0.707,  0.707);
-  dirs[6] = vec2( 0.707, -0.707);
-  dirs[7] = vec2(-0.707, -0.707);
-  for (int i = 0; i < 8; i++) {
-    vec4 s = texture2D(uMap, clamp(uv + dirs[i] * px, vec2(0.0), vec2(1.0)));
-    float b = smoothstep(0.66, 1.0, max(max(s.r, s.g), s.b)) * s.a;
-    glow += s.rgb * b;
-  }
-  glow /= 8.0;
+  vec4 s0 = texture2D(uMap, clamp(uv + vec2( px.x,  px.y), vec2(0.0), vec2(1.0)));
+  vec4 s1 = texture2D(uMap, clamp(uv + vec2(-px.x,  px.y), vec2(0.0), vec2(1.0)));
+  vec4 s2 = texture2D(uMap, clamp(uv + vec2( px.x, -px.y), vec2(0.0), vec2(1.0)));
+  vec4 s3 = texture2D(uMap, clamp(uv + vec2(-px.x, -px.y), vec2(0.0), vec2(1.0)));
+  glow += s0.rgb * (smoothstep(0.66, 1.0, max(max(s0.r, s0.g), s0.b)) * s0.a);
+  glow += s1.rgb * (smoothstep(0.66, 1.0, max(max(s1.r, s1.g), s1.b)) * s1.a);
+  glow += s2.rgb * (smoothstep(0.66, 1.0, max(max(s2.r, s2.g), s2.b)) * s2.a);
+  glow += s3.rgb * (smoothstep(0.66, 1.0, max(max(s3.r, s3.g), s3.b)) * s3.a);
+  glow *= 0.25;
 
-  vec3 col = base.rgb + glow * (0.38 + uImpulse * 0.25);
+  vec3 col = base.rgb + glow * (0.36 + uImpulse * 0.22);
 
   // Dynamic HD-2D point light centered on Pip illuminating surrounding terrain/bedrock
   vec2 d = (uv - uPipUv) * vec2(uAspect, 1.0);
@@ -115,7 +109,7 @@ export function createHd2dCompositor(
     renderer = new THREE.WebGLRenderer({
       canvas: displayCanvas,
       alpha: true,
-      antialias: true,
+      antialias: false,
       powerPreference: 'high-performance',
       premultipliedAlpha: true,
     })

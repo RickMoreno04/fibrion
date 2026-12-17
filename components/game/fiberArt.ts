@@ -83,13 +83,25 @@ function line(ctx: Context, pts: Point[], width: number, color: string) {
   ctx.strokeStyle = color
   ctx.stroke()
 }
-function light(ctx: Context, x: number, y: number, r: number, color: string) {
-  const glow = ctx.createRadialGradient(x, y, 0, x, y, r)
+const glowSprites = new Map<string, HTMLCanvasElement>()
+function glowSprite(color: string) {
+  let sprite = glowSprites.get(color)
+  if (sprite) return sprite
+  sprite = document.createElement('canvas')
+  sprite.width = 64
+  sprite.height = 64
+  const gctx = sprite.getContext('2d')!
+  const glow = gctx.createRadialGradient(32, 32, 0, 32, 32, 32)
   glow.addColorStop(0, color + 'af')
   glow.addColorStop(0.42, color + '43')
   glow.addColorStop(1, color + '00')
-  ctx.fillStyle = glow
-  ctx.fillRect(x - r, y - r, r * 2, r * 2)
+  gctx.fillStyle = glow
+  gctx.fillRect(0, 0, 64, 64)
+  glowSprites.set(color, sprite)
+  return sprite
+}
+function light(ctx: Context, x: number, y: number, r: number, color: string) {
+  ctx.drawImage(glowSprite(color), x - r, y - r, r * 2, r * 2)
 }
 function pipe(ctx: Context, pts: Point[], tint: string, size = 1) {
   line(ctx, pts, 16 * size, '#080809')
@@ -223,15 +235,16 @@ export function drawNetwork(
   ctx.rect(left, base, width + 1, 960)
   ctx.clip()
   // Smoothly crossfade high-res 2x underground bedrock strata in lockstep with the skyline above
+  const rockMatrix = new DOMMatrix().translate(-worldOffset, 0).scale(0.5)
   const patFrom = patterns[rockFrom]
-  patFrom.setTransform(new DOMMatrix().translate(-worldOffset, 0).scale(0.5))
+  patFrom.setTransform(rockMatrix)
   ctx.fillStyle = patFrom
   ctx.fillRect(left, base, width + 1, 960)
   if (rockTo !== rockFrom && rockMix > 0.005) {
     ctx.save()
     ctx.globalAlpha = rockMix
     const patTo = patterns[rockTo]
-    patTo.setTransform(new DOMMatrix().translate(-worldOffset, 0).scale(0.5))
+    patTo.setTransform(rockMatrix)
     ctx.fillStyle = patTo
     ctx.fillRect(left, base, width + 1, 960)
     ctx.restore()
@@ -312,21 +325,29 @@ export function drawNetwork(
     line(ctx, undersea, 18, '#ffab55')
   }
   pipe(ctx, points, '#974416')
-  cableArmor(ctx, route, d, tone)
+  cableArmor(ctx, route, d, tone, left, right)
   for (let y = base + 16; y < depth - 24; y += 49) {
-    clampRing(ctx, shaftX, y, true)
-    if (!route.staysBelow) clampRing(ctx, length, y, true)
+    if (shaftX >= left - 24 && shaftX <= right + 24) clampRing(ctx, shaftX, y, true)
+    if (!route.staysBelow && length >= left - 24 && length <= right + 24) clampRing(ctx, length, y, true)
   }
   for (let i = 2; i < points.length; i++) {
     const a = points[i - 1],
       b = points[i]
     if (a.y !== b.y) continue
-    for (let x = Math.ceil((a.x + worldOffset - 22) / 54) * 54 + 22 - worldOffset; x < b.x - 10; x += 54)
-      clampRing(ctx, x, a.y, false)
+    if (b.x < left - 48 || a.x > right + 48) continue
+    const startClamp = Math.max(
+      Math.ceil((a.x + worldOffset - 22) / 54) * 54 + 22 - worldOffset,
+      Math.floor((left + worldOffset - 22) / 54) * 54 + 22 - worldOffset,
+    )
+    const endClamp = Math.min(b.x - 10, right + 24)
+    for (let x = startClamp; x < endClamp; x += 54) clampRing(ctx, x, a.y, false)
     if (b.x - a.x === 84) {
-      const active = d >= distances[i - 1] + 42
-      const charging = holding && Math.abs(d - (distances[i - 1] + 42)) < 48 ? 0.5 + 0.5 * Math.sin(time * 16) : 0
-      repeater(ctx, a.x + 42, a.y, active, tone, charging)
+      const rx = a.x + 42
+      if (rx >= left - 48 && rx <= right + 48) {
+        const active = d >= distances[i - 1] + 42
+        const charging = holding && Math.abs(d - (distances[i - 1] + 42)) < 48 ? 0.5 + 0.5 * Math.sin(time * 16) : 0
+        repeater(ctx, rx, a.y, active, tone, charging)
+      }
     }
   }
   ctx.restore()
@@ -375,9 +396,10 @@ export function drawNetwork(
     ctx.restore()
     if (tier === 6 && boost >= 3 && crossing && !atSea)
       satellite(ctx, left + width * 0.79 + Math.sin(time) * 12, base - 104)
-    for (let i = 1; i < 10 + boost * 5 && arrival < 0 && !holding; i++) {
-      const b = route.sample(d - i * (5 + boost))
-      light(ctx, b.x, b.y, Math.max(2, 14 - i * 0.68), tone)
+    const trailCount = Math.min(14, 7 + boost * 2)
+    for (let i = 1; i < trailCount && arrival < 0 && !holding; i++) {
+      const b = route.sample(d - i * (6 + boost))
+      light(ctx, b.x, b.y, Math.max(3, 14 - i * 0.8), tone)
     }
     if (boost && crossing && !holding && arrival < 0 && !reduced) {
       for (let i = 0; i < 4 + boost * 3; i++) {

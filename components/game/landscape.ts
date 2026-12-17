@@ -4,8 +4,8 @@ import { landBlend, type BiomePlan, type LandBiomeId } from '@/lib/biomes'
 
 type Pen = CanvasRenderingContext2D
 
-// High-resolution 3x HiDPI offscreen parallax scenery (600px tall -> crisp 2K skies, smooth mountains, sharp skylines!)
-const SCENERY_DPR = 3
+// High-resolution 2x HiDPI offscreen parallax scenery (400px tall -> razor-sharp 1080p match with 2.25x faster GPU/CPU!)
+const SCENERY_DPR = 2
 
 function scenery(zone: District, width: number, seedOffset: number) {
   const colors = skies[zone]
@@ -244,6 +244,26 @@ function scenery(zone: District, width: number, seedOffset: number) {
 // Persistent cache keyed by biome + viewport width so scenery never teleports or resets between prompts!
 const sceneryCache = new Map<string, ReturnType<typeof scenery>>()
 
+function getScenery(biomeId: LandBiomeId, width: number) {
+  const wKey = Math.round(width / 16) * 16
+  const id = `${biomeId}-${wKey}`
+  let layers = sceneryCache.get(id)
+  if (!layers) {
+    layers = scenery(districtForBiome(biomeId), wKey || width, biomeId.charCodeAt(0))
+    sceneryCache.set(id, layers)
+  }
+  return layers
+}
+
+/** Pre-build all land biome parallax canvases ahead of animation so boosts NEVER stall mid-flight! */
+export function warmLandscape(plan: BiomePlan, width: number) {
+  if (width <= 0) return
+  const ids = new Set<LandBiomeId>()
+  for (const b of plan.land) ids.add(b.id as LandBiomeId)
+  ids.add(plan.arrivalLand.id as LandBiomeId)
+  for (const id of ids) getScenery(id, width)
+}
+
 export function landscape(
   ctx: Pen,
   route: FiberRoute,
@@ -258,32 +278,25 @@ export function landscape(
   const left = cameraX - width / 2
   ctx.save()
   ctx.translate(left, top)
-  const reach = Math.ceil(Math.max(340, width) * 1.55)
   const travel = Math.max(1, route.length - route.startX)
   const rawProgress = clamp((cameraX - route.startX) / travel)
 
   // Unified smooth land crossfade (linger -> velvet dissolve -> linger)
   const { from: fromId, to: toId, mix } = landBlend(plan, rawProgress, Boolean(route.ocean))
-  const wKey = Math.round(width / 16) * 16
   // Continuous world coordinate across all 5 prompts so stopping & resuming never teleports the sky/buildings!
   const worldX = route.worldOffset + cameraX
 
   const drawLayerSet = (biomeId: LandBiomeId, layerAlpha: number) => {
     if (layerAlpha <= 0.005) return
-    const zone = districtForBiome(biomeId)
-    const id = `${biomeId}-${wKey}`
-    let layers = sceneryCache.get(id)
-    if (!layers) {
-      layers = scenery(zone, wKey || width, biomeId.charCodeAt(0))
-      sceneryCache.set(id, layers)
-    }
+    const layers = getScenery(biomeId, width)
     ctx.globalAlpha = alpha * layerAlpha
-    const span = Math.max(1, reach * 1.8)
     for (const { image, logicalW, speed } of layers) {
-      const maxScroll = Math.max(1, logicalW - width)
-      const cycle = ((worldX * speed * 0.55) % (maxScroll * 2) + maxScroll * 2) % (maxScroll * 2)
-      const offset = cycle <= maxScroll ? cycle : maxScroll * 2 - cycle
-      ctx.drawImage(image, -Math.min(span, offset), 0, logicalW, 200)
+      // Strictly forward seamless parallax wrap (never ping-pongs backwards!) with calm scenic speed
+      const scroll = ((worldX * speed * 0.28) % logicalW + logicalW) % logicalW
+      ctx.drawImage(image, -scroll, 0, logicalW, 200)
+      if (logicalW - scroll < width) {
+        ctx.drawImage(image, logicalW - scroll, 0, logicalW, 200)
+      }
     }
   }
 

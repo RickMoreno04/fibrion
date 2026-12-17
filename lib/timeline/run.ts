@@ -13,17 +13,17 @@ export const singleRun: Passage = { first: true, last: true }
 // increase on every restart, even on the first international crossing.
 export function answerRun(tier: Outcome, passage: Passage = singleRun) {
   const boosts = boostCount(tier)
-  const dive = passage.first ? 0.88 : 0
-  const rise = passage.last ? 0.96 : 0
+  const dive = passage.first ? 1.05 : 0
+  const rise = passage.last ? 1.05 : 0
   const legs: Leg[] = []
   let start = dive
   for (let boost = 0; boost <= boosts; boost++) {
     const level = Math.min(tier, boost + 2)
     const points = tiers[level].points
-    // Scenic, unhurried leg pacing so players can enjoy the scrolling pixel-art landscapes & seabeds
-    const duration = boost ? 2.15 * Math.pow(0.9, boost - 1) : [0.65, 1.55, 2.35][level]
+    // Smooth, unhurried scenic leg pacing so boosts glide cleanly and players can enjoy every biome
+    const duration = boost ? 2.45 * Math.pow(0.92, boost - 1) : [0.65, 1.75, 2.65][level]
     const end = start + duration
-    const resume = end + (boost < boosts ? [0.85, 0.75, 0.85, 0.72][boost] : 0)
+    const resume = end + (boost < boosts ? [0.75, 0.68, 0.72, 0.65][boost] : 0)
     legs.push({ start, end, resume, from: legs.at(-1)?.points ?? 0, points, boost, paused: false })
     start = resume
   }
@@ -34,8 +34,8 @@ export function answerRun(tier: Outcome, passage: Passage = singleRun) {
     const leg = legs.find((l) => time < l.resume) ?? legs[legs.length - 1]
     const paused = time >= leg.end && time < leg.resume
     const t = clamp((time - leg.start) / (leg.end - leg.start))
-    // Boosts launch immediately and brake hard in the final fifth.
-    const fraction = !leg.boost ? ease(t) : t < 0.8 ? t / 0.9 : 1 - (1 - t) ** 2 / 0.36
+    // Smooth cinematic ease-in-out on boosts (zero abrupt launch snap, silky deceleration)
+    const fraction = !leg.boost ? ease(t) : 0.35 * t + 0.65 * ease(t)
     return {
       drop: dive ? clamp(time / dive) : 1,
       ascent: rise ? ease(clamp((time - start) / rise)) : 0,

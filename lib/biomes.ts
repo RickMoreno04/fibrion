@@ -182,9 +182,9 @@ export function planBiomes(options: {
   startSea?: SeaBiomeId
 }): BiomePlan {
   const { origin, destination, area, boosts, startLand, startSea } = options
-  // Scenic pacing: transition gracefully through at most 2 land biomes per answer
-  // (1 for short no-boost hops, 2 for boosted hops) so players savor every background!
-  const landCount = boosts > 0 ? 2 : 1
+  // Always transition into a fresh overland biome on boosted hops AND on every subsequent prompt (area > 0)
+  // so the land background never repeats the starting canopy across consecutive questions!
+  const landCount = boosts > 0 || area > 0 ? 2 : 1
 
   const preferredStart =
     startLand ?? (area === 0 ? landForCode(origin, 0) : LAND_BIOMES[area % LAND_BIOMES.length])
@@ -230,8 +230,8 @@ export function landBlend(
   const scaled = p * (plan.land.length - 1)
   const idx = Math.min(plan.land.length - 2, Math.floor(scaled))
   const local = scaled - idx
-  // Linger clearly on the starting biome (0..0.32), smoothly dissolve across 0.32..0.76, then savor the new biome!
-  const t = Math.max(0, Math.min(1, (local - 0.32) / 0.44))
+  // Linger briefly on the starting biome (0..0.20), velvet-dissolve across 0.20..0.66, then savor the fresh biome!
+  const t = Math.max(0, Math.min(1, (local - 0.2) / 0.46))
   return {
     from: plan.land[idx].id as LandBiomeId,
     to: plan.land[idx + 1].id as LandBiomeId,

@@ -7,7 +7,8 @@ import type { Stage } from '@/lib/timeline/stage'
 import { type Outcome } from '@/lib/tiers'
 import { BIOMES, planBiomes, type BiomeSpec, type LandBiomeId, type SeaBiomeId } from '@/lib/biomes'
 import { bedrockPatterns, drawNetwork } from './fiberArt'
-import { getSeaArtMap, type SeaArtMap } from './oceanArt'
+import { warmLandscape } from './landscape'
+import { getSeaArtMap, warmOcean, type SeaArtMap } from './oceanArt'
 import { createHd2dCompositor, type Hd2dCompositor } from './Hd2dCompositor'
 
 type Props = {
@@ -93,7 +94,9 @@ export default function Network({
     if (!ctx) return
     const seaArt: SeaArtMap = submarine && !reduced ? getSeaArtMap() : {}
     const patterns = bedrockPatterns(ctx)
-    if (!moving && !dropped) {
+    // Only reset back to Singapore Canopy when genuinely back on the starting pad before Prompt 1!
+    // Never wipe lastLandRef during underground waiting pauses between prompts 1 -> 2 -> 3 -> 4 -> 5.
+    if (first && !waiting && !moving && !dropped) {
       lastLandRef.current = 'canopy'
       lastSeaRef.current = undefined
     }
@@ -249,9 +252,9 @@ export default function Network({
         destination: destination.code,
         area,
       })
-      // Render at native HiDPI resolution (up to ~2K/Retina) so overland skies, mountains, landmarks & subsea panoramas are silky-sharp!
-      const dpr = Math.min(window.devicePixelRatio || 1, 2)
-      const renderScale = Math.max(3, Math.min(4.5, (h * dpr) / 400))
+      // Render at crisp Full-HD (up to ~1920x1040) so skies, landmarks & subsea stay razor-sharp while keeping WebGL texImage2D silky 60fps!
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5)
+      const renderScale = Math.max(2, Math.min(2.6, (h * dpr) / 400))
       const pxW = Math.round(width * renderScale)
       const pxH = Math.round(400 * renderScale)
       drawTarget.width = pxW
@@ -260,6 +263,9 @@ export default function Network({
       ctx!.setTransform(renderScale, 0, 0, renderScale, 0, 0)
       ctx!.imageSmoothingEnabled = true
       ctx!.imageSmoothingQuality = 'high'
+      // Pre-warm all overland parallax layers & seabed strata BEFORE animation starts (zero mid-boost stutter!)
+      warmLandscape(plan, width)
+      if (submarine && !reduced) warmOcean(route, plan, width)
       last = -Infinity
       draw(performance.now())
     }

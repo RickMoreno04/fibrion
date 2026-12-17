@@ -124,17 +124,18 @@ const PALETTES: Record<SeaBiomeId, SeabedPalette> = {
   },
 }
 
-export const SEABED_DPR = 2
+export const SEABED_DPR = 1.5
 
-// Draw once per crossing at 2x HiDPI. Supports multi-biome seabed strata across the ocean span
-// so every boost leg reveals distinct sand, rock, shells, magma vents, or ice crystals.
+// Draw once per crossing (pre-warmed ahead of animation) at crisp HiDPI.
+// Caps pixel buffer dimensions so even huge 4-boost ocean crossings stay super fast and smooth.
 export function sediment(span: number, biomes?: readonly BiomeSpec[]) {
   const logicalW = Math.max(2, Math.ceil(span))
+  const dpr = Math.min(SEABED_DPR, 3600 / Math.max(1, logicalW))
   const tile = document.createElement('canvas')
-  tile.width = logicalW * SEABED_DPR
-  tile.height = 402 * SEABED_DPR
+  tile.width = Math.max(2, Math.round(logicalW * dpr))
+  tile.height = Math.round(402 * SEABED_DPR)
   const ctx = tile.getContext('2d')!
-  ctx.scale(SEABED_DPR, SEABED_DPR)
+  ctx.scale(tile.width / logicalW, SEABED_DPR)
   let seed = 403
   const rand = (n: number) => {
     seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0
@@ -169,7 +170,7 @@ export function sediment(span: number, biomes?: readonly BiomeSpec[]) {
     return list[idx]
   }
 
-  for (let x = 0; x < logicalW; x += 1) {
+  for (let x = 0; x < logicalW; x += 2) {
     const id = biomeAt(x)
     const p = PALETTES[id]
     const y = seabedLevel(x)
@@ -177,27 +178,28 @@ export function sediment(span: number, biomes?: readonly BiomeSpec[]) {
     const clay = sand + 16 + 4 * Math.sin(x / 27) + rand(2) * 0.6
     const shale = clay + 19 + 4 * Math.cos(x / 23) + rand(3) * 0.6
     const ledge = 341 + 6 * Math.cos(x / 14) + 5 * Math.sin(x / 25) + rand(3) * 0.6
-    rect(p.deep, x, y, 1.35, 402 - y)
-    rect(p.shale, x, shale, 1.35, ledge - shale)
-    rect(p.clay, x, clay, 1.35, shale - clay)
-    rect(p.clayRim, x, clay, 1.35, 5.5 + rand(3))
-    rect(p.subSand, x, sand, 1.35, clay - sand)
-    rect(p.subSandRim, x, sand, 1.35, 4.5 + rand(4))
-    rect(p.sand, x, y, 1.35, sand - y)
-    rect(p.sandMid, x, y, 1.35, 6.5 + rand(4))
-    rect(p.sandTop, x, y, 1.35, 2 + rand(2))
-    rect(p.ledge, x, ledge, 1.35, 4 + rand(3))
-    rect(p.ledgeShadow, x, ledge + 8, 1.35, 10 + rand(5))
+    rect(p.deep, x, y, 2.4, 402 - y)
+    rect(p.shale, x, shale, 2.4, ledge - shale)
+    rect(p.clay, x, clay, 2.4, shale - clay)
+    rect(p.clayRim, x, clay, 2.4, 5.5 + rand(3))
+    rect(p.subSand, x, sand, 2.4, clay - sand)
+    rect(p.subSandRim, x, sand, 2.4, 4.5 + rand(4))
+    rect(p.sand, x, y, 2.4, sand - y)
+    rect(p.sandMid, x, y, 2.4, 6.5 + rand(4))
+    rect(p.sandTop, x, y, 2.4, 2 + rand(2))
+    rect(p.ledge, x, ledge, 2.4, 4 + rand(3))
+    rect(p.ledgeShadow, x, ledge + 8, 2.4, 10 + rand(5))
     // Glowing magma veins along deep volcanic fissures in Abyssal Trench
-    if (id === 'abyss' && rand(15) === 0) {
+    if (id === 'abyss' && rand(9) === 0) {
       const fy = ledge - 6 + rand(36)
-      rect('#ff5828', x, fy, 1.8, 1.8)
-      if (rand(3) === 0) rect('#ffca66', x, fy, 1.6, 1)
+      rect('#ff5828', x, fy, 2.2, 1.8)
+      if (rand(3) === 0) rect('#ffca66', x, fy, 1.8, 1)
     }
   }
 
   // Smoothly rounded beds of stone and silt with lit upper faces matching each zone.
-  for (let i = 0; i < logicalW * 1.4; i++) {
+  const rockCount = Math.min(2600, Math.round(logicalW * 0.85))
+  for (let i = 0; i < rockCount; i++) {
     const x = rand(logicalW),
       y = seabedLevel(x) + 9 + rand(192)
     const id = biomeAt(x)
