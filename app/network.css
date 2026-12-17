@@ -14,7 +14,6 @@
 .surface,
 .finish-place {
   background: var(--origin, url(/art/canopy.webp)) center / max(100vw, 200dvh) 100% no-repeat;
-  image-rendering: pixelated;
 }
 @media (max-aspect-ratio: 4/5) {
   .surface,

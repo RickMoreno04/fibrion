@@ -238,12 +238,15 @@ drawNetworkSwitch(246, 34)
 drawComputeTelemetryUnit(284, 44)
 drawPowerUnit(332, 36)
 
+// Upscale 4x nearest to 640x1536 so every crisp hardware line stays razor-sharp in native 2K Blender renders!
 await sharp(albedo, { raw: { width: W, height: H, channels: 3 } })
+  .resize(W * 4, H * 4, { kernel: 'nearest' })
   .png()
   .toFile(`${OUT_DIR}/rack-front.png`)
 
 await sharp(emit, { raw: { width: W, height: H, channels: 3 } })
+  .resize(W * 4, H * 4, { kernel: 'nearest' })
   .png()
   .toFile(`${OUT_DIR}/rack-emit.png`)
 
-console.log(`Saved warm obsidian ${OUT_DIR}/rack-front.png and rack-emit.png (${W}x${H})`)
+console.log(`Saved high-res warm obsidian ${OUT_DIR}/rack-front.png and rack-emit.png (${W * 4}x${H * 4})`)

@@ -37,8 +37,8 @@ def setup_cycles(samples=28, exposure=-0.05):
     scene.cycles.diffuse_bounces = 3
     scene.cycles.glossy_bounces = 3
     scene.cycles.transmission_bounces = 2
-    scene.cycles.pixel_filter_type = "BOX"
-    scene.cycles.filter_width = 0.01
+    scene.cycles.pixel_filter_type = "BLACKMAN_HARRIS"
+    scene.cycles.filter_width = 1.25
 
     scene.view_settings.view_transform = "AgX"
     try:
@@ -98,12 +98,12 @@ def make_rack_face_material():
 
     tex_alb = nt.nodes.new("ShaderNodeTexImage")
     tex_alb.image = bpy.data.images.load(os.path.abspath(".local/canopy-pixel/rack-front.png"))
-    tex_alb.interpolation = "Closest"
+    tex_alb.interpolation = "Linear"
     nt.links.new(tex_alb.outputs["Color"], bsdf.inputs["Base Color"])
 
     tex_em = nt.nodes.new("ShaderNodeTexImage")
     tex_em.image = bpy.data.images.load(os.path.abspath(".local/canopy-pixel/rack-emit.png"))
-    tex_em.interpolation = "Closest"
+    tex_em.interpolation = "Linear"
     nt.links.new(tex_em.outputs["Color"], bsdf.inputs["Emission Color"])
     bsdf.inputs["Emission Strength"].default_value = 3.2
     return mat
@@ -414,9 +414,9 @@ def build_spacious_bay_dc(portrait: bool):
         al.data.spread = math.radians(88)
         al.visible_glossy = False
 
-    # 8. CAMERA CALIBRATED SO LAUNCH PAD (0, 5.5, 0.116) PROJECTS TO EXACT 64.5% FROM TOP!
+    # 8. CAMERA CALIBRATED AT NATIVE FULL HIGH RESOLUTION (2080x1040 wide, 900x1500 mobile)!
     scene = bpy.context.scene
-    w, h = (300, 500) if portrait else (693, 346)
+    w, h = (900, 1500) if portrait else (2080, 1040)
     scene.render.resolution_x = w
     scene.render.resolution_y = h
     scene.render.resolution_percentage = 100
@@ -448,7 +448,7 @@ def main():
     os.makedirs(out_dir, exist_ok=True)
     for portrait in (False, True):
         build_spacious_bay_dc(portrait)
-        setup_cycles(samples=28, exposure=0.05)
+        setup_cycles(samples=40, exposure=0.05)
         out_png = os.path.join(out_dir, "canopy-mobile.png" if portrait else "canopy.png")
         bpy.context.scene.render.image_settings.file_format = "PNG"
         bpy.context.scene.render.filepath = out_png
