@@ -43,7 +43,10 @@ export function fiberRoute(
   const run = answerRun(tier, options)
   const first = startX + span * (tier === 0 ? 0 : tier === 1 ? 0.58 : 1.16)
   const length = startX + spans(tier) * span + (tier === 0 && finish ? 18 : 0)
-  const ocean = submarine && tier >= 3 ? { start: first + span * 0.31, end: length - span * 0.44 } : null
+  const ocean =
+    submarine && tier >= 3
+      ? { start: first + span * 0.31, end: length - span * (tier >= 4 ? 0.72 : 0.44) }
+      : null
   const worldOffset = offset * span - startX
   const depth = 384
   // The cable stays at 75% of the screen, beneath the centre seam.

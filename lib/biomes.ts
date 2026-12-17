@@ -19,8 +19,8 @@ export type BiomeSpec = {
   sandStops?: readonly [string, string, string]
 }
 
-export const LAND_BIOMES: readonly LandBiomeId[] = ['canopy', 'neon', 'bridge', 'alpine', 'canyon']
-export const SEA_BIOMES: readonly SeaBiomeId[] = ['coral', 'kelp', 'wreck', 'abyss', 'arctic']
+export const LAND_BIOMES: readonly LandBiomeId[] = ['canopy', 'neon', 'bridge', 'canyon', 'alpine']
+export const SEA_BIOMES: readonly SeaBiomeId[] = ['coral', 'kelp', 'wreck', 'arctic', 'abyss']
 
 export const BIOMES: Record<BiomeId, BiomeSpec> = {
   canopy: {
@@ -157,15 +157,6 @@ function landForCode(code: string, fallbackIndex: number): LandBiomeId {
   return LAND_BIOMES[((fallbackIndex % LAND_BIOMES.length) + LAND_BIOMES.length) % LAND_BIOMES.length]
 }
 
-function seaOrderFor(code: string, area: number): SeaBiomeId[] {
-  const base: SeaBiomeId[] =
-    code === 'us-west-2' || code.startsWith('ca-') || code === 'eu-north-1'
-      ? ['arctic', 'wreck', 'kelp', 'abyss', 'coral']
-      : ['coral', 'kelp', 'wreck', 'abyss', 'arctic']
-  const shift = ((area % base.length) + base.length) % base.length
-  return [...base.slice(shift), ...base.slice(0, shift)]
-}
-
 export type BiomePlan = {
   land: BiomeSpec[]
   sea: BiomeSpec[]
@@ -178,35 +169,39 @@ export function planBiomes(options: {
   submarine: boolean
   area: number
   boosts: number
+  meters?: number
   startLand?: LandBiomeId
   startSea?: SeaBiomeId
 }): BiomePlan {
-  const { origin, destination, area, boosts, startLand, startSea } = options
-  // Always transition into a fresh overland biome on boosted hops AND on every subsequent prompt (area > 0)
-  // so the land background never repeats the starting canopy across consecutive questions!
-  const landCount = boosts > 0 || area > 0 ? 2 : 1
+  const { origin, destination, area, boosts, meters = 0, startLand, startSea } = options
+  // Distance-driven planetary progression: the farther you travel (0m -> 4000m across prompts 1..5),
+  // the deeper and more exotic each land & sea biome becomes — NEVER repeating earlier worlds on a high-score run!
+  const depthStep = Math.min(LAND_BIOMES.length - 1, Math.max(area, Math.floor(meters / 750)))
 
   const preferredStart =
-    startLand ?? (area === 0 ? landForCode(origin, 0) : LAND_BIOMES[area % LAND_BIOMES.length])
-  const preferredEnd = landForCode(destination, area + 2)
-
+    startLand ?? (area === 0 ? landForCode(origin, 0) : LAND_BIOMES[depthStep % LAND_BIOMES.length])
   const startIdx = LAND_BIOMES.indexOf(preferredStart)
-  const rotatedLand = [...LAND_BIOMES.slice(startIdx), ...LAND_BIOMES.slice(0, startIdx)]
-  const land: BiomeSpec[] = []
-  for (let i = 0; i < landCount; i++) {
-    land.push(BIOMES[rotatedLand[i % rotatedLand.length]])
+  const nextLandIdx = (startIdx + 1) % LAND_BIOMES.length
+  const nextLandId = LAND_BIOMES[nextLandIdx]
+
+  // Always transition into the next distinct continent on boosted hops OR any prompt after the first
+  const land: BiomeSpec[] =
+    boosts > 0 || area > 0 ? [BIOMES[preferredStart], BIOMES[nextLandId]] : [BIOMES[preferredStart]]
+
+  // Arrival continent after an ocean crossing is always the next fresh overland world (never repeating departure!)
+  const arrivalId: LandBiomeId = nextLandId !== preferredStart ? nextLandId : landForCode(destination, depthStep + 1)
+
+  // Distance-tiered ocean depth progression: shallow Coral Reef -> Kelp Cathedral -> Sunken Wreck -> Arctic Shelf -> Abyssal Trench!
+  // Each crossing showcases a BRAND NEW depth tier (never starting on the same sea biome you just left!)
+  let seaIdx = depthStep % SEA_BIOMES.length
+  if (startSea) {
+    const prevSeaIdx = SEA_BIOMES.indexOf(startSea)
+    if (prevSeaIdx >= 0 && seaIdx <= prevSeaIdx) {
+      seaIdx = (prevSeaIdx + 1) % SEA_BIOMES.length
+    }
   }
-
-  const arrivalId: LandBiomeId =
-    preferredEnd !== land[0].id ? preferredEnd : rotatedLand[Math.min(1, rotatedLand.length - 1)]
-
-  const baseSea = seaOrderFor(destination, area)
-  const seaStartIdx = startSea ? Math.max(0, baseSea.indexOf(startSea)) : 0
-  const seaOrder = [...baseSea.slice(seaStartIdx), ...baseSea.slice(0, seaStartIdx)]
-  // Scenic subsea pacing: 2 biomes on standard crossings, 3 on mega-rare (4-boost) crossings
-  // so each painted underwater panorama stays on screen long enough to appreciate!
-  const seaCount = boosts >= 4 ? 3 : 2
-  const sea = seaOrder.slice(0, seaCount).map((id) => BIOMES[id])
+  const primarySea = BIOMES[SEA_BIOMES[seaIdx]]
+  const sea: BiomeSpec[] = [primarySea]
 
   return { land, sea, arrivalLand: BIOMES[arrivalId] }
 }

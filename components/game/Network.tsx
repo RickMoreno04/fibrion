@@ -115,6 +115,7 @@ export default function Network({
             submarine,
             area,
             boosts: boostCount(tier),
+            meters,
             startLand: first ? undefined : lastLandRef.current,
             startSea: first ? undefined : lastSeaRef.current,
           })
@@ -263,9 +264,9 @@ export default function Network({
       ctx!.setTransform(renderScale, 0, 0, renderScale, 0, 0)
       ctx!.imageSmoothingEnabled = true
       ctx!.imageSmoothingQuality = 'high'
-      // Pre-warm all overland parallax layers & seabed strata BEFORE animation starts (zero mid-boost stutter!)
+      // Pre-warm all overland parallax layers & crisp 2x seabed tiles BEFORE animation starts (zero mid-boost stutter!)
       warmLandscape(plan, width)
-      if (submarine && !reduced) warmOcean(route, plan, width)
+      if (submarine && !reduced) warmOcean(route, plan)
       last = -Infinity
       draw(performance.now())
     }
