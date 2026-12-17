@@ -15,123 +15,147 @@ function clamp(v, lo, hi) {
   return v < lo ? lo : v > hi ? hi : v
 }
 
+function lerp(a, b, t) {
+  return a + (b - a) * t
+}
+
+// EXACT `skies.bay` gradient stops from `components/game/landmarks.ts`:
+// ['#040e2b', '#132768', '#624587', '#eb698e', '#ffb76b']
+const BAY_SKY = [
+  { t: 0.0, c: [4, 14, 43] },
+  { t: 0.36, c: [19, 39, 104] },
+  { t: 0.62, c: [98, 69, 135] },
+  { t: 0.84, c: [235, 105, 142] },
+  { t: 1.0, c: [255, 183, 107] },
+]
+
+function sampleBaySky(tRaw) {
+  const t = clamp(tRaw, 0, 1)
+  for (let i = 0; i < BAY_SKY.length - 1; i++) {
+    const a = BAY_SKY[i]
+    const b = BAY_SKY[i + 1]
+    if (t <= b.t) {
+      const k = (t - a.t) / (b.t - a.t)
+      return [lerp(a.c[0], b.c[0], k), lerp(a.c[1], b.c[1], k), lerp(a.c[2], b.c[2], k)]
+    }
+  }
+  return BAY_SKY[BAY_SKY.length - 1].c
+}
+
 /**
- * Hand-pixelated 16-bit Twilight Singapore Marina Bay Skyline painted cleanly
- * inside the tall arched panoramic atrium window!
- * Features: warm sunset horizon -> twilight indigo sky -> Marina Bay Sands three towers + SkyPark
- * -> glowing cyan/magenta Supertree silhouettes -> twinkling skyline lights & shimmering harbor water.
+ * Hand-pixelated 16-bit Singapore `bay` skyline matching `components/game/landmarks.ts` (`zone === 'bay'`)!
+ * Features: exact `skies.bay` twilight gradient, low golden sun orb, Marina Bay Sands 3 towers + SkyPark
+ * (#35dbbb turquoise + #ffca71 gold), glowing pink/violet Supertrees (#fe7abc / #aa58ff), tropical palms,
+ * and shimmering twilight Marina Bay harbor reflections.
  */
 function sampleMarinaBaySkyline(nx, ny, x, y) {
-  // nx in [0..1] left->right inside window, ny in [0..1] top->bottom inside window
-  const d = BAYER4[y & 3][x & 3] * 0.04
+  const d = BAYER4[y & 3][x & 3] * 0.045
+  const waterY = 0.78
+  const isWater = ny >= waterY
 
-  // 1. Waterline at ny = 0.78
-  const isWater = ny >= 0.78
-  const sampleSky = (sx, sy) => {
-    const t = clamp(sy / 0.78 + d, 0, 1)
-    let r, g, b
-    if (t < 0.35) {
-      const k = t / 0.35
-      r = 14 + k * 24
-      g = 22 + k * 26
-      b = 52 + k * 34
-    } else if (t < 0.72) {
-      const k = (t - 0.35) / 0.37
-      r = 38 + k * 145
-      g = 48 + k * 54
-      b = 86 + k * 8
-    } else {
-      const k = (t - 0.72) / 0.28
-      r = 183 + k * 68
-      g = 102 + k * 76
-      b = 94 - k * 28
+  const getSky = (sx, sy) => {
+    let [r, g, b] = sampleBaySky(sy / waterY + d)
+    // Twinkling pixel stars in upper twilight navy
+    if (sy < 0.34 && (x * 41 + y * 83) % 181 === 0) {
+      return [255, 247, 219]
     }
-    // Twinkling twilight pixel stars in upper indigo sky
-    if (sy < 0.36 && ((x * 37 + y * 91) % 197 === 0)) {
-      return [230, 245, 255]
+    // Warm golden setting sun orb + radial glow low over the bay (exact match to landscape.ts!)
+    const sunX = 0.64
+    const sunY = 0.63
+    const dist = Math.hypot((sx - sunX) * 1.45, (sy - sunY) * 1.95)
+    if (dist < 0.145) {
+      // Striped pixel sun disk (#fff2ad top, #ffce72 bottom)
+      if (sy < sunY || y % 2 === 0) {
+        return sy < sunY ? [255, 242, 173] : [255, 206, 114]
+      }
     }
-    // Soft low golden sun glow right behind Marina Bay Sands
-    const sunDist = Math.hypot((sx - 0.50) * 1.4, (sy - 0.70) * 2.2)
-    if (sunDist < 0.42) {
-      const glow = Math.pow(1 - sunDist / 0.42, 2)
-      r += glow * 85
-      g += glow * 64
-      b += glow * 26
+    if (dist < 0.44) {
+      const glow = Math.pow(1 - dist / 0.44, 2) * 0.55
+      r += glow * 120
+      g += glow * 72
+      b += glow * 28
+    }
+    // Soft twilight cloud wisps
+    if (sy > 0.38 && sy < 0.68 && Math.sin(sx * 16 + sy * 22) > 0.82 && (y & 1) === 0) {
+      r += 28
+      g += 18
+      b += 24
     }
     return [clamp(r, 0, 255), clamp(g, 0, 255), clamp(b, 0, 255)]
   }
 
-  // Helper: check if (sx, sy) hits the Singapore Marina Bay silhouette!
-  const sampleForeground = (sx, sy) => {
-    // Marina Bay Sands iconic 3 sloped towers + curved SkyPark boat deck!
-    const deckY = 0.43 - 0.03 * Math.cos((sx - 0.5) * Math.PI * 2.2)
-    if (sx > 0.24 && sx < 0.76 && sy >= deckY && sy <= deckY + 0.048) {
-      // SkyPark glowing rim highlight
-      if (sy <= deckY + 0.014) return [255, 206, 118]
-      return [24, 30, 48]
+  const getForeground = (sx, sy) => {
+    // 1. Marina Bay Sands 3 sculpted hotel towers + turquoise/gold SkyPark boat deck (left-center)
+    const mbsX = 0.38
+    const deckY = 0.46 - 0.022 * Math.cos((sx - mbsX) * Math.PI * 3.0)
+    if (sx > mbsX - 0.21 && sx < mbsX + 0.21 && sy >= deckY && sy <= deckY + 0.044) {
+      if (sy <= deckY + 0.014) return [53, 219, 187] // #35dbbb SkyPark turquoise crown
+      if (sy <= deckY + 0.025) return [255, 202, 113] // #ffca71 gold deck accent
+      return [11, 17, 38] // #0b1126 silhouette
     }
-    // Three Marina Bay Sands hotel towers supporting the SkyPark
-    for (const tc of [0.34, 0.50, 0.66]) {
-      if (Math.abs(sx - tc) < 0.044 && sy > deckY + 0.045 && sy <= 0.78) {
-        // Twinkling warm golden hotel windows in crisp pixel rows
-        if (Math.abs(sx - tc) < 0.032 && (y % 3 === 0) && ((x + y * 5) % 4 !== 0)) {
-          return (x + y) % 7 === 0 ? [92, 238, 248] : [255, 194, 96]
+    for (const offset of [-0.11, 0.0, 0.11]) {
+      const tc = mbsX + offset
+      const curve = Math.sin((sy - deckY) * 18) * 0.008
+      if (Math.abs(sx - (tc + curve)) < 0.036 && sy > deckY + 0.04 && sy <= waterY) {
+        // Teal left edge highlight (#7ae5db) just like landmarks.ts!
+        if (sx < tc + curve - 0.026) return [122, 229, 219]
+        // Warm golden & lavender hotel window strips
+        if (Math.abs(sx - (tc + curve)) < 0.024 && y % 3 === 0) {
+          return (y + Math.round(offset * 50)) % 6 === 0 ? [255, 209, 135] : [136, 152, 201]
         }
-        return [18, 24, 40]
+        return [28, 33, 66] // #1c2142 night tower body
       }
     }
 
-    // Glowing Gardens-by-the-Bay Supertrees flanking left & right of Marina Bay!
+    // 2. Gardens by the Bay Supertrees (#fe7abc rose-pink & #aa58ff violet canopies with #ffc86f tips!)
     for (const [tx, th, capW] of [
-      [0.14, 0.54, 0.11],
-      [0.86, 0.52, 0.12],
-      [0.21, 0.62, 0.075],
-      [0.79, 0.61, 0.08],
+      [0.74, 0.49, 0.10],
+      [0.85, 0.56, 0.08],
+      [0.64, 0.58, 0.07],
     ]) {
-      // Flared tree trunk
       const dx = Math.abs(sx - tx)
-      const trunkHalf = 0.012 + Math.max(0, sy - th) * 0.06
-      if (sy >= th && sy <= 0.78 && dx < trunkHalf) {
-        return ((y & 1) === 0 && dx < trunkHalf * 0.5) ? [66, 232, 218] : [22, 34, 52]
+      const trunkHalf = 0.010 + Math.max(0, sy - th) * 0.055
+      if (sy >= th && sy <= waterY && dx < trunkHalf) {
+        if (sx < tx - trunkHalf * 0.55) return [254, 122, 188] // #fe7abc rose edge
+        if (sx > tx + trunkHalf * 0.55) return [170, 88, 255] // #aa58ff violet edge
+        return [28, 33, 66]
       }
-      // Flared Supertree canopy umbrella with glowing cyan/magenta pixel rim!
-      if (sy >= th - 0.045 && sy <= th + 0.025) {
-        const canopyHalf = capW * (1 - Math.abs(sy - (th - 0.01)) / 0.05)
+      if (sy >= th - 0.036 && sy <= th + 0.022) {
+        const canopyHalf = capW * (1 - Math.abs(sy - (th - 0.008)) / 0.044)
         if (dx < canopyHalf) {
-          if (sy < th - 0.018) return tx < 0.5 ? [72, 242, 224] : [255, 108, 198]
-          return [18, 42, 58]
+          if (sy < th - 0.015) return (x & 3) === 0 ? [255, 200, 111] : [238, 99, 255]
+          return [28, 33, 66]
         }
       }
     }
 
-    // Distant financial district skyscraper silhouettes along the waterfront
-    const bldgIdx = Math.floor(sx * 18)
-    const bldgH = 0.60 + ((bldgIdx * 17) % 7) * 0.022
-    if (sy >= bldgH && sy <= 0.78) {
-      if ((y % 4 === 0) && ((x * 3 + bldgIdx) % 5 === 0)) {
-        return [255, 204, 118]
-      }
-      return [22, 28, 46]
+    // 3. Distant twilight skyline towers + bayfront palm silhouettes along the waterfront!
+    const bIdx = Math.floor(sx * 24)
+    const bTop = 0.63 + ((bIdx * 19) % 7) * 0.019
+    if (sy >= bTop && sy <= waterY) {
+      if (y % 4 === 0 && (x * 5 + bIdx) % 6 === 0) return [255, 204, 122]
+      return [22, 26, 52]
     }
     return null
   }
 
   if (!isWater) {
-    return sampleForeground(nx, ny) ?? sampleSky(nx, ny)
+    return getForeground(nx, ny) ?? getSky(nx, ny)
   }
 
-  // Shimmering Marina Bay harbor water reflections (horizontal pixel ripples!)
-  const depth = (ny - 0.78) / 0.22
-  const ripple = Math.sin(ny * 85 + (x % 3)) * 0.018 * (0.4 + depth)
-  const mirrorY = clamp(0.78 - (ny - 0.78) * 1.45, 0.05, 0.77)
-  const ref = sampleForeground(nx + ripple, mirrorY) ?? sampleSky(nx + ripple, mirrorY)
-  // Darken & tint reflections slightly teal-indigo with shimmering golden water glints
-  const glint = Math.abs(nx - 0.50 + ripple * 2) < 0.22 && (y % 2 === 0) && ((x + y * 3) % 5 === 0)
-  if (glint) return [255, 196, 112]
+  // Shimmering twilight bay harbor reflections!
+  const depth = (ny - waterY) / (1 - waterY)
+  const ripple = Math.sin(ny * 92 + (x % 3)) * 0.016 * (0.4 + depth)
+  const mirrorY = clamp(waterY - (ny - waterY) * 1.4, 0.08, waterY - 0.01)
+  const ref = getForeground(nx + ripple, mirrorY) ?? getSky(nx + ripple, mirrorY)
+  // Warm golden sun shimmer path across the water
+  if (Math.abs(nx - 0.64 + ripple * 2) < 0.16 && y % 2 === 0 && (x + y * 3) % 4 === 0) {
+    return [255, 204, 120]
+  }
   return [
-    clamp(ref[0] * 0.58 + 6, 0, 255),
-    clamp(ref[1] * 0.68 + 14, 0, 255),
-    clamp(ref[2] * 0.78 + 22, 0, 255),
+    clamp(ref[0] * 0.62 + 8, 0, 255),
+    clamp(ref[1] * 0.64 + 12, 0, 255),
+    clamp(ref[2] * 0.78 + 20, 0, 255),
   ]
 }
 
@@ -143,7 +167,7 @@ async function processCanopy(inName, outName, outW, outH) {
   const w = info.width
   const h = info.height
 
-  // 1. Detect exact bounding box of the chromakey magenta skyline window!
+  // 1. Detect exact bounding box of the camera-only chromakey magenta observation wall
   let winMinX = w,
     winMaxX = 0,
     winMinY = h,
@@ -155,8 +179,7 @@ async function processCanopy(inName, outName, outW, outH) {
       const r = data[i]
       const g = data[i + 1]
       const b = data[i + 2]
-      // Pure chromakey magenta (plus anti-aliased fringe inside window opening)
-      if (r > 110 && b > 105 && r - g > 65 && b - g > 60) {
+      if (r > 105 && b > 100 && r - g > 60 && b - g > 55) {
         isKey[y * w + x] = 1
         if (x < winMinX) winMinX = x
         if (x > winMaxX) winMaxX = x
@@ -166,7 +189,6 @@ async function processCanopy(inName, outName, outW, outH) {
     }
   }
 
-  // Paint our crisp 16-bit Marina Bay twilight skyline into every window pixel!
   const painted = Buffer.from(data)
   if (winMaxX > winMinX && winMaxY > winMinY) {
     const ww = winMaxX - winMinX
@@ -185,10 +207,7 @@ async function processCanopy(inName, outName, outW, outH) {
     }
   }
 
-  // 2. Crisp 16-bit Pixel-Art Finishing Pass:
-  //    - Subtle dark structural ink outlines on high-contrast architectural edges (just like bridge/vault/grid!)
-  //    - Crisp Bayer 4x4 ordered dithering into rich 16-bit color steps (level=14 -> vibrant, zero muddy banding!)
-  //    - Preserve glowing server LEDs & launch pad rings at full crispness!
+  // 2. Crisp 16-bit Pixel-Art Finishing Pass (edge ink + Bayer ordered dithering + crisp color steps)
   const out = Buffer.alloc(w * h * 3)
   const luma = (x, y) => {
     const cx = clamp(x, 0, w - 1)
@@ -199,8 +218,7 @@ async function processCanopy(inName, outName, outW, outH) {
 
   for (let y = 0; y < h; y++) {
     const yf = y / h
-    // Very gentle upper-center HUD readability veil (keeps FIBRION title razor-crisp)
-    const topDim = yf < 0.24 ? 0.86 + 0.14 * (yf / 0.24) : 1.0
+    const topDim = yf < 0.22 ? 0.88 + 0.12 * (yf / 0.22) : 1.0
     for (let x = 0; x < w; x++) {
       const idx = y * w + x
       const i = idx * 3
@@ -208,24 +226,22 @@ async function processCanopy(inName, outName, outW, outH) {
       let g = painted[i + 1] * topDim
       let b = painted[i + 2] * topDim
 
-      // Punch vibrance subtly to match the rich saturation of bridge/grid/reef!
       const avg = (r + g + b) / 3
-      r = clamp(avg + (r - avg) * 1.18, 0, 255)
-      g = clamp(avg + (g - avg) * 1.18, 0, 255)
-      b = clamp(avg + (b - avg) * 1.18, 0, 255)
+      r = clamp(avg + (r - avg) * 1.16, 0, 255)
+      g = clamp(avg + (g - avg) * 1.16, 0, 255)
+      b = clamp(avg + (b - avg) * 1.16, 0, 255)
 
-      const isGlow = r > 200 || (g > 185 && b > 180)
+      const isGlow = r > 195 || (g > 180 && b > 175)
       if (!isGlow && !isKey[idx]) {
         const edge = Math.abs(luma(x + 1, y) - luma(x - 1, y)) + Math.abs(luma(x, y + 1) - luma(x, y - 1))
-        if (edge > 72) {
-          r *= 0.62
-          g *= 0.62
-          b *= 0.66
+        if (edge > 78) {
+          r *= 0.64
+          g *= 0.64
+          b *= 0.68
         }
       }
 
-      // Bayer 4x4 ordered dithering into crisp 16-bit color steps (step=12)
-      const step = isGlow ? 8 : 13
+      const step = isGlow ? 8 : 12
       const d = BAYER4[y & 3][x & 3] * step
       out[i] = clamp(Math.round((r + d) / step) * step, 0, 255)
       out[i + 1] = clamp(Math.round((g + d) / step) * step, 0, 255)
@@ -233,7 +249,6 @@ async function processCanopy(inName, outName, outW, outH) {
     }
   }
 
-  // 3. Exact nearest-neighbor upscale to 2080x1040 / 900x1500 so EVERY pixel stays 100% razor-sharp!
   const res = await sharp(out, { raw: { width: w, height: h, channels: 3 } })
     .resize(outW, outH, { kernel: 'nearest' })
     .webp({ quality: 92, effort: 5 })
