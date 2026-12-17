@@ -9,7 +9,14 @@ const config: NextConfig = {
     '@aws-amplifygen3/db-js',
     '@aws-amplifygen3/backend-client-js',
   ],
-  outputFileTracingIncludes: { '/api/game': ['./content/days/*.json', './migrations/*.sql'] },
+  outputFileTracingIncludes: {
+    '/api/game': [
+      './content/days/*.json',
+      './migrations/*.sql',
+      './node_modules/@electric-sql/pglite/dist/pglite.wasm',
+      './node_modules/@electric-sql/pglite/dist/pglite.data',
+    ],
+  },
   async headers() {
     return ['/textures/:path*', '/basis/:path*'].map((source) => ({
       source,

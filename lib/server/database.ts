@@ -15,7 +15,9 @@ async function init(): Promise<Db> {
     const { Pool } = await import('pg')
     return { pool: new Pool({ ...(await createDatabaseConnector().pgConfig()), max: 3 }) }
   }
-  if (process.env.AWS_EXECUTION_ENV || process.env.PTP_REQUIRE_AMPLIFY === '1')
+  if (process.env.PTP_REQUIRE_AMPLIFY === '1')
+    throw Error('Missing Amplify backend configuration')
+  if (process.env.AWS_EXECUTION_ENV && !process.env.PTP_DATA_DIR)
     throw Error('Missing Amplify backend configuration')
   const { PGlite } = await import('@electric-sql/pglite')
   const dir = process.env.PTP_DATA_DIR || '.local/game'
