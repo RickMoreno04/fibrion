@@ -56,7 +56,7 @@
   background: linear-gradient(#05050599, transparent 45%);
 }
 .network .fiber {
-  image-rendering: pixelated;
+  image-rendering: auto;
 }
 .boost-bar {
   display: flex;
@@ -250,16 +250,16 @@
 }
 .finish-mascot {
   position: absolute;
-  left: calc(50% + 122px);
-  right: 0;
-  top: 49%;
+  left: calc(50% + 274px);
+  right: 16px;
+  top: 52%;
   display: flex;
   align-items: center;
   flex-direction: column;
   transform: translateY(-50%);
 }
 .pip-stage {
-  width: min(32vw, 44dvh, 400px);
+  width: min(17vw, 25dvh, 220px);
   aspect-ratio: 1;
   position: relative;
   filter: drop-shadow(0 8px #0c0c0c6e) drop-shadow(0 0 32px #ff87378a);
@@ -356,9 +356,10 @@
 .pip-stage:focus-visible {
   outline-offset: -2px;
 }
-@media (max-width: 899px) {
+@media (max-width: 960px) {
   .finish-mascot {
     left: 0;
+    right: 0;
     top: 78px;
     transform: none;
     flex-direction: row;
@@ -367,7 +368,7 @@
     height: max(85px, calc(100dvh - 590px));
   }
   .pip-stage {
-    width: clamp(95px, min(38vw, calc(100dvh - 594px)), 250px);
+    width: clamp(86px, min(32vw, calc(100dvh - 594px)), 170px);
   }
   .bubble {
     margin: 0;

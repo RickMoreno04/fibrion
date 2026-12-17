@@ -115,7 +115,7 @@ export function createHd2dCompositor(
     renderer = new THREE.WebGLRenderer({
       canvas: displayCanvas,
       alpha: true,
-      antialias: false,
+      antialias: true,
       powerPreference: 'high-performance',
       premultipliedAlpha: true,
     })
@@ -130,8 +130,8 @@ export function createHd2dCompositor(
 
   const makeTexture = () => {
     const tex = new THREE.CanvasTexture(sourceCanvas)
-    tex.minFilter = THREE.NearestFilter
-    tex.magFilter = THREE.NearestFilter
+    tex.minFilter = THREE.LinearFilter
+    tex.magFilter = THREE.LinearFilter
     tex.generateMipmaps = false
     tex.colorSpace = THREE.SRGBColorSpace
     return tex

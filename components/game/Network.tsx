@@ -249,13 +249,17 @@ export default function Network({
         destination: destination.code,
         area,
       })
-      const pxW = Math.round(width * 2)
-      const pxH = 800
+      // Render at native HiDPI resolution (up to ~2K/Retina) so overland skies, mountains, landmarks & subsea panoramas are silky-sharp!
+      const dpr = Math.min(window.devicePixelRatio || 1, 2)
+      const renderScale = Math.max(3, Math.min(4.5, (h * dpr) / 400))
+      const pxW = Math.round(width * renderScale)
+      const pxH = Math.round(400 * renderScale)
       drawTarget.width = pxW
       drawTarget.height = pxH
       compositorRef.current?.resize(pxW, pxH)
-      ctx!.setTransform(2, 0, 0, 2, 0, 0)
-      ctx!.imageSmoothingEnabled = false
+      ctx!.setTransform(renderScale, 0, 0, renderScale, 0, 0)
+      ctx!.imageSmoothingEnabled = true
+      ctx!.imageSmoothingQuality = 'high'
       last = -Infinity
       draw(performance.now())
     }

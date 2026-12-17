@@ -8,13 +8,14 @@ import { BIOMES, LAND_BIOMES, activeBiome, landBlend, type BiomePlan, type LandB
 
 type Context = CanvasRenderingContext2D
 
-// Build one richly textured pixel-art bedrock tile per Land Biome.
+// Build one crisp 2x HiDPI bedrock tile per Land Biome (768x512 scaled 0.5x -> silky-sharp Retina strata!)
 export function bedrockTile(id: LandBiomeId) {
   const b = BIOMES[id]
   const tile = document.createElement('canvas')
-  tile.width = 384
-  tile.height = 256
+  tile.width = 768
+  tile.height = 512
   const ctx = tile.getContext('2d')!
+  ctx.scale(2, 2)
   let seed = 71 + id.charCodeAt(0) * 19
   function random(n: number) {
     seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0
@@ -25,48 +26,44 @@ export function bedrockTile(id: LandBiomeId) {
 
   // Biome-specific architectural masonry / strata accents
   if (id === 'neon') {
-    // Subtle dark subway utility tiles
     ctx.fillStyle = '#1b1833'
-    for (let y = 0; y < 256; y += 16) ctx.fillRect(0, y, 384, 1)
-    for (let x = 0; x < 384; x += 24) ctx.fillRect(x, 0, 1, 256)
+    for (let y = 0; y < 256; y += 16) ctx.fillRect(0, y, 384, 0.75)
+    for (let x = 0; x < 384; x += 24) ctx.fillRect(x, 0, 0.75, 256)
   } else if (id === 'bridge') {
-    // Heritage red-brick staggered mortar lines
     ctx.fillStyle = '#2d1e24'
     for (let y = 0; y < 256; y += 12) {
-      ctx.fillRect(0, y, 384, 1)
+      ctx.fillRect(0, y, 384, 0.75)
       const off = (y / 12) % 2 ? 12 : 0
-      for (let x = off; x < 384; x += 24) ctx.fillRect(x, y, 1, 12)
+      for (let x = off; x < 384; x += 24) ctx.fillRect(x, y, 0.75, 12)
     }
   } else if (id === 'canyon') {
-    // Warm horizontal sedimentary canyon bands
     for (let y = 0; y < 256; y += 18) {
       ctx.fillStyle = y % 36 === 0 ? '#361c15' : '#24120e'
       ctx.fillRect(0, y, 384, 7)
     }
   }
 
-  for (let i = 0; i < 510; i++) {
+  for (let i = 0; i < 680; i++) {
     const x = random(384),
       y = random(256),
-      w = 3 + random(15),
-      h = 1 + random(5)
+      w = 2 + random(13),
+      h = 1 + random(4)
     const color = b.rockShades[random(5)]
     for (let row = 0; row < h; row++) {
       ctx.fillStyle = row === 0 && i % 5 === 0 ? b.rockHighlight : color
-      const dx = x - row * 2,
-        dy = y + row * 2
-      ctx.fillRect(dx, dy, w, 2)
-      if (dx + w > 384) ctx.fillRect(dx - 384, dy, w, 2)
-      if (dx < 0) ctx.fillRect(dx + 384, dy, w, 2)
-      if (dy >= 256) ctx.fillRect(dx, dy - 256, w, 2)
+      const dx = x - row * 1.5,
+        dy = y + row * 1.5
+      ctx.fillRect(dx, dy, w, 1.5)
+      if (dx + w > 384) ctx.fillRect(dx - 384, dy, w, 1.5)
+      if (dx < 0) ctx.fillRect(dx + 384, dy, w, 1.5)
+      if (dy >= 256) ctx.fillRect(dx, dy - 256, w, 1.5)
     }
   }
 
-  // Subtle glowing glacier mineral flecks in Alpine Bore granite
   if (id === 'alpine') {
-    for (let i = 0; i < 24; i++) {
+    for (let i = 0; i < 28; i++) {
       ctx.fillStyle = i % 3 === 0 ? '#78f5d6' : '#3a8c8f'
-      ctx.fillRect(random(380), random(252), 3, 2)
+      ctx.fillRect(random(380), random(252), 2, 1.5)
     }
   }
   return tile
@@ -225,16 +222,16 @@ export function drawNetwork(
   ctx.beginPath()
   ctx.rect(left, base, width + 1, 960)
   ctx.clip()
-  // Smoothly crossfade underground bedrock strata in lockstep with the skyline above (zero abrupt color snaps!)
+  // Smoothly crossfade high-res 2x underground bedrock strata in lockstep with the skyline above
   const patFrom = patterns[rockFrom]
-  patFrom.setTransform(new DOMMatrix().translate(-worldOffset, 0))
+  patFrom.setTransform(new DOMMatrix().translate(-worldOffset, 0).scale(0.5))
   ctx.fillStyle = patFrom
   ctx.fillRect(left, base, width + 1, 960)
   if (rockTo !== rockFrom && rockMix > 0.005) {
     ctx.save()
     ctx.globalAlpha = rockMix
     const patTo = patterns[rockTo]
-    patTo.setTransform(new DOMMatrix().translate(-worldOffset, 0))
+    patTo.setTransform(new DOMMatrix().translate(-worldOffset, 0).scale(0.5))
     ctx.fillStyle = patTo
     ctx.fillRect(left, base, width + 1, 960)
     ctx.restore()

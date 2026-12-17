@@ -278,14 +278,14 @@ export function drawOcean(
     ctx.fillRect(x - 1, y - r, 1.5, 1)
   }
 
-  // Multi-biome seabed strata matching each sea zone
+  // Multi-biome seabed strata matching each sea zone (2x HiDPI backing canvas)
   let bed = beds.get(route)
   if (!bed) {
     bed = sediment(span, plan.sea)
     beds.set(route, bed)
   }
   ctx.globalAlpha = smoothstep(submersion * 1.8)
-  ctx.drawImage(bed, start, top)
+  ctx.drawImage(bed, start, top, Math.max(2, Math.ceil(span)), 402)
   ctx.fillStyle = '#99f2ff'
   ctx.fillRect(left, waterline - 4, width, 8)
   ctx.restore()

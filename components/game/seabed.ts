@@ -124,13 +124,17 @@ const PALETTES: Record<SeaBiomeId, SeabedPalette> = {
   },
 }
 
-// Draw once per crossing. Supports multi-biome seabed strata across the ocean span
+export const SEABED_DPR = 2
+
+// Draw once per crossing at 2x HiDPI. Supports multi-biome seabed strata across the ocean span
 // so every boost leg reveals distinct sand, rock, shells, magma vents, or ice crystals.
 export function sediment(span: number, biomes?: readonly BiomeSpec[]) {
+  const logicalW = Math.max(2, Math.ceil(span))
   const tile = document.createElement('canvas')
-  tile.width = Math.max(2, Math.ceil(span))
-  tile.height = 402
+  tile.width = logicalW * SEABED_DPR
+  tile.height = 402 * SEABED_DPR
   const ctx = tile.getContext('2d')!
+  ctx.scale(SEABED_DPR, SEABED_DPR)
   let seed = 403
   const rand = (n: number) => {
     seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0
@@ -148,10 +152,10 @@ export function sediment(span: number, biomes?: readonly BiomeSpec[]) {
 
   const biomeAt = (x: number, y = 240): SeaBiomeId => {
     if (list.length <= 1) return list[0]
-    const scaled = Math.max(0, Math.min(list.length - 0.0001, (x / Math.max(1, tile.width)) * list.length))
+    const scaled = Math.max(0, Math.min(list.length - 0.0001, (x / Math.max(1, logicalW)) * list.length))
     const idx = Math.floor(scaled)
     const frac = scaled - idx
-    // Organic pixel-dithered transition band near biome boundaries so strata blend seamlessly
+    // Organic transition band near biome boundaries so strata blend seamlessly
     const band = 0.12
     const hash = Math.abs(Math.sin(x * 12.9898 + y * 78.233) * 43758.5453) % 1
     if (frac > 1 - band && idx + 1 < list.length) {
@@ -165,90 +169,146 @@ export function sediment(span: number, biomes?: readonly BiomeSpec[]) {
     return list[idx]
   }
 
-  for (let x = 0; x < tile.width; x += 2) {
+  for (let x = 0; x < logicalW; x += 1) {
     const id = biomeAt(x)
     const p = PALETTES[id]
     const y = seabedLevel(x)
-    const sand = y + Math.round(17 + 3 * Math.sin(x / 13) + 2 * Math.cos(x / 31)) + rand(3)
-    const clay = sand + Math.round(16 + 4 * Math.sin(x / 27)) + rand(3)
-    const shale = clay + Math.round(19 + 4 * Math.cos(x / 23)) + rand(4)
-    const ledge = 341 + Math.round(6 * Math.cos(x / 14) + 5 * Math.sin(x / 25)) + rand(4)
-    rect(p.deep, x, y, 2, 402 - y)
-    rect(p.shale, x, shale, 2, ledge - shale)
-    rect(p.clay, x, clay, 2, shale - clay)
-    rect(p.clayRim, x, clay, 2, 6 + rand(3))
-    rect(p.subSand, x, sand, 2, clay - sand)
-    rect(p.subSandRim, x, sand, 2, 5 + rand(4))
-    rect(p.sand, x, y, 2, sand - y)
-    rect(p.sandMid, x, y, 2, 7 + rand(5))
-    rect(p.sandTop, x, y, 2, 2 + rand(3))
-    rect(p.ledge, x, ledge, 2, 4 + rand(3))
-    rect(p.ledgeShadow, x, ledge + 8, 2, 10 + rand(6))
+    const sand = y + 17 + 3 * Math.sin(x / 13) + 2 * Math.cos(x / 31) + rand(2) * 0.6
+    const clay = sand + 16 + 4 * Math.sin(x / 27) + rand(2) * 0.6
+    const shale = clay + 19 + 4 * Math.cos(x / 23) + rand(3) * 0.6
+    const ledge = 341 + 6 * Math.cos(x / 14) + 5 * Math.sin(x / 25) + rand(3) * 0.6
+    rect(p.deep, x, y, 1.35, 402 - y)
+    rect(p.shale, x, shale, 1.35, ledge - shale)
+    rect(p.clay, x, clay, 1.35, shale - clay)
+    rect(p.clayRim, x, clay, 1.35, 5.5 + rand(3))
+    rect(p.subSand, x, sand, 1.35, clay - sand)
+    rect(p.subSandRim, x, sand, 1.35, 4.5 + rand(4))
+    rect(p.sand, x, y, 1.35, sand - y)
+    rect(p.sandMid, x, y, 1.35, 6.5 + rand(4))
+    rect(p.sandTop, x, y, 1.35, 2 + rand(2))
+    rect(p.ledge, x, ledge, 1.35, 4 + rand(3))
+    rect(p.ledgeShadow, x, ledge + 8, 1.35, 10 + rand(5))
     // Glowing magma veins along deep volcanic fissures in Abyssal Trench
-    if (id === 'abyss' && rand(9) === 0) {
+    if (id === 'abyss' && rand(15) === 0) {
       const fy = ledge - 6 + rand(36)
-      rect('#ff5828', x, fy, 2, 2)
-      if (rand(3) === 0) rect('#ffca66', x, fy, 2, 1)
+      rect('#ff5828', x, fy, 1.8, 1.8)
+      if (rand(3) === 0) rect('#ffca66', x, fy, 1.6, 1)
     }
   }
 
-  // Broken beds of stone and silt with lit upper faces matching each zone.
-  for (let i = 0; i < span * 1.3; i++) {
-    const x = rand(tile.width),
+  // Smoothly rounded beds of stone and silt with lit upper faces matching each zone.
+  for (let i = 0; i < logicalW * 1.4; i++) {
+    const x = rand(logicalW),
       y = seabedLevel(x) + 9 + rand(192)
     const id = biomeAt(x)
     const p = PALETTES[id]
     if (y < 235) {
-      rect(y < 218 ? p.pebbleA : p.pebbleB, x, y, 1 + rand(4), 1 + rand(2))
-      if (rand(3) === 0) rect(p.pebbleHi, x - 1, y - 1, 2, 1)
+      const pw = 1.5 + rand(4)
+      const ph = 1 + rand(2)
+      ctx.fillStyle = y < 218 ? p.pebbleA : p.pebbleB
+      ctx.beginPath()
+      ctx.ellipse(x + pw * 0.5, y + ph * 0.5, pw * 0.55, ph * 0.55, 0, 0, Math.PI * 2)
+      ctx.fill()
+      if (rand(3) === 0) {
+        ctx.fillStyle = p.pebbleHi
+        ctx.fillRect(x, y - 0.5, pw * 0.6, 0.8)
+      }
       continue
     }
-    const w = 3 + rand(13),
+    const w = 3.5 + rand(13),
       h = 2 + rand(5)
     const [top, body, shadow] = y < 252 ? p.rockTop : y < 337 ? p.rockMid : p.rockLow
-    rect(shadow, x, y + 1, w, h + 1)
-    rect(body, x, y, w, h)
-    rect(top, x + 2, y - 1, w - 2, 1)
-    rect(body, x - 2, y + 1, 2, h - 1)
+    ctx.fillStyle = shadow
+    ctx.beginPath()
+    ctx.roundRect(x - 0.5, y + 1, w + 1, h + 1, 1.8)
+    ctx.fill()
+    ctx.fillStyle = body
+    ctx.beginPath()
+    ctx.roundRect(x, y, w, h, 1.5)
+    ctx.fill()
+    ctx.fillStyle = top
+    ctx.beginPath()
+    ctx.roundRect(x + 1.5, y - 0.5, Math.max(1.5, w - 3), 1.3, 0.8)
+    ctx.fill()
     // Occasional glowing hydrothermal ember or ice glint in abyss/arctic
     if (id === 'abyss' && y > 265 && rand(14) === 0) {
-      rect('#ff6b33', x + 1, y, Math.max(2, w - 4), 1)
+      rect('#ff6b33', x + 1, y + 0.5, Math.max(2, w - 4), 1.1)
     } else if (id === 'arctic' && rand(10) === 0) {
-      rect('#e6fdff', x + 2, y - 1, Math.max(2, w - 3), 1)
+      rect('#e6fdff', x + 2, y - 0.5, Math.max(2, w - 3), 1.1)
     }
   }
 
   // Biome-specific surface details along the top seabed rim.
-  for (let x = 15; x < span; x += 24 + rand(38)) {
+  for (let x = 15; x < logicalW; x += 24 + rand(38)) {
     const id = biomeAt(x)
     const y = seabedLevel(x) - 1
     if (id === 'coral') {
-      // Shells
-      rect('#935764', x - 1, y, 9, 2)
-      rect('#ffe1ac', x, y - 2, 7, 3)
-      rect('#fff6cf', x + 2, y - 3, 3, 2)
-      rect('#f99781', x + 3, y - 2, 1, 3)
+      // Smooth shells
+      ctx.fillStyle = '#935764'
+      ctx.beginPath()
+      ctx.ellipse(x + 3.5, y + 0.8, 5, 1.5, 0, 0, Math.PI * 2)
+      ctx.fill()
+      ctx.fillStyle = '#ffe1ac'
+      ctx.beginPath()
+      ctx.arc(x + 3.5, y + 0.5, 3.6, Math.PI, 0)
+      ctx.fill()
+      ctx.fillStyle = '#fff6cf'
+      ctx.beginPath()
+      ctx.arc(x + 3.5, y - 0.2, 2, Math.PI, 0)
+      ctx.fill()
+      rect('#f99781', x + 3, y - 2, 1, 2.8)
     } else if (id === 'kelp') {
       // Mossy pebbles & glowing sea-green anemone tufts
-      rect('#123b38', x - 2, y, 10, 2)
-      rect('#359c72', x, y - 3, 6, 3)
-      rect('#8ef7b4', x + 1, y - 4, 4, 1)
+      ctx.fillStyle = '#123b38'
+      ctx.beginPath()
+      ctx.ellipse(x + 3, y + 0.8, 5.5, 1.6, 0, 0, Math.PI * 2)
+      ctx.fill()
+      ctx.fillStyle = '#359c72'
+      ctx.beginPath()
+      ctx.arc(x + 3, y + 0.2, 3.2, Math.PI, 0)
+      ctx.fill()
+      ctx.fillStyle = '#8ef7b4'
+      ctx.beginPath()
+      ctx.arc(x + 3, y - 1.5, 1.8, Math.PI, 0)
+      ctx.fill()
     } else if (id === 'wreck') {
       // Weathered rusted iron rivets & broken timber planks
       rect('#222e47', x - 2, y, 12, 2)
       rect('#6b483d', x, y - 2, 9, 2)
       rect('#b57c5e', x + 1, y - 2, 2, 1)
-      rect('#59d4ff', x + 6, y - 3, 2, 1)
+      rect('#59d4ff', x + 6, y - 3, 2, 1.2)
     } else if (id === 'abyss') {
       // Glowing mini vent chimneys & bioluminescent spores
-      rect('#1e0f24', x - 2, y - 3, 8, 5)
-      rect('#ff5a2b', x, y - 4, 4, 2)
-      rect('#ffe182', x + 1, y - 5, 2, 1)
+      ctx.fillStyle = '#1e0f24'
+      ctx.beginPath()
+      ctx.moveTo(x - 3, y + 2)
+      ctx.lineTo(x - 1, y - 4)
+      ctx.lineTo(x + 5, y - 4)
+      ctx.lineTo(x + 7, y + 2)
+      ctx.closePath()
+      ctx.fill()
+      rect('#ff5a2b', x, y - 4.5, 4, 2)
+      rect('#ffe182', x + 1, y - 5.5, 2, 1.2)
     } else if (id === 'arctic') {
       // Crystalline ice shards poking out of the frozen shelf
-      rect('#326a96', x - 1, y, 8, 2)
-      rect('#94e8ff', x, y - 4, 5, 4)
-      rect('#ffffff', x + 1, y - 6, 2, 4)
+      ctx.fillStyle = '#326a96'
+      ctx.beginPath()
+      ctx.ellipse(x + 3, y + 1, 4.5, 1.4, 0, 0, Math.PI * 2)
+      ctx.fill()
+      ctx.fillStyle = '#94e8ff'
+      ctx.beginPath()
+      ctx.moveTo(x, y + 0.5)
+      ctx.lineTo(x + 2.5, y - 6.5)
+      ctx.lineTo(x + 5.5, y + 0.5)
+      ctx.closePath()
+      ctx.fill()
+      ctx.fillStyle = '#ffffff'
+      ctx.beginPath()
+      ctx.moveTo(x + 1.5, y - 0.5)
+      ctx.lineTo(x + 2.5, y - 6.5)
+      ctx.lineTo(x + 3.6, y - 1)
+      ctx.closePath()
+      ctx.fill()
     }
   }
   return tile

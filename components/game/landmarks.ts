@@ -48,53 +48,135 @@ export function landmarks(p: Pen, zone: District, center: number, width: number)
     gold = '#ffca71'
   const box = (x: number, y: number, w: number, h: number, c = dark) => {
     p.fillStyle = c
-    p.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h))
+    p.fillRect(x, y, w, h)
   }
   const x = Math.round(center - Math.min(width * 0.28, 163)),
     z = Math.round(center + Math.min(width * 0.29, 166))
   function mast(mx: number, my: number, h: number, r: number, c = dark) {
-    for (let j = 0; j < h; j++) {
-      const w = 1 + Math.floor((j * r) / h)
-      box(mx - w, my + j, w * 2, 1, c)
-    }
+    p.fillStyle = c
+    p.beginPath()
+    p.moveTo(mx, my)
+    p.lineTo(mx + r, my + h)
+    p.lineTo(mx - r, my + h)
+    p.closePath()
+    p.fill()
   }
   if (zone === 'bay') {
-    // Three hotel towers, the cantilevered sky park and the illuminated Supertrees.
+    // Three straight architectural A-frame towers, sleek cantilevered SkyPark, and smooth Supertrees.
     for (let k = -1; k <= 1; k++) {
-      const a = x + 30 * k
-      box(a - 11, 106, 23, 82, night)
-      for (let j = 0; j < 19; j++) {
-        const b = a - 11 + Math.round(4 * Math.sin(j * 0.2))
-        box(b, 107 + 4 * j, 20, 4, night)
-        box(b + 2, 108 + 4 * j, 15, 1, j % 3 ? '#8898c9' : '#ffd187')
-        box(b, 107 + 4 * j, 2, 4, '#7ae5db')
+      const a = x + 31 * k
+      // Clean straight tapered hotel tower (zero sine wobble)
+      p.fillStyle = night
+      p.beginPath()
+      p.moveTo(a - 9, 105)
+      p.lineTo(a + 9, 105)
+      p.lineTo(a + 12, 188)
+      p.lineTo(a - 12, 188)
+      p.closePath()
+      p.fill()
+      // Crisp cyan architectural edge trim
+      p.strokeStyle = '#7ae5db'
+      p.lineWidth = 1.6
+      p.beginPath()
+      p.moveTo(a - 9, 105)
+      p.lineTo(a - 12, 188)
+      p.stroke()
+      // Warm & cool lit window bands
+      for (let j = 0; j < 18; j++) {
+        const t = j / 18
+        const halfW = 7.2 + t * 2.6
+        const wy = 109 + j * 4.2
+        box(a - halfW + 1.2, wy, halfW * 2 - 2.4, 1.3, j % 3 ? '#8898c9' : '#ffd187')
       }
     }
-    for (let j = 0; j < 8; j++) box(x - 53 + j * 2, 99 + j, 107 - j * 3, 1, j === 1 ? gold : dark)
-    box(x - 49, 97, 94, 2, '#35dbbb')
-    for (let j = 0; j < 12; j++) box(x - 36 + j * 6, 93 + (j % 4), 4, 5, '#155765')
+    // Sleek cantilevered SkyPark boat deck
+    p.fillStyle = dark
+    p.beginPath()
+    p.moveTo(x - 54, 101)
+    p.quadraticCurveTo(x, 96, x + 55, 100)
+    p.lineTo(x + 48, 107)
+    p.lineTo(x - 45, 107)
+    p.closePath()
+    p.fill()
+    p.strokeStyle = '#35dbbb'
+    p.lineWidth = 2
+    p.beginPath()
+    p.moveTo(x - 52, 99.5)
+    p.quadraticCurveTo(x, 95, x + 53, 99)
+    p.stroke()
+    p.strokeStyle = gold
+    p.lineWidth = 1.2
+    p.beginPath()
+    p.moveTo(x - 50, 102)
+    p.quadraticCurveTo(x, 98.5, x + 51, 101.5)
+    p.stroke()
+    // SkyPark palm silhouette accents
+    for (let j = 0; j < 10; j++) {
+      const px = x - 34 + j * 7.2
+      p.fillStyle = '#155765'
+      p.beginPath()
+      p.arc(px, 95.5 + (j % 3) * 0.8, 2.6, 0, Math.PI * 2)
+      p.fill()
+    }
+    // Smooth flared Supertrees
     for (let k = -1; k <= 1; k++) {
       const a = z + k * 38,
-        top = 102 + Math.abs(k) * 29
-      for (let j = 0; j < 78; j++) {
-        const r = 3 + Math.floor(23 * Math.exp(-j / 9))
-        box(a - r, top + j, 2 * r, 1, night)
-        box(a - r, top + j, 2, 1, '#fe7abc')
-        box(a + r, top + j, 2, 1, '#aa58ff')
-      }
-      for (let i = -25; i <= 25; i++)
-        box(a + i, top - 4 + (i * i) / 150, 1, 5, i % 4 ? '#ee63ff' : '#ffc86f')
+        top = 102 + Math.abs(k) * 28
+      p.fillStyle = night
+      p.beginPath()
+      p.moveTo(a - 24, top)
+      p.quadraticCurveTo(a - 5, top + 24, a - 4, top + 82)
+      p.lineTo(a + 4, top + 82)
+      p.quadraticCurveTo(a + 5, top + 24, a + 24, top)
+      p.closePath()
+      p.fill()
+      p.strokeStyle = '#fe7abc'
+      p.lineWidth = 1.4
+      p.beginPath()
+      p.moveTo(a - 24, top)
+      p.quadraticCurveTo(a - 5, top + 24, a - 4, top + 82)
+      p.stroke()
+      p.strokeStyle = '#aa58ff'
+      p.beginPath()
+      p.moveTo(a + 24, top)
+      p.quadraticCurveTo(a + 5, top + 24, a + 4, top + 82)
+      p.stroke()
+      const cg = p.createLinearGradient(a - 26, top, a + 26, top)
+      cg.addColorStop(0, '#ee63ff')
+      cg.addColorStop(0.5, '#ffc86f')
+      cg.addColorStop(1, '#aa58ff')
+      p.fillStyle = cg
+      p.beginPath()
+      p.ellipse(a, top - 1, 25, 4.2, 0, 0, Math.PI * 2)
+      p.fill()
     }
   } else if (zone === 'bridge') {
     const red = '#a42f23',
       lit = '#ff8451'
     const gap = z - x
-    for (let a = x - gap; a < z + gap; a++) {
-      const t = ((a - x + gap) % gap) / gap
+    // Smooth catenary suspension cables + crisp vertical suspender rods
+    p.strokeStyle = red
+    p.lineWidth = 2.6
+    p.beginPath()
+    for (let a = x - gap; a <= z + gap; a += 2) {
+      const t = (((a - x + gap) % gap) + gap) % gap / gap
       const y = 81 + 65 * 4 * t * (1 - t)
-      box(a, y, 1, 3, red)
-      box(a, y, 1, 1, lit)
-      if (a % 9 === 0) box(a, y, 1, 158 - y, red)
+      if (a === x - gap) p.moveTo(a, y)
+      else p.lineTo(a, y)
+    }
+    p.stroke()
+    p.strokeStyle = lit
+    p.lineWidth = 1.1
+    p.stroke()
+    p.strokeStyle = red
+    p.lineWidth = 1
+    for (let a = x - gap; a < z + gap; a += 9) {
+      const t = (((a - x + gap) % gap) + gap) % gap / gap
+      const y = 81 + 65 * 4 * t * (1 - t)
+      p.beginPath()
+      p.moveTo(a, y)
+      p.lineTo(a, 158)
+      p.stroke()
     }
     for (const a of [x, z]) {
       for (const b of [-11, 7]) {
@@ -108,24 +190,45 @@ export function landmarks(p: Pen, zone: District, center: number, width: number)
     box(x - gap, 156, gap * 3, 2, lit)
     for (let i = -gap; i < gap * 2; i += 12) box(x + i, 154, 2, 2, gold)
   } else if (zone === 'pagoda') {
-    // 5-tier crimson pagoda + glowing Tokyo Tower lattice + Torii gate + vertical neon signs
+    // 5-tier crimson pagoda + smooth Tokyo Tower lattice + Torii gate + vertical neon signs
     box(x, 57, 2, 128)
     for (let i = 0; i < 5; i++) {
       const y = 83 + i * 19,
         r = 12 + i * 4
       box(x - r, y, r * 2, 17, '#901f36')
       box(x - r, y + 5, r * 2, 4, gold)
-      for (let a = -r - 9; a <= r + 9; a++)
-        box(x + a, y - 9 + Math.sin((Math.abs(a) / (r + 9)) * 2.5) * 9, 1, 6)
+      p.fillStyle = dark
+      p.beginPath()
+      p.moveTo(x - r - 10, y - 3)
+      p.quadraticCurveTo(x, y - 10, x + r + 10, y - 3)
+      p.lineTo(x + r + 7, y + 2)
+      p.lineTo(x - r - 7, y + 2)
+      p.closePath()
+      p.fill()
     }
-    // Tokyo Tower in center-right
+    // Smooth tapered Tokyo Tower
     const tx = Math.round((x + z) / 2 + 24)
-    for (let j = 0; j < 118; j++) {
-      const half = Math.max(1, Math.round(1 + (j * j) / 680))
-      const band = Math.floor(j / 14) % 2 === 0 ? '#f04b37' : '#fff0e6'
-      box(tx - half, 66 + j, half * 2, 1, band)
-      if (j > 28 && j < 110 && half > 4) box(tx - half + 3, 66 + j, (half - 3) * 2, 1, dark)
+    p.save()
+    p.beginPath()
+    p.moveTo(tx - 1, 66)
+    p.lineTo(tx + 1, 66)
+    p.quadraticCurveTo(tx + 6, 132, tx + 22, 184)
+    p.lineTo(tx - 22, 184)
+    p.quadraticCurveTo(tx - 6, 132, tx - 1, 66)
+    p.closePath()
+    p.clip()
+    for (let j = 0; j < 118; j += 14) {
+      box(tx - 24, 66 + j, 48, 14, Math.floor(j / 14) % 2 === 0 ? '#f04b37' : '#fff0e6')
     }
+    p.restore()
+    p.fillStyle = dark
+    p.beginPath()
+    p.moveTo(tx, 102)
+    p.quadraticCurveTo(tx + 4, 140, tx + 15, 184)
+    p.lineTo(tx - 15, 184)
+    p.quadraticCurveTo(tx - 4, 140, tx, 102)
+    p.closePath()
+    p.fill()
     box(tx - 12, 118, 24, 5, '#ff9852')
     box(tx - 8, 92, 16, 4, '#ffd782')
     // Glowing vertical neon billboards flanking the skyline
@@ -144,38 +247,92 @@ export function landmarks(p: Pen, zone: District, center: number, width: number)
     box(z - 30, 126, 60, 5, '#e83f35')
     box(z - 24, 138, 48, 4, '#dc472f')
   } else if (zone === 'alpine') {
-    // Jagged snow-capped Alpine peaks + shimmering emerald aurora ribbons
+    // Crisp snow-capped Alpine peaks + smooth shimmering emerald aurora ribbons
     for (const [px, py, ph, pw] of [
       [x - 36, 72, 118, 84],
       [x + 56, 62, 128, 98],
       [z - 10, 68, 122, 92],
       [z + 78, 82, 108, 76],
     ] as const) {
-      for (let j = 0; j < ph; j++) {
-        const half = Math.max(1, Math.round((j * pw) / (2 * ph)))
-        const snow = j < ph * 0.34 + Math.sin(j * 0.35 + px) * 5
-        box(px - half, py + j, half * 2, 1, snow ? '#d9f7ff' : '#1b3554')
-        box(px, py + j, half, 1, snow ? '#8fd8eb' : '#10223b')
-      }
+      const halfBase = pw / 2
+      // Lit left face
+      p.fillStyle = '#1b3554'
+      p.beginPath()
+      p.moveTo(px, py)
+      p.lineTo(px, py + ph)
+      p.lineTo(px - halfBase, py + ph)
+      p.closePath()
+      p.fill()
+      // Shaded right face
+      p.fillStyle = '#10223b'
+      p.beginPath()
+      p.moveTo(px, py)
+      p.lineTo(px + halfBase, py + ph)
+      p.lineTo(px, py + ph)
+      p.closePath()
+      p.fill()
+      // Crisp snow cap
+      const snowH = ph * 0.36
+      const snowHalf = halfBase * 0.36
+      p.fillStyle = '#d9f7ff'
+      p.beginPath()
+      p.moveTo(px, py)
+      p.lineTo(px, py + snowH + 4)
+      p.lineTo(px - snowHalf * 0.45, py + snowH - 3)
+      p.lineTo(px - snowHalf, py + snowH + 2)
+      p.closePath()
+      p.fill()
+      p.fillStyle = '#8fd8eb'
+      p.beginPath()
+      p.moveTo(px, py)
+      p.lineTo(px + snowHalf, py + snowH + 2)
+      p.lineTo(px + snowHalf * 0.45, py + snowH - 2)
+      p.lineTo(px, py + snowH + 4)
+      p.closePath()
+      p.fill()
     }
-    // Glowing aurora bands in the upper sky
-    for (let ax = x - 120; ax < z + 120; ax += 3) {
-      const wave = Math.sin(ax * 0.032) * 14 + Math.cos(ax * 0.017) * 8
-      box(ax, 36 + wave, 3, 18, '#63f5d02c')
-      box(ax, 42 + wave, 3, 6, '#9cffdf52')
+    // Smooth glowing aurora ribbons in the upper sky
+    p.save()
+    p.lineCap = 'round'
+    p.strokeStyle = 'rgba(99, 245, 208, 0.22)'
+    p.lineWidth = 16
+    p.beginPath()
+    for (let ax = x - 120; ax <= z + 120; ax += 4) {
+      const wave = 45 + Math.sin(ax * 0.032) * 14 + Math.cos(ax * 0.017) * 8
+      if (ax === x - 120) p.moveTo(ax, wave)
+      else p.lineTo(ax, wave)
     }
+    p.stroke()
+    p.strokeStyle = 'rgba(156, 255, 223, 0.38)'
+    p.lineWidth = 5
+    p.stroke()
+    p.restore()
   } else if (zone === 'desert') {
-    // Red sandstone mesas + illuminated desert spires + solar panel collector arrays
+    // Smooth red sandstone mesas + illuminated desert spires + solar panel collector arrays
     for (const [mx, my, mw, mh] of [
       [x - 66, 114, 72, 74],
       [z + 18, 104, 86, 84],
     ] as const) {
-      for (let j = 0; j < mh; j++) {
-        const flare = Math.floor(j * 0.32)
-        const col = j < 6 ? '#c75938' : j % 12 < 3 ? '#7d3027' : '#592122'
-        box(mx - flare, my + j, mw + flare * 2, 1, col)
-        box(mx + Math.floor(mw * 0.65), my + j, Math.floor(mw * 0.35) + flare, 1, '#3b151c')
-      }
+      const flare = mh * 0.32
+      p.fillStyle = '#592122'
+      p.beginPath()
+      p.moveTo(mx, my)
+      p.lineTo(mx + mw, my)
+      p.lineTo(mx + mw + flare, my + mh)
+      p.lineTo(mx - flare, my + mh)
+      p.closePath()
+      p.fill()
+      // Sunlit rim + shadow cliff
+      p.fillStyle = '#c75938'
+      p.fillRect(mx, my, mw, 5)
+      p.fillStyle = '#3b151c'
+      p.beginPath()
+      p.moveTo(mx + mw * 0.65, my)
+      p.lineTo(mx + mw, my)
+      p.lineTo(mx + mw + flare, my + mh)
+      p.lineTo(mx + mw * 0.65, my + mh)
+      p.closePath()
+      p.fill()
     }
     // Iconic sleek desert spires
     for (const [a, y] of [
@@ -210,13 +367,20 @@ export function landmarks(p: Pen, zone: District, center: number, width: number)
     }
   }
   if (zone === 'bay' || zone === 'islands') {
+    p.strokeStyle = dark
+    p.lineCap = 'round'
     for (let i = -6; i <= 6; i++) {
       const a = x + i * 67,
         y = 136 + Math.sin(i * 12.45) * 20
-      box(a, y, 3, 62)
-      for (let k = -3; k <= 3; k++)
-        for (let j = 0; j < 20; j++)
-          box(a + j * k * 0.44, y - j * (1.7 - 0.19 * Math.abs(k)) + j * j * 0.066, 3, 6)
+      box(a - 1.5, y, 3, 62)
+      p.lineWidth = 3.2
+      for (let k = -3; k <= 3; k++) {
+        if (k === 0) continue
+        p.beginPath()
+        p.moveTo(a, y + 1)
+        p.quadraticCurveTo(a + k * 7, y - 15 + Math.abs(k) * 2.4, a + k * 11, y - 4 + Math.abs(k) * 3.5)
+        p.stroke()
+      }
     }
   }
 }

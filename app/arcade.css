@@ -519,7 +519,12 @@
   font-size: 36px;
 }
 .game .summary-wrap {
-  width: min(488px, calc(100vw - 32px));
+  left: 50%;
+  right: auto;
+  top: 52%;
+  transform: translate(-50%, -50%);
+  width: min(504px, calc(100vw - 32px));
+  z-index: 4;
 }
 .game .summary {
   border: 1px solid rgba(255, 132, 45, 0.55);
@@ -558,7 +563,17 @@
     display: none;
   }
   .game .summary-wrap {
-    width: min(430px, calc(100vw - 32px));
+    width: min(460px, calc(100vw - 32px));
+  }
+}
+@media (max-width: 960px) {
+  .game .summary-wrap {
+    left: 50%;
+    right: auto;
+    top: auto;
+    bottom: max(18px, env(safe-area-inset-bottom));
+    transform: translateX(-50%);
+    width: min(490px, calc(100vw - 32px));
   }
 }
 @media (max-width: 899px) {
@@ -567,6 +582,7 @@
   }
   .game .summary {
     max-width: 490px;
+    margin: 0 auto;
   }
   .game .live {
     display: none;
