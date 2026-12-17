@@ -5,9 +5,9 @@ import { fiberRoute } from '@/lib/timeline/fiber'
 import { boostCount } from '@/lib/timeline/run'
 import type { Stage } from '@/lib/timeline/stage'
 import { type Outcome } from '@/lib/tiers'
-import { BIOMES, SEA_BIOMES, planBiomes, type BiomeSpec, type LandBiomeId, type SeaBiomeId } from '@/lib/biomes'
+import { BIOMES, planBiomes, type BiomeSpec, type LandBiomeId, type SeaBiomeId } from '@/lib/biomes'
 import { bedrockPatterns, drawNetwork } from './fiberArt'
-import type { SeaArtMap } from './oceanArt'
+import { getSeaArtMap, type SeaArtMap } from './oceanArt'
 import { createHd2dCompositor, type Hd2dCompositor } from './Hd2dCompositor'
 
 type Props = {
@@ -53,6 +53,7 @@ export default function Network({
   const offscreenRef = useRef<HTMLCanvasElement | null>(null)
   const compositorRef = useRef<Hd2dCompositor | null>(null)
   const lastLandRef = useRef<LandBiomeId>('canopy')
+  const lastSeaRef = useRef<SeaBiomeId | undefined>(undefined)
   const biomeCallbackRef = useRef(onBiomeChange)
   useEffect(() => {
     biomeCallbackRef.current = onBiomeChange
@@ -90,21 +91,16 @@ export default function Network({
     const drawTarget = offscreenRef.current ?? layer
     const ctx = drawTarget.getContext('2d')
     if (!ctx) return
-    const seaArt: SeaArtMap = {}
-    if (submarine && !reduced) {
-      for (const id of SEA_BIOMES) {
-        const src = BIOMES[id].art
-        if (!src) continue
-        const img = new Image()
-        img.src = src
-        seaArt[id as SeaBiomeId] = img
-      }
-    }
+    const seaArt: SeaArtMap = submarine && !reduced ? getSeaArtMap() : {}
     const patterns = bedrockPatterns(ctx)
-    if (!moving && !dropped) lastLandRef.current = 'canopy'
-    // When an answer is wrong (tier 0), keep the exact biome Pip was already in so the background never jumps.
+    if (!moving && !dropped) {
+      lastLandRef.current = 'canopy'
+      lastSeaRef.current = undefined
+    }
+    // Always preserve exact biome continuity across pauses (waiting), wrong answers (tier 0),
+    // and resumes (startLand = lastLandRef) so the background never snaps when stopping or starting!
     const plan =
-      tier === 0 && moving
+      waiting || (tier === 0 && moving)
         ? {
             land: [BIOMES[lastLandRef.current]],
             sea: [],
@@ -116,6 +112,8 @@ export default function Network({
             submarine,
             area,
             boosts: boostCount(tier),
+            startLand: first ? undefined : lastLandRef.current,
+            startSea: first ? undefined : lastSeaRef.current,
           })
 
     let width = 0,
@@ -158,6 +156,8 @@ export default function Network({
       )
       if (moving && view.biome.medium === 'land') {
         lastLandRef.current = view.biome.id as LandBiomeId
+      } else if (moving && view.biome.medium === 'submarine') {
+        lastSeaRef.current = view.biome.id as SeaBiomeId
       }
 
       // Kinetic boost impulse for Three.js HD-2D camera zoom & light flare

@@ -4,7 +4,7 @@ import { drawOcean, cableArmor, type SeaArtMap } from './oceanArt'
 import type { FiberRoute, Point } from '@/lib/timeline/fiber'
 import { clamp } from '@/lib/timeline/fiber'
 import { tiers, type Outcome } from '@/lib/tiers'
-import { BIOMES, LAND_BIOMES, activeBiome, type BiomePlan, type LandBiomeId } from '@/lib/biomes'
+import { BIOMES, LAND_BIOMES, activeBiome, landBlend, type BiomePlan, type LandBiomeId } from '@/lib/biomes'
 
 type Context = CanvasRenderingContext2D
 
@@ -193,11 +193,14 @@ export function drawNetwork(
   } = route.frame(progress)
   const tone = dropped || (moving && tier === 0) ? '#ff4a2e' : boost ? tiers[Math.min(6, boost + 2)].color : '#ff7a1c'
   const tint = dropped ? '#ff4a2e' : '#ff711c'
+  const travel = Math.max(1, route.length - route.startX)
+  const landProgress = clamp((cameraX - route.startX) / travel)
+  const { from: rockFrom, to: rockTo, mix: rockMix } = landBlend(plan, landProgress, Boolean(route.ocean))
   const seaProgress = route.ocean
     ? clamp((cameraX - route.ocean.start) / Math.max(1, route.ocean.end - route.ocean.start))
     : 0
   const nearEnd = Boolean(route.ocean && cameraX > route.ocean.end) || receiving
-  const biome = activeBiome(plan, atSea, boost, seaProgress, nearEnd)
+  const biome = activeBiome(plan, atSea, boost, seaProgress, nearEnd, landProgress)
   const landBiome: LandBiomeId =
     biome.medium === 'land'
       ? (biome.id as LandBiomeId)
@@ -214,7 +217,7 @@ export function drawNetwork(
   ctx.translate(x0, y0)
   const base = Math.max(ground - port, 200 - y0)
   if (moving) {
-    landscape(ctx, route, plan, width, cameraX, base - 200, time, clamp((cameraY - 26) / 160), landBiome)
+    landscape(ctx, route, plan, width, cameraX, base - 200, time, clamp((cameraY - 26) / 160))
   }
 
   // Only expose the buried route when the camera passes through the floor.
@@ -222,10 +225,20 @@ export function drawNetwork(
   ctx.beginPath()
   ctx.rect(left, base, width + 1, 960)
   ctx.clip()
-  const pattern = patterns[landBiome]
-  pattern.setTransform(new DOMMatrix().translate(-worldOffset, 0))
-  ctx.fillStyle = pattern
+  // Smoothly crossfade underground bedrock strata in lockstep with the skyline above (zero abrupt color snaps!)
+  const patFrom = patterns[rockFrom]
+  patFrom.setTransform(new DOMMatrix().translate(-worldOffset, 0))
+  ctx.fillStyle = patFrom
   ctx.fillRect(left, base, width + 1, 960)
+  if (rockTo !== rockFrom && rockMix > 0.005) {
+    ctx.save()
+    ctx.globalAlpha = rockMix
+    const patTo = patterns[rockTo]
+    patTo.setTransform(new DOMMatrix().translate(-worldOffset, 0))
+    ctx.fillStyle = patTo
+    ctx.fillRect(left, base, width + 1, 960)
+    ctx.restore()
+  }
 
   // Matching biome-tinted cutaway ducts & industrial tunnel pillars
   const ductColor = landSpec.ductAccent

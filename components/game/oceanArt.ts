@@ -1,12 +1,30 @@
 import type { FiberRoute } from '@/lib/timeline/fiber'
 import { clamp } from '@/lib/timeline/fiber'
-import type { BiomePlan, SeaBiomeId } from '@/lib/biomes'
+import { BIOMES, SEA_BIOMES, type BiomePlan, type SeaBiomeId } from '@/lib/biomes'
 import { sediment } from './seabed'
 
 const beds = new WeakMap<FiberRoute, HTMLCanvasElement>()
 type Context = CanvasRenderingContext2D
 
 export type SeaArtMap = Partial<Record<SeaBiomeId, HTMLImageElement>>
+
+// Module-level persistent cache so subsea WebP panoramas preload once and never flash between prompts!
+let cachedSeaArt: SeaArtMap | null = null
+export function getSeaArtMap(): SeaArtMap {
+  if (cachedSeaArt) return cachedSeaArt
+  const map: SeaArtMap = {}
+  if (typeof Image !== 'undefined') {
+    for (const id of SEA_BIOMES) {
+      const src = BIOMES[id].art
+      if (!src) continue
+      const img = new Image()
+      img.src = src
+      map[id] = img
+    }
+  }
+  cachedSeaArt = map
+  return map
+}
 
 function smoothstep(t: number) {
   const x = clamp(t)
@@ -231,14 +249,14 @@ export function drawOcean(
   ctx.lineTo(left + width + 6, top + 403)
   ctx.clip()
 
-  // Generous smoothstep crossfade across consecutive Sea Biomes so transitions glide seamlessly!
+  // Scenic, generous smoothstep crossfade across subsea biomes so players savor each painted seabed!
   const progress = clamp((cameraX - route.ocean.start) / Math.max(1, route.ocean.end - route.ocean.start))
   const seaList = plan.sea.length ? plan.sea : []
-  const scaled = progress * seaList.length
-  const idx = Math.min(seaList.length - 1, Math.floor(scaled))
-  const nextIdx = Math.min(seaList.length - 1, idx + 1)
+  const scaled = seaList.length > 1 ? progress * (seaList.length - 1) : 0
+  const idx = Math.min(Math.max(0, seaList.length - 1), Math.floor(scaled))
+  const nextIdx = Math.min(Math.max(0, seaList.length - 1), idx + 1)
   const localFrac = scaled - idx
-  const blend = idx === nextIdx ? 0 : smoothstep((localFrac - 0.56) / 0.44)
+  const blend = idx === nextIdx ? 0 : smoothstep((localFrac - 0.34) / 0.44)
 
   drawSeaBiomeLayer(ctx, (seaList[idx]?.id ?? 'coral') as SeaBiomeId, art, left, top, width, progress, t, 1)
   if (blend > 0 && nextIdx !== idx) {

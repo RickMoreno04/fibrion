@@ -178,28 +178,65 @@ export function planBiomes(options: {
   submarine: boolean
   area: number
   boosts: number
+  startLand?: LandBiomeId
+  startSea?: SeaBiomeId
 }): BiomePlan {
-  const { origin, destination, area, boosts } = options
-  const count = Math.max(1, boosts + 1)
+  const { origin, destination, area, boosts, startLand, startSea } = options
+  // Scenic pacing: transition gracefully through at most 2 land biomes per answer
+  // (1 for short no-boost hops, 2 for boosted hops) so players savor every background!
+  const landCount = boosts > 0 ? 2 : 1
 
-  const preferredStart = area === 0 ? landForCode(origin, 0) : LAND_BIOMES[area % LAND_BIOMES.length]
+  const preferredStart =
+    startLand ?? (area === 0 ? landForCode(origin, 0) : LAND_BIOMES[area % LAND_BIOMES.length])
   const preferredEnd = landForCode(destination, area + 2)
 
   const startIdx = LAND_BIOMES.indexOf(preferredStart)
   const rotatedLand = [...LAND_BIOMES.slice(startIdx), ...LAND_BIOMES.slice(0, startIdx)]
   const land: BiomeSpec[] = []
-  for (let i = 0; i < count; i++) {
+  for (let i = 0; i < landCount; i++) {
     land.push(BIOMES[rotatedLand[i % rotatedLand.length]])
   }
 
   const arrivalId: LandBiomeId =
     preferredEnd !== land[0].id ? preferredEnd : rotatedLand[Math.min(1, rotatedLand.length - 1)]
 
-  const seaOrder = seaOrderFor(destination, area)
-  const seaCount = Math.max(2, Math.min(SEA_BIOMES.length, boosts + 1))
+  const baseSea = seaOrderFor(destination, area)
+  const seaStartIdx = startSea ? Math.max(0, baseSea.indexOf(startSea)) : 0
+  const seaOrder = [...baseSea.slice(seaStartIdx), ...baseSea.slice(0, seaStartIdx)]
+  // Scenic subsea pacing: 2 biomes on standard crossings, 3 on mega-rare (4-boost) crossings
+  // so each painted underwater panorama stays on screen long enough to appreciate!
+  const seaCount = boosts >= 4 ? 3 : 2
   const sea = seaOrder.slice(0, seaCount).map((id) => BIOMES[id])
 
   return { land, sea, arrivalLand: BIOMES[arrivalId] }
+}
+
+export function landBlend(
+  plan: BiomePlan,
+  rawProgress: number,
+  hasOcean: boolean,
+): { from: LandBiomeId; to: LandBiomeId; mix: number } {
+  const p = Math.max(0, Math.min(1, rawProgress))
+  if (hasOcean) {
+    const from = plan.land[0].id as LandBiomeId
+    const to = plan.arrivalLand.id as LandBiomeId
+    const t = Math.max(0, Math.min(1, (p - 0.32) / 0.36))
+    return { from, to, mix: t * t * (3 - 2 * t) }
+  }
+  if (plan.land.length <= 1) {
+    const id = plan.land[0].id as LandBiomeId
+    return { from: id, to: id, mix: 0 }
+  }
+  const scaled = p * (plan.land.length - 1)
+  const idx = Math.min(plan.land.length - 2, Math.floor(scaled))
+  const local = scaled - idx
+  // Linger clearly on the starting biome (0..0.32), smoothly dissolve across 0.32..0.76, then savor the new biome!
+  const t = Math.max(0, Math.min(1, (local - 0.32) / 0.44))
+  return {
+    from: plan.land[idx].id as LandBiomeId,
+    to: plan.land[idx + 1].id as LandBiomeId,
+    mix: t * t * (3 - 2 * t),
+  }
 }
 
 export function activeBiome(
@@ -208,12 +245,17 @@ export function activeBiome(
   boost: number,
   seaProgress: number,
   nearEnd: boolean,
+  landProgress?: number,
 ): BiomeSpec {
   if (atSea && plan.sea.length > 0) {
     const clamped = Math.max(0, Math.min(0.9999, seaProgress))
     return plan.sea[Math.floor(clamped * plan.sea.length)]
   }
   if (nearEnd) return plan.arrivalLand
+  if (typeof landProgress === 'number' && plan.land.length > 1) {
+    const b = landBlend(plan, landProgress, false)
+    return BIOMES[b.mix >= 0.5 ? b.to : b.from]
+  }
   const idx = Math.max(0, Math.min(plan.land.length - 1, boost))
   return plan.land[idx]
 }

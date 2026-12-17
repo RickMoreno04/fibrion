@@ -1,6 +1,6 @@
 import { districtForBiome, landmarks, skies, type District } from './landmarks'
 import { clamp, type FiberRoute } from '@/lib/timeline/fiber'
-import type { BiomePlan, LandBiomeId } from '@/lib/biomes'
+import { landBlend, type BiomePlan, type LandBiomeId } from '@/lib/biomes'
 
 type Pen = CanvasRenderingContext2D
 
@@ -197,7 +197,8 @@ function scenery(zone: District, width: number, seedOffset: number) {
   return [sky, mountains, town, road].map((p, i) => ({ image: p.canvas, speed: [0.12, 0.29, 0.58, 1][i] }))
 }
 
-const panoramas = new WeakMap<FiberRoute, Map<string, ReturnType<typeof scenery>>>()
+// Persistent cache keyed by biome + viewport width so scenery never teleports or resets between prompts!
+const sceneryCache = new Map<string, ReturnType<typeof scenery>>()
 
 export function landscape(
   ctx: Pen,
@@ -208,14 +209,8 @@ export function landscape(
   top: number,
   time: number,
   alpha: number,
-  activeLand: LandBiomeId,
 ) {
   if (alpha <= 0) return
-  let scenes = panoramas.get(route)
-  if (!scenes) {
-    scenes = new Map()
-    panoramas.set(route, scenes)
-  }
   const left = cameraX - width / 2
   ctx.save()
   ctx.translate(left, top)
@@ -223,46 +218,34 @@ export function landscape(
   const travel = Math.max(1, route.length - route.startX)
   const rawProgress = clamp((cameraX - route.startX) / travel)
 
-  // Overland runs transition smoothly through every distinct Land Biome in plan.land
-  // as Pip crosses each boost leg; submarine runs show departure land then arrival land.
-  let fromId: LandBiomeId = activeLand
-  let toId: LandBiomeId = activeLand
-  let mix = 0
+  // Unified smooth land crossfade (linger -> velvet dissolve -> linger)
+  const { from: fromId, to: toId, mix } = landBlend(plan, rawProgress, Boolean(route.ocean))
+  const wKey = Math.round(width / 16) * 16
+  // Continuous world coordinate across all 5 prompts so stopping & resuming never teleports the sky/buildings!
+  const worldX = route.worldOffset + cameraX
 
-  if (route.ocean) {
-    fromId = plan.land[0].id as LandBiomeId
-    toId = plan.arrivalLand.id as LandBiomeId
-    const t = clamp((rawProgress - 0.30) / 0.40)
-    mix = t * t * (3 - 2 * t)
-  } else if (plan.land.length > 1) {
-    const scaled = rawProgress * plan.land.length
-    const idx = Math.min(plan.land.length - 1, Math.floor(scaled))
-    const nextIdx = Math.min(plan.land.length - 1, idx + 1)
-    fromId = plan.land[idx].id as LandBiomeId
-    toId = plan.land[nextIdx].id as LandBiomeId
-    const frac = scaled - idx
-    const t = idx === nextIdx ? 0 : clamp((frac - 0.54) / 0.46)
-    mix = t * t * (3 - 2 * t)
-  }
-
-  const drawLayerSet = (biomeId: LandBiomeId, layerAlpha: number, endAnchor: boolean) => {
+  const drawLayerSet = (biomeId: LandBiomeId, layerAlpha: number) => {
     if (layerAlpha <= 0.005) return
     const zone = districtForBiome(biomeId)
-    const id = `${biomeId}-${route.options.area}`
-    let layers = scenes!.get(id)
+    const id = `${biomeId}-${wKey}`
+    let layers = sceneryCache.get(id)
     if (!layers) {
-      layers = scenery(zone, width, route.options.area + biomeId.charCodeAt(0))
-      scenes!.set(id, layers)
+      layers = scenery(zone, wKey || width, biomeId.charCodeAt(0))
+      sceneryCache.set(id, layers)
     }
     ctx.globalAlpha = alpha * layerAlpha
-    const anchor = endAnchor ? route.length : route.startX
-    const delta = cameraX - anchor
-    const view = reach + Math.max(-reach, Math.min(reach, delta % (reach * 1.6)))
-    for (const { image, speed } of layers) ctx.drawImage(image, -Math.round(view * speed), 0)
+    const span = Math.max(1, reach * 1.8)
+    for (const { image, speed } of layers) {
+      const maxScroll = Math.max(1, image.width - width)
+      // Smooth continuous scroll that gently glides back and forth across the panoramic horizon with zero hard seam
+      const cycle = ((worldX * speed * 0.55) % (maxScroll * 2) + maxScroll * 2) % (maxScroll * 2)
+      const offset = cycle <= maxScroll ? cycle : maxScroll * 2 - cycle
+      ctx.drawImage(image, -Math.round(Math.min(span, offset)), 0)
+    }
   }
 
-  drawLayerSet(fromId, 1, false)
-  if (toId !== fromId && mix > 0) drawLayerSet(toId, mix, Boolean(route.ocean))
+  drawLayerSet(fromId, 1)
+  if (toId !== fromId && mix > 0) drawLayerSet(toId, mix)
 
   ctx.globalAlpha = alpha
   // Animated Shinkansen bullet train streaking across Tokyo Neon!
