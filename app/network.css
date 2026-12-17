@@ -479,22 +479,27 @@
 .launch {
   position: absolute;
   left: 50%;
-  bottom: max(6.5%, env(safe-area-inset-bottom));
-  width: min(360px, 88vw);
+  bottom: max(5%, env(safe-area-inset-bottom));
+  width: min(500px, 92vw);
   transform: translateX(-50%);
   pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 .actions {
   display: flex;
-  flex-direction: column-reverse;
+  flex-wrap: wrap;
+  justify-content: center;
   align-items: center;
-  gap: 11px;
+  gap: 8px;
+  width: 100%;
 }
 .game .actions button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
+  gap: 8px;
   border-radius: 999px;
   transition:
     background 0.18s,
@@ -504,8 +509,11 @@
     box-shadow 0.2s;
 }
 .game .actions .primary {
-  width: min(244px, 78vw);
-  height: clamp(48px, 6.4dvh, 56px);
+  order: -1;
+  flex: 0 0 auto;
+  width: min(260px, 82vw);
+  margin: 0 calc(50% - min(130px, 41vw)) 4px;
+  height: clamp(46px, 6.2dvh, 54px);
   padding: 0 26px;
   font:
     750 clamp(14px, 1.8dvh, 16px)/1 var(--font-anybody),
@@ -516,7 +524,7 @@
   color: #090b10;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.35),
-    0 12px 32px -6px rgba(255, 118, 28, 0.55);
+    0 12px 32px -6px rgba(255, 118, 28, 0.58);
 }
 .actions button svg {
   margin-top: -1px;
@@ -526,27 +534,137 @@
   transform: translateY(-1px);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.45),
-    0 16px 38px -4px rgba(255, 132, 45, 0.7);
+    0 16px 38px -4px rgba(255, 132, 45, 0.72);
 }
-.game .test-ping {
+.game .test-ping,
+.game .lobby-btn {
   height: 36px;
-  padding: 0 18px;
-  font: 500 12px/1 var(--font-plex-mono), monospace;
+  padding: 0 15px;
+  font: 500 11.5px/1 var(--font-plex-mono), monospace;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  background: rgba(8, 12, 22, 0.54);
+  letter-spacing: 0.07em;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(10, 11, 15, 0.74);
   backdrop-filter: blur(12px);
-  color: #e4ecf8;
+  color: #eef2f8;
 }
-.test-ping svg {
-  width: 15px;
+.test-ping svg,
+.lobby-btn svg {
+  width: 14px;
   color: var(--ice);
 }
-.game .test-ping:is(:hover, :focus-visible) {
-  border-color: rgba(255, 132, 45, 0.7);
-  background: rgba(18, 24, 38, 0.78);
+.game .test-ping:is(:hover, :focus-visible),
+.game .lobby-btn:is(:hover, :focus-visible) {
+  border-color: rgba(255, 132, 45, 0.78);
+  background: rgba(24, 18, 16, 0.88);
   color: #ffffff;
+}
+.guest-note {
+  margin: 10px 0 0;
+  font: 400 11.5px/1.35 var(--font-plex-mono), monospace;
+  color: #d6dde8;
+  text-align: center;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.9);
+}
+.guest-note b {
+  color: #ffffff;
+  font-weight: 600;
+}
+.guest-note .inline-auth {
+  display: inline;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #ff9c4f;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.guest-note .inline-auth:hover {
+  color: #ffc287;
+}
+/* Krillion-style compact daily leaderboard lobby widget (desktop wide screens) */
+.landing-leaders {
+  position: absolute;
+  left: 24px;
+  bottom: max(24px, env(safe-area-inset-bottom));
+  width: 248px;
+  padding: 13px 15px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(10, 10, 13, 0.78);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+  pointer-events: auto;
+}
+.ll-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  font: 600 10.5px/1 var(--font-plex-mono), monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.11em;
+  color: #ff9a4a;
+}
+.ll-head button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #dce4f2;
+  font: 500 10.5px/1 var(--font-plex-mono), monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+}
+.ll-head button:hover {
+  color: #ffffff;
+}
+.landing-leaders ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.landing-leaders li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font: 400 12px/1.2 var(--font-plex-mono), monospace;
+  color: #e6ecf6;
+}
+.landing-leaders li[aria-current='true'] {
+  color: #ffad66;
+}
+.ll-rank {
+  color: #ff8e3c;
+  font-weight: 600;
+  width: 22px;
+  flex: none;
+}
+.ll-name {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.landing-leaders b {
+  font-weight: 600;
+  color: #ffffff;
+  font-variant-numeric: tabular-nums;
+}
+.ll-empty {
+  margin: 0;
+  font: 400 11.5px/1.4 var(--font-plex-mono), monospace;
+  color: #c4cfde;
+}
+@media (max-width: 1080px) {
+  .landing-leaders {
+    display: none;
+  }
 }
 .meta,
 .meta button {
@@ -609,18 +727,23 @@
     line-height: 1.5;
   }
   .launch {
-    bottom: max(7%, env(safe-area-inset-bottom));
+    bottom: max(5%, env(safe-area-inset-bottom));
   }
   .actions {
-    gap: 10px;
+    gap: 7px;
   }
   .game .actions .primary {
     font-size: 14px;
-    height: 48px;
+    height: 46px;
   }
-  .game .test-ping {
-    font-size: 11px;
-    height: 36px;
+  .game .test-ping,
+  .game .lobby-btn {
+    font-size: 10.5px;
+    height: 34px;
+    padding: 0 12px;
+  }
+  .guest-note {
+    font-size: 10.5px;
   }
   .meta,
   .meta button {

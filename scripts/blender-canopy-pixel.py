@@ -199,9 +199,9 @@ def setup_sky():
     nt.nodes.clear()
     out = nt.nodes.new("ShaderNodeOutputWorld")
     bg = nt.nodes.new("ShaderNodeBackground")
-    # Deep Singapore `bay` twilight indigo ambient fill
-    bg.inputs["Color"].default_value = (0.015, 0.028, 0.068, 1.0)
-    bg.inputs["Strength"].default_value = 0.72
+    # Deep obsidian-charcoal ambient matching the underground chamber seamlessly!
+    bg.inputs["Color"].default_value = (0.014, 0.011, 0.015, 1.0)
+    bg.inputs["Strength"].default_value = 0.55
     nt.links.new(bg.outputs["Background"], out.inputs["Surface"])
 
 
@@ -214,33 +214,31 @@ def build_spacious_bay_dc(portrait: bool):
     ceil_h = 6.25 if portrait else 6.15
     back_y = 16.5
 
-    # Theme-matched materials harmonizing with `bay` (#040e2b -> #132768 -> #624587 -> #eb698e -> #ffb76b)
-    floor_mat = make_tiled_floor("BayDCFloor", (0.014, 0.020, 0.036), rough=0.17, tile_scale=2.2)
-    rack_body = make_pbr("RackBody", (0.036, 0.048, 0.078), metallic=0.72, roughness=0.30)
-    rack_trim = make_pbr("RackTrim", (0.11, 0.145, 0.215), metallic=0.86, roughness=0.22)
-    arch_steel = make_pbr("ArchSteel", (0.065, 0.095, 0.155), metallic=0.82, roughness=0.25)
-    brass = make_pbr("WarmBrass", (0.72, 0.48, 0.22), metallic=0.90, roughness=0.22)
-    wall_mat = make_pbr("BayWall", (0.030, 0.042, 0.072), metallic=0.48, roughness=0.42, bump=0.06)
+    # Obsidian-charcoal + warm AWS orange / crimson-amber palette matching the underground world (`#0e0e10` + `#ff711c`)!
+    floor_mat = make_tiled_floor("ObsidianDCFloor", (0.011, 0.010, 0.013), rough=0.29, tile_scale=2.2)
+    rack_body = make_pbr("RackBody", (0.024, 0.022, 0.027), metallic=0.68, roughness=0.34)
+    rack_trim = make_pbr("RackTrim", (0.088, 0.078, 0.082), metallic=0.82, roughness=0.26)
+    arch_steel = make_pbr("ArchSteel", (0.048, 0.042, 0.046), metallic=0.78, roughness=0.28)
+    brass = make_pbr("WarmCopper", (0.72, 0.36, 0.16), metallic=0.90, roughness=0.24)
+    wall_mat = make_pbr("ObsidianWall", (0.020, 0.018, 0.022), metallic=0.42, roughness=0.46, bump=0.06)
     rack_face_mat = make_rack_face_material()
 
-    cyan_em = make_emissive("CyanGlow", (0.16, 0.90, 0.96), strength=4.8)
-    teal_em = make_emissive("TealGlow", (0.18, 0.86, 0.74), strength=3.6)
-    orange_em = make_emissive("OrangeGlow", (1.0, 0.48, 0.14), strength=5.4)
-    rose_em = make_emissive("RoseGlow", (0.94, 0.36, 0.62), strength=3.2)
+    orange_em = make_emissive("OrangeGlow", (1.0, 0.42, 0.10), strength=5.4)
+    crimson_em = make_emissive("CrimsonGlow", (0.96, 0.22, 0.12), strength=4.6)
+    amber_em = make_emissive("AmberGlow", (1.0, 0.72, 0.24), strength=4.2)
     window_key = make_emissive("WindowChromaKey", (1.0, 0.0, 1.0), strength=1.0)
 
-    # 1. Vast dark slate raised-tile floor & dark indigo industrial ceiling
+    # 1. Vast dark obsidian-charcoal raised-tile floor & dark industrial ceiling
     add_box("Floor", (0, 9.0, -0.05), (aisle_x * 2 + 6.0, 24.0, 0.1), floor_mat)
     add_box("Ceiling", (0, 9.0, ceil_h + 0.25), (aisle_x * 2 + 6.0, 24.0, 0.2), rack_body)
 
-    # 2. Clean wide-set glowing floor fiber conduits + curved feeders into the circular launch pad
+    # 2. Clean wide-set glowing AWS orange & ember-red floor fiber conduits feeding into the circular launch pad
     pad_y = 5.5
     for side in (-1, 1):
-        add_box(f"CyanRail_{side}", (side * (aisle_x - 0.26), 8.6, 0.012), (0.065, 16.5, 0.015), cyan_em)
-        add_box(f"OrangeRail_{side}", (side * (aisle_x - 0.46), 8.6, 0.012), (0.055, 16.5, 0.015), orange_em)
-        # Sleek curved glowing fiber-optic channels flowing smoothly from the flanking server banks into the launch pad
+        add_box(f"OuterRail_{side}", (side * (aisle_x - 0.26), 8.6, 0.012), (0.065, 16.5, 0.015), crimson_em)
+        add_box(f"InnerRail_{side}", (side * (aisle_x - 0.46), 8.6, 0.012), (0.055, 16.5, 0.015), orange_em)
         add_curve(
-            f"PadFeedCyan_{side}",
+            f"PadFeedA_{side}",
             [
                 (side * (aisle_x - 0.26), pad_y - 0.18, 0.025),
                 (side * (aisle_x * 0.56), pad_y - 0.18, 0.025),
@@ -248,10 +246,10 @@ def build_spacious_bay_dc(portrait: bool):
                 (side * 1.02, pad_y, 0.032),
             ],
             0.026,
-            cyan_em,
+            orange_em,
         )
         add_curve(
-            f"PadFeedOrange_{side}",
+            f"PadFeedB_{side}",
             [
                 (side * (aisle_x - 0.46), pad_y - 0.38, 0.025),
                 (side * (aisle_x * 0.50), pad_y - 0.38, 0.025),
@@ -259,7 +257,7 @@ def build_spacious_bay_dc(portrait: bool):
                 (side * 0.96, pad_y - 0.10, 0.032),
             ],
             0.022,
-            orange_em,
+            crimson_em,
         )
 
     # 3. PROPER 42U CLOUD SERVER RACK CABINETS (UV-mapped detailed hardware faces in spacious bays!)
@@ -302,7 +300,7 @@ def build_spacious_bay_dc(portrait: bool):
             # Sleek monumental atrium column with warm brass collar & subtle cyan/rose vertical accent
             add_box(f"Column_{side}_{a_idx}", (px, ay, ceil_h * 0.46), (0.34, 0.42, ceil_h * 0.92), arch_steel, bevel=0.03)
             add_box(f"ColBrass_{side}_{a_idx}", (px, ay, 4.35), (0.42, 0.48, 0.14), brass)
-            add_box(f"ColGlow_{side}_{a_idx}", (px - side * 0.18, ay, 2.35), (0.035, 0.07, 2.6), cyan_em if a_idx % 2 == 0 else orange_em)
+            add_box(f"ColGlow_{side}_{a_idx}", (px - side * 0.18, ay, 2.35), (0.035, 0.07, 2.6), orange_em if a_idx % 2 == 0 else crimson_em)
 
         # Wide, soaring elliptical steel arch rib spanning gracefully overhead (plenty of breathing room!)
         arch_pts = []
@@ -315,7 +313,7 @@ def build_spacious_bay_dc(portrait: bool):
             arch_pts.append((ax, ay, az))
             glow_pts.append((ax * 0.97, ay, az - 0.09))
         add_curve(f"AtriumArch_{a_idx}", arch_pts, 0.13, arch_steel)
-        add_curve(f"AtriumGlow_{a_idx}", glow_pts, 0.026, teal_em if a_idx != 1 else rose_em)
+        add_curve(f"AtriumGlow_{a_idx}", glow_pts, 0.026, orange_em if a_idx != 1 else amber_em)
 
     # Wide overhead galvanized cloud cable-ladder raceways flanking the upper sides (leaving center clean!)
     for side in (-1, 1):
@@ -368,14 +366,14 @@ def build_spacious_bay_dc(portrait: bool):
     win_key_obj.visible_transmission = False
     win_key_obj.visible_shadow = False
 
-    # Warm rose-amber sunset glossy reflector (invisible to camera, casts genuine `bay` sunset glow onto floor!)
-    sunset_ref = make_emissive("BaySunsetReflect", (0.98, 0.56, 0.42), strength=1.5)
+    # Warm ember-sunset glossy reflector (invisible to camera, casts warm dusk amber reflection onto obsidian floor!)
+    sunset_ref = make_emissive("EmberSunsetReflect", (1.0, 0.44, 0.16), strength=1.25)
     ref_obj = add_box("WindowSunsetGloss", (0, back_y + 0.35, 2.4), (win_half_w * 1.9, 0.04, 3.4), sunset_ref)
     ref_obj.visible_camera = False
     ref_obj.visible_diffuse = False
     ref_obj.visible_shadow = False
 
-    # 6. SCULPTED GLOWING CIRCULAR LAUNCH PAD (dead-center at y=5.5 -> exact 64.5% from top!)
+    # 6. SCULPTED OBSIDIAN & GLOWING AWS-ORANGE/AMBER LAUNCH PAD (dead-center at y=5.5 -> exact 64.5% from top!)
     pr = 0.92 if portrait else 1.06
     add_cyl("PadBase", (0, pad_y, 0.036), pr + 0.09, 0.072, rack_body, verts=56)
     add_cyl("PadBevel", (0, pad_y, 0.078), pr, 0.046, rack_trim, verts=56)
@@ -384,34 +382,34 @@ def build_spacious_bay_dc(portrait: bool):
         (0, pad_y, 0.106),
         pr - 0.08,
         0.022,
-        make_pbr("PadDeck", (0.04, 0.22, 0.28), metallic=0.25, roughness=0.22, emit=(0.08, 0.56, 0.64), emit_s=1.45),
+        make_pbr("PadDeck", (0.04, 0.026, 0.022), metallic=0.35, roughness=0.26, emit=(0.24, 0.09, 0.03), emit_s=1.2),
         verts=56,
     )
     bpy.ops.mesh.primitive_torus_add(major_radius=pr - 0.02, minor_radius=0.026, major_segments=56, minor_segments=10, location=(0, pad_y, 0.114))
-    bpy.context.active_object.data.materials.append(cyan_em)
+    bpy.context.active_object.data.materials.append(orange_em)
     bpy.ops.mesh.primitive_torus_add(major_radius=pr * 0.64, minor_radius=0.020, major_segments=56, minor_segments=10, location=(0, pad_y, 0.116))
-    bpy.context.active_object.data.materials.append(orange_em)
+    bpy.context.active_object.data.materials.append(amber_em)
     bpy.ops.mesh.primitive_torus_add(major_radius=pr + 0.06, minor_radius=0.018, major_segments=56, minor_segments=8, location=(0, pad_y, 0.052))
-    bpy.context.active_object.data.materials.append(orange_em)
+    bpy.context.active_object.data.materials.append(crimson_em)
 
-    # 7. HARMONIOUS `bay` TWILIGHT STUDIO LIGHTING (cool royal-indigo/cyan atrium + warm rose-gold sunset spill!)
+    # 7. WARM OBSIDIAN & AWS-ORANGE STUDIO LIGHTING (ZERO cold blue — 100% fluent with underground red/orange/black!)
     bpy.ops.object.light_add(type="AREA", location=(0, back_y - 0.55, 2.8), rotation=(math.radians(82), 0, 0))
     win_l = bpy.context.active_object
     win_l.data.shape = "RECTANGLE"
     win_l.data.size = win_half_w * 1.85
     win_l.data.size_y = 3.2
-    win_l.data.color = (1.0, 0.60, 0.48)  # warm `bay` rose-gold sunset light!
-    win_l.data.energy = 2400.0
+    win_l.data.color = (1.0, 0.52, 0.24)  # warm sunset orange-amber spill!
+    win_l.data.energy = 2100.0
     win_l.visible_glossy = False
 
-    # Soft overhead twilight-indigo/cyan pools illuminating the detailed cloud server racks clearly!
-    for ly, en in ((3.6, 1200.0), (8.5, 1300.0), (13.2, 1100.0)):
+    # Soft neutral-warm overhead work lights illuminating the detailed obsidian 42U cloud server racks!
+    for ly, en in ((3.6, 1050.0), (8.5, 1150.0), (13.2, 980.0)):
         bpy.ops.object.light_add(type="AREA", location=(0, ly, ceil_h - 0.25))
         al = bpy.context.active_object
         al.data.shape = "RECTANGLE"
         al.data.size = aisle_x * 1.35
         al.data.size_y = 2.0
-        al.data.color = (0.48, 0.80, 1.0)
+        al.data.color = (0.96, 0.80, 0.72)
         al.data.energy = en
         al.data.spread = math.radians(88)
         al.visible_glossy = False

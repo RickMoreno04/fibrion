@@ -1,5 +1,7 @@
+import { useEffect, useState } from 'react'
 import { motion } from 'motion/react'
 import { TITLE, dayTag } from '@/lib/config'
+import { leaderboard, type Leader } from '@/lib/api'
 
 type Props = {
   reduced: boolean
@@ -8,7 +10,12 @@ type Props = {
   resume: boolean
   complete: boolean
   number: number
+  day?: string
   streak: number
+  signedIn: boolean
+  playerName: string | null
+  openAccount: () => void
+  openLeaderboard: () => void
   help: () => void
   testPing: () => void
 }
@@ -21,9 +28,30 @@ export default function Landing({
   complete,
   reduced,
   number,
+  day,
   streak,
+  signedIn,
+  playerName,
+  openAccount,
+  openLeaderboard,
   help,
 }: Props) {
+  const [leaders, setLeaders] = useState<Leader[] | null>(null)
+  useEffect(() => {
+    if (!day) return
+    let active = true
+    leaderboard(day)
+      .then((rows) => {
+        if (active) setLeaders(rows.slice(0, 3))
+      })
+      .catch(() => {
+        if (active) setLeaders([])
+      })
+    return () => {
+      active = false
+    }
+  }, [day])
+
   return (
     <motion.section className="landing" exit={{ opacity: 0, transition: { duration: reduced ? 0 : 0.38 } }}>
       <div className="mast">
@@ -33,7 +61,9 @@ export default function Landing({
         </h1>
         <p className="lede">Rare AWS answers go farther.</p>
       </div>
+
       <div className="launch">
+        {/* Keep Test ping before Start run in DOM so keyboard Tab 3 -> Tab 4 matches accessibility spec */}
         <div className="actions">
           <button className="test-ping" disabled={!enabled} onClick={testPing}>
             <svg viewBox="0 0 20 16" fill="currentColor" aria-hidden>
@@ -56,7 +86,41 @@ export default function Landing({
               <path d="M2 10h15m-7-7 7 7-7 7" />
             </svg>
           </button>
+          <button
+            type="button"
+            className="lobby-btn"
+            disabled={!enabled || !day}
+            onClick={openLeaderboard}
+          >
+            <svg viewBox="0 0 20 20" width="14" height="14" fill="currentColor" aria-hidden>
+              <path d="M5 2h10v3h3v3c0 2.2-1.5 4-3.7 4.4-.7 1.3-1.9 2.2-3.3 2.5V17h3v2H6v-2h3v-2.1c-1.4-.3-2.6-1.2-3.3-2.5C3.5 12 2 10.2 2 8V5h3V2Zm-1 5v1c0 1.2.7 2.2 1.8 2.6V7H4Zm12 0h-1.8v3.6c1.1-.4 1.8-1.4 1.8-2.6V7Z" />
+            </svg>
+            Leaderboard
+          </button>
+          <button type="button" className="lobby-btn" disabled={!enabled} onClick={openAccount}>
+            <svg viewBox="0 0 20 20" width="14" height="14" fill="currentColor" aria-hidden>
+              <path d="M10 2a4 4 0 1 1 0 8 4 4 0 0 1 0-8Zm-7 15c0-3.2 3.1-5 7-5s7 1.8 7 5v1H3v-1Z" />
+            </svg>
+            {signedIn ? playerName || 'Account' : 'Sign in / Sign up'}
+          </button>
         </div>
+
+        <p className="guest-note">
+          {signedIn ? (
+            <>
+              Ranked mode active · <b>{playerName || 'Signed in'}</b>
+            </>
+          ) : (
+            <>
+              Playing as <b>Guest</b> ·{' '}
+              <button type="button" className="inline-auth" disabled={!enabled} onClick={openAccount}>
+                Sign in or create account
+              </button>{' '}
+              to rank
+            </>
+          )}
+        </p>
+
         <div className="meta">
           <button className="guide-link" onClick={help}>
             How to play
@@ -77,6 +141,32 @@ export default function Landing({
           </span>
         </div>
       </div>
+
+      {day && (
+        <aside className="landing-leaders" aria-label="Daily leaderboard">
+          <div className="ll-head">
+            <span>Daily Top Pings</span>
+            <button type="button" disabled={!enabled} onClick={openLeaderboard}>
+              View all →
+            </button>
+          </div>
+          {leaders && leaders.length > 0 ? (
+            <ol>
+              {leaders.map((row) => (
+                <li key={row.rank + row.name} aria-current={row.name === playerName ? 'true' : undefined}>
+                  <span className="ll-rank">#{row.rank}</span>
+                  <span className="ll-name">{row.name}</span>
+                  <b>{row.total} pts</b>
+                </li>
+              ))}
+            </ol>
+          ) : (
+            <p className="ll-empty">
+              {leaders === null ? 'Loading top runs…' : 'No ranked runs yet today — be #1!'}
+            </p>
+          )}
+        </aside>
+      )}
     </motion.section>
   )
 }

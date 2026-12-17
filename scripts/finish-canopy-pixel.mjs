@@ -19,14 +19,13 @@ function lerp(a, b, t) {
   return a + (b - a) * t
 }
 
-// EXACT `skies.bay` gradient stops from `components/game/landmarks.ts`:
-// ['#040e2b', '#132768', '#624587', '#eb698e', '#ffb76b']
+// Warm sunset twilight matching the underground Singapore horizon (`#05060f -> #241328 -> #7d2c36 -> #ec6a32 -> #ffc868`)
 const BAY_SKY = [
-  { t: 0.0, c: [4, 14, 43] },
-  { t: 0.36, c: [19, 39, 104] },
-  { t: 0.62, c: [98, 69, 135] },
-  { t: 0.84, c: [235, 105, 142] },
-  { t: 1.0, c: [255, 183, 107] },
+  { t: 0.0, c: [5, 7, 16] },
+  { t: 0.36, c: [26, 16, 36] },
+  { t: 0.62, c: [108, 38, 52] },
+  { t: 0.84, c: [232, 98, 46] },
+  { t: 1.0, c: [255, 196, 98] },
 ]
 
 function sampleBaySky(tRaw) {

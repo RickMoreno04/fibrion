@@ -52,7 +52,7 @@ function announcement({ answer, result }: Flight, submarine: boolean) {
 }
 
 export default function Game() {
-  const [guide, showGuide] = useState<'menu' | 'help' | null>(null)
+  const [guide, showGuide] = useState<'menu' | 'help' | 'leaders' | null>(null)
   const [preview, setPreview] = useState<(typeof demoTrip)[number] | null>(null)
   const [delivered, setDelivered] = useState(false)
   const [beat, setBeat] = useState<RunBeat>({ boost: 0, paused: false, points: 0 })
@@ -520,7 +520,12 @@ export default function Game() {
                 start={begin}
                 complete={flights.length === SIZE}
                 number={today?.number ?? 0}
+                day={today?.day}
                 streak={streak}
+                signedIn={!!profile?.signedIn}
+                playerName={profile?.playerName ?? null}
+                openAccount={() => setAccount(true)}
+                openLeaderboard={() => showGuide('leaders')}
                 help={() => showGuide('help')}
                 resume={flights.length > 0}
               />
@@ -538,7 +543,7 @@ export default function Game() {
               close={() => setAccount(false)}
             />
           )}
-          {guide && <FieldGuide day={today?.day} menu={guide === 'menu'} close={() => showGuide(null)} />}
+          {guide && <FieldGuide day={today?.day} view={guide} close={() => showGuide(null)} />}
           <AnimatePresence>{playing && <LiveFeed rows={ghosts} />}</AnimatePresence>
           <AnimatePresence>
             {today && (phase === 'prompt' || phase === 'submitting') && (

@@ -6,8 +6,17 @@ import { tiers } from '@/lib/tiers'
 import { TITLE } from '@/lib/config'
 import type { Phase } from '@/lib/timeline/stage'
 
-export function FieldGuide({ close, menu, day }: { close: () => void; menu: boolean; day?: string }) {
-  const [view, setView] = useState(menu ? 'menu' : 'help')
+export function FieldGuide({
+  close,
+  view: initialView = 'help',
+  day,
+}: {
+  close: () => void
+  view?: 'menu' | 'help' | 'leaders'
+  day?: string
+}) {
+  const menu = initialView === 'menu'
+  const [view, setView] = useState<'menu' | 'help' | 'leaders'>(initialView)
   const dialog = useRef<HTMLDialogElement>(null)
   useEffect(() => {
     const el = dialog.current!
